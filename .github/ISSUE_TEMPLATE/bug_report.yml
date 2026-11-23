@@ -1,0 +1,84 @@
+name: Bug report
+description: Report something that behaves wrong while testing the BedWars preview
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Thank you for taking the time to report this.** Every bug report is genuinely
+        appreciated — each one makes BedWars better, and reports from testers directly
+        shape the next update. The more detail you provide, the faster it can be fixed.
+
+        Purchase, license or setup questions do not belong here — open a ticket on the
+        official Discord instead: https://discord.gg/kEPvGp8Yz7
+  - type: input
+    id: version
+    attributes:
+      label: BedWars version
+      description: Run `/bw version` in-game and paste the output (version, TPS, Java).
+      placeholder: "e.g. Bed-Wars 0.5.0 — /bw version output"
+    validations:
+      required: true
+  - type: dropdown
+    id: server
+    attributes:
+      label: Server software
+      options:
+        - Spigot 1.8.8
+        - Paper / PaperSpigot 1.8.8
+        - PandaSpigot 1.8.8
+        - Other (describe in the report)
+    validations:
+      required: true
+  - type: dropdown
+    id: build
+    attributes:
+      label: Which build are you testing?
+      options:
+        - 1-day test loader (from Releases)
+        - Premium version (purchased)
+        - Live demo server (mc.hypeland.org)
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear and specific description of the bug — what is wrong, where, and in which arena or menu.
+      placeholder: Describe the bug.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The exact steps, command or sequence that triggers it.
+      placeholder: |
+        1. Join arena '...'
+        2. Run command '...'
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should have happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and debug output
+      description: Console errors, `/bw debug` output or relevant config sections. Add screenshots if they help.
+      render: text
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and this is not a duplicate.
+          required: true
+        - label: This is a bug report — not a purchase, license or support question (those go to Discord).
+          required: true

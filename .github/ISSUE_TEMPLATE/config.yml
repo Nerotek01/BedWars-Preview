@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Purchase, license and setup support (Discord ticket)
+    url: https://discord.gg/kEPvGp8Yz7
+    about: Questions, purchases, license help, replacement loaders and the 1-day test loader — open a ticket and talk directly to the developer.
+  - name: Buy the Premium version
+    url: https://store.hypeland.org/resources/bedwars
+    about: The store sells only the full Premium version — one payment of 19.90 EUR, permanent license, every server you own.
+  - name: Live demo server (mc.hypeland.org)
+    url: https://store.hypeland.org/docs/getting-started/test-server
+    about: Connect to mc.hypeland.org and try the full plugin on a live network — no registration, no whitelist.
