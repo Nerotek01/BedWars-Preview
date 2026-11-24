@@ -28,8 +28,6 @@ Stated plainly, because a buyer deserves the full picture **before** paying:
 4. **The loader makes zero network calls.** There is no licensing server, no phone-home, no telemetry — validation is entirely local cryptography. (Verified: the loader module contains no URL/Socket/HTTP code.)
 5. Tampering: the vault is integrity-checked (HMAC). A cryptographic proof of post-distribution modification triggers the tamper response — the local installation is wiped with random bytes and the license is permanently revoked. The rules around this are documented in [testing](testing.md) and [license](license.md); they are enforced only on verified tampering, never on crashes or honest bug reports.
 
-The [65-second intro film on the main page](../README.md) shows this pipeline running: real code, a real build, the vault sealed.
-
 ## Why closed source?
 
 The source is the product. Unprotected distribution of a large proprietary codebase ends exactly one way, so the protection model is local cryptography instead of an always-online DRM — which is also why the loader never phones home. What the public gets instead of source: the [game documentation](gameplay/README.md), the [developer API](developer-api.md), the [2-day test loader](testing.md) and the live demo server — the whole product, verifiable without the source.

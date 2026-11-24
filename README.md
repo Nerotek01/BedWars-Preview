@@ -31,14 +31,6 @@
 | **Not the source** | BedWars is commercial, proprietary software; the source is not published here |
 | **Complete game documentation** | Every mechanic, command, permission and placeholder documented — see [docs/gameplay](docs/gameplay/README.md) |
 
-## The intro film
-
-What buying BedWars means: a serious, engineered product — one engineer, **258,586 lines of Java across 1,026 source files** (counted on the current build, 2026-11-24), written line by line since 2022. A 75-second narrated look at the project behind the plugin:
-
-[![The BedWars intro film — press play](docs/assets/intro-poster.png)](https://github.com/Nerotek01/BedWars-Preview/releases/download/v1.0.0/bedwars-intro.mp4)
-
-*(Click the frame to load the full 1080p film with narration — logo, the real IntelliJ workspace with a live debugging session (a slow generator tick deleted and rebuilt on the worker pool, and the force-join visibility bug fixed), the measured numbers, the feature set. It is also attached to the [preview release](https://github.com/Nerotek01/BedWars-Preview/releases/tag/v1.0.0) and lives in this repository at [docs/assets/bedwars-intro.mp4](docs/assets/bedwars-intro.mp4).)*
-
 ## Documentation
 
 | Page | What's inside |
