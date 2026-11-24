@@ -19,6 +19,8 @@
 ---
 
 > **Project status — read first.** BedWars is **not officially released yet**. It has been developed since **2022** by a **single developer** (no budget to hire a team; keeping the proprietary source closed is a deliberate choice). The build **updates frequently — the version number changes fast** — and updates are **not tracked here**: this repository keeps one fixed preview release ([Releases](https://github.com/Nerotek01/BedWars-Preview/releases)), while every update, fix and announcement is published in the **#changelog** channel of the [official Discord](https://discord.gg/kEPvGp8Yz7). Estimated time to public release: **it depends on the remaining work and circumstances — potentially up to a few months**, and it gets faster if people join to help. Details: [roadmap](docs/roadmap.md).
+>
+> **BUNGEE mode is still under active development** — hitting rough edges there is normal and expected. If you run into a Bungee bug, please report it and bear with us; **MULTIARENA** is the stable, battle-tested setup today.
 
 ## What this repository is
 
@@ -29,17 +31,13 @@
 | **Not the source** | BedWars is commercial, proprietary software; the source is not published here |
 | **Complete game documentation** | Every mechanic, command, permission and placeholder documented — see [docs/gameplay](docs/gameplay/README.md) |
 
-## The 30-second intro
+## The intro film
 
-What buying BedWars means: a serious, engineered product — written line by line, built and sealed with its own protection pipeline.
+What buying BedWars means: a serious, engineered product — one engineer, 258,586 lines of Java, written line by line since 2022. A 41-second look at the project behind the plugin (with sound):
 
-<p align="center">
-  <a href="https://github.com/Nerotek01/BedWars-Preview/releases/download/v1.0.0/bedwars-intro.mp4">
-    <img src="docs/assets/intro-poster.png" alt="Watch the 30-second BedWars intro film" width="720">
-  </a>
-</p>
+![The BedWars intro film](docs/assets/bedwars-intro.mp4)
 
-The film (MP4, 30 s, with sound) is attached to the [fixed preview release](https://github.com/Nerotek01/BedWars-Preview/releases) — click the poster to watch it there, or download it for your own review channel.
+*(The player plays inline above. For the best view, expand it full-screen from its controls.)*
 
 ## Documentation
 

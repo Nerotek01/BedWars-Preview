@@ -24,15 +24,12 @@ body:
       placeholder: "Paste the full /bw version output here"
     validations:
       required: true
-  - type: dropdown
+  - type: input
     id: server
     attributes:
       label: Server software
-      options:
-        - PandaSpigot 1.8.8
-        - Paper / PaperSpigot 1.8.8
-        - Spigot 1.8.8
-        - Other (describe in the report)
+      description: Type the exact server software and build you run (e.g. PandaSpigot 1.8.8 build #, PaperSpigot 1.8.8, Spigot 1.8.8…).
+      placeholder: "e.g. PandaSpigot 1.8.8 — write whatever you actually run"
     validations:
       required: true
   - type: dropdown
@@ -78,19 +75,19 @@ body:
     validations:
       required: true
   - type: dropdown
-    id: game-mode
+    id: game-state
     attributes:
-      label: Game mode (if it is match-related)
+      label: In which game state did it happen?
+      description: The state the arena was in when the bug occurred — as shown by /bw or the arena status.
       options:
-        - Solo
-        - Doubles
-        - 3v3v3v3
-        - 4v4v4v4
-        - Ranked
-        - Custom team setup
-        - Not applicable
+        - waiting (lobby, players joining)
+        - starting (countdown before the match)
+        - playing (match in progress)
+        - restarting (match ended, arena resetting)
+        - In the lobby / a menu (outside any arena)
+        - Not sure
     validations:
-      required: false
+      required: true
   - type: textarea
     id: what-happened
     attributes:
