@@ -33,11 +33,11 @@
 
 ## The intro film
 
-What buying BedWars means: a serious, engineered product — one engineer, 258,586 lines of Java, written line by line since 2022. A 41-second look at the project behind the plugin (with sound):
+What buying BedWars means: a serious, engineered product — one engineer, **258,569 lines of Java across 1,026 source files** (counted on the current build, 2026-11-24), written line by line since 2022. A 41-second look at the project behind the plugin (with sound):
 
-![The BedWars intro film](docs/assets/bedwars-intro.mp4)
+[![The BedWars intro film — press play](docs/assets/intro-poster.png)](https://github.com/Nerotek01/BedWars-Preview/releases/download/v1.0.0/bedwars-intro.mp4)
 
-*(The player plays inline above. For the best view, expand it full-screen from its controls.)*
+*(Click the frame to load the full 1080p film — logo, real code, the build pipeline, the vault being sealed. It is also attached to the [preview release](https://github.com/Nerotek01/BedWars-Preview/releases/tag/v1.0.0) and lives in this repository at [docs/assets/bedwars-intro.mp4](docs/assets/bedwars-intro.mp4).)*
 
 ## Documentation
 
@@ -67,7 +67,7 @@ What buying BedWars means: a serious, engineered product — one engineer, 258,5
 |---|---|
 | Address | `mc.hypeland.org` |
 | Region | Tehran, IR |
-| Software | PandaSpiggot 1.8.8 (protocol 47) |
+| Software | PandaSpigot 1.8.8 (protocol 47) |
 | Slots | 100 |
 | Running | The current BedWars test build — the server MOTD carries "Latest Version" and is updated with the newest build |
 | Access | No registration, no whitelist — just connect |
