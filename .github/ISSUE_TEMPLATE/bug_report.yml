@@ -10,6 +10,10 @@ body:
         appreciated — each one makes BedWars better, and reports from testers directly
         shape the next update. The more detail you provide, the faster it can be fixed.
 
+        **Before you write it:** check the complete game documentation — the answer might
+        be a documented default rather than a bug:
+        https://github.com/Nerotek01/BedWars-Preview/tree/Nerotek/docs/gameplay
+
         Purchase, license or setup questions do not belong here — open a ticket on the
         official Discord instead: https://discord.gg/kEPvGp8Yz7
   - type: input
@@ -25,10 +29,20 @@ body:
     attributes:
       label: Server software
       options:
-        - Spigot 1.8.8
-        - Paper / PaperSpigot 1.8.8
         - PandaSpigot 1.8.8
+        - Paper / PaperSpigot 1.8.8
+        - Spigot 1.8.8
         - Other (describe in the report)
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Deployment mode
+      options:
+        - MULTIARENA (lobby + arenas on one server)
+        - BUNGEE (lobby is the network proxy)
+        - Not sure
     validations:
       required: true
   - type: dropdown
@@ -41,6 +55,42 @@ body:
         - Live demo server (mc.hypeland.org)
     validations:
       required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: What part of the game does it affect?
+      options:
+        - Match flow (countdowns, respawn, rejoin, AFK, game end)
+        - Generators & resources
+        - Shop / Quick Buy / hotbar
+        - Team upgrades / traps
+        - Cosmetics
+        - Ranked / tournaments
+        - Replays
+        - Parties / chat / shout
+        - Spectator mode
+        - Stats / leaderboards / quests / XP
+        - Setup mode / arena creation / world manager
+        - Lobby / menus / NPCs / map selector
+        - BUNGEE networking / proxy
+        - Performance / TPS / memory
+        - Something else
+    validations:
+      required: true
+  - type: dropdown
+    id: game-mode
+    attributes:
+      label: Game mode (if it is match-related)
+      options:
+        - Solo
+        - Doubles
+        - 3v3v3v3
+        - 4v4v4v4
+        - Ranked
+        - Custom team setup
+        - Not applicable
+    validations:
+      required: false
   - type: textarea
     id: what-happened
     attributes:
@@ -60,11 +110,22 @@ body:
         3. ...
     validations:
       required: true
+  - type: dropdown
+    id: rate
+    attributes:
+      label: How often does it happen?
+      options:
+        - Every time (deterministic)
+        - Most of the time
+        - Sometimes / random
+        - Happened once
+    validations:
+      required: true
   - type: textarea
     id: expected
     attributes:
       label: Expected behavior
-      description: What should have happened instead?
+      description: What should have happened instead? If a gameplay rule seems wrong, the shipped default may be intentional — the documented defaults are in docs/gameplay.
     validations:
       required: true
   - type: textarea
@@ -73,12 +134,22 @@ body:
       label: Logs and debug output
       description: Console errors, `/bw debug` output or relevant config sections. Add screenshots if they help.
       render: text
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Java version, MongoDB/Redis in use, arena group and map — anything that helps reproduce your exact setup.
+      placeholder: "Java 21, MongoDB 6 local, Redis off, arena group: default, map: ..."
+    validations:
+      required: false
   - type: checkboxes
     id: checklist
     attributes:
       label: Before submitting
       options:
         - label: I searched the existing issues and this is not a duplicate.
+          required: true
+        - label: I checked the game documentation (docs/gameplay) and this is not documented default behavior.
           required: true
         - label: This is a bug report — not a purchase, license or support question (those go to Discord).
           required: true

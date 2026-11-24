@@ -1,13 +1,6 @@
-<!--
-  BedWars Preview — logo slot.
-  When the official plugin logo is available, place it at assets/logo.png and
-  replace the "BedWars" wordmark heading below with:
-  <img src="assets/logo.png" alt="BedWars" width="240">
--->
-
 <div align="center">
 
-# BedWars
+<img src="assets/logo.png" alt="BedWars" width="200">
 
 **Competitive BedWars for Minecraft 1.8.8 — Spigot · Paper · PandaSpigot**
 
@@ -38,13 +31,10 @@
 
 ## Evidence at a glance
 
-The two short recordings below are generated from the real project tree — every number on them was counted from the source, not written by hand.
+The recording below is generated from the real project tree — every number on it was counted from the source, not written by hand.
 
 <p align="center">
-  <img src="docs/assets/architecture.gif" alt="BedWars system architecture, built up layer by layer" width="820">
-</p>
-<p align="center">
-  <img src="docs/assets/stats.gif" alt="Terminal scan of the BedWars codebase: files, lines, API events, commands, cosmetics" width="700">
+  <img src="docs/assets/project-tree.gif" alt="The BedWars project tree expanding in an IDE — the real measured structure, module by module" width="820">
 </p>
 
 Full breakdown, methodology and the complete module map: **[docs/architecture.md](docs/architecture.md)**
@@ -53,7 +43,8 @@ Full breakdown, methodology and the complete module map: **[docs/architecture.md
 
 | Page | What's inside |
 |---|---|
-| [Features](docs/features.md) | What the plugin does — game core, shop & upgrades, cosmetics, ranked, replays, networking |
+| **[Gameplay — the complete game documentation](docs/gameplay/README.md)** | **Everything about BedWars as a game:** [match flow & rules](docs/gameplay/match-flow.md), [generators & shop](docs/gameplay/generators-and-shop.md), [team upgrades & traps](docs/gameplay/team-upgrades.md), [player systems](docs/gameplay/player-systems.md), [commands & permissions](docs/gameplay/commands-and-permissions.md), [configuration map](docs/gameplay/configuration.md) |
+| [Features](docs/features.md) | What the plugin does — the system map behind the gameplay pages |
 | [Architecture & evidence](docs/architecture.md) | Measured code statistics, module map, how the shipped jar is built and protected |
 | [Requirements](docs/requirements.md) | The stack (Linux, Java 21, MongoDB, PlaceholderAPI), who this plugin is for, and why 1.8.8 |
 | [Test before you buy](docs/testing.md) | The 2-day test loader: rules, security behavior disclosed **up front**, and answers to every question we could anticipate |

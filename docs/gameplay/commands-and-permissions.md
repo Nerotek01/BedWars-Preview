@@ -1,0 +1,116 @@
+# Commands & permissions
+
+The complete command surface of BedWars, as registered in the current build's command registry (`Configs/commands.yml`) and `plugin.yml`.
+
+## The command registry
+
+Every command — root commands and every `/bw` subcommand — can be **individually toggled on/off and given a custom permission** in `Configs/commands.yml` (146 toggle nodes). Disabling a parent node disables its whole subtree (disabling `BW` removes every `/bw` subcommand).
+
+`PREFIX-FREE-ROOTS` optionally exposes chosen subcommands without the `bw` prefix (e.g. enabling `/cosmetics` and `/quickbuy` next to their `/bw` forms) — default: none.
+
+## Root commands
+
+| Command | Purpose |
+|---|---|
+| `/bw` | The main tree — below |
+| `/spectate` | Spectate a running arena (enabled for all players by default) |
+| `/party` | Party system — invites, warp, polls, chat (see [player systems](player-systems.md#parties)) |
+| `/stats` | Personal statistics menu |
+| `/shout` | Shout across the arena chat (2 s cooldown; `!` prefix also triggers it) |
+| `/rejoin` | Rejoin your running arena within the rejoin window |
+| `/leave` | Leave the current arena |
+| `/replay` | Replay system — browse and watch recorded matches |
+| `/quests` | Daily / weekly quests |
+| `/hotbar` | Hotbar manager (category-to-slot preferences) |
+| `/spawn` | Return to the arena spawn / lobby |
+| `/map` | Map selector |
+| `/practice` · `/invispractice` · `/bwpracticeadmin` | Practice add-on (temporarily disabled) |
+| `/privategames` | Private Games add-on (temporarily disabled) |
+
+## The `/bw` tree
+
+**Player-facing**
+
+| Subcommand | Purpose |
+|---|---|
+| `join` | Join an arena — `map <arena>`, `group <group>`, `random`, or with permission `forcejoin` |
+| `join ranked` | Join the ranked queue |
+| `leave` · `quit` | Leave the current arena |
+| `gui` · `map-gui` | The `/bw menu` hub and the map selector GUI |
+| `stats` | Statistics (also root `/stats`) |
+| `leaderboard` | `create` / `remove` / `list` / `tp` leaderboard holograms |
+| `cosmetics` | `menu`, `search`, `help`, `set`, `setplayerlocation`, `setpreviewlocation`, `setislandtopperposition` |
+| `quickbuy` | Quick Buy editor |
+| `upgradesmenu` | Team upgrades menu |
+| `teleporter` | Spectator teleporter |
+| `quests` | Quests menu |
+| `replay` | Replay system |
+| `ranked` | Ranked info/queue |
+| `level` | Level / XP info |
+| `hotbar` | Hotbar manager |
+| `spawn` | Spawn / lobby return |
+| `npc` | Join-NPC management (permission-gated) |
+| `help` | Command help |
+
+**Operator & setup**
+
+| Subcommand | Purpose |
+|---|---|
+| `setuparena` | Arena setup wizard — **Guided** (step-by-step with auto-validation), **Staff** (read-only audit), **Developer** (classic command set) |
+| `setup` | Setup-mode session controls |
+| `start` | Start / shorten / force-start the countdown (permissions) |
+| `admin` | Admin toolkit — freeze, revive, setteam, event skip/rollback, rotatebed, build mode |
+| `debug` | Live arena event feed for debugging |
+| `proxydebug` | Operations dashboard for the BUNGEE topology |
+| `version` | Build info with live TPS, worker-thread CPU and JVM heap |
+| `clonearena` | Clone an arena (async, sub-second builds) |
+| `enablearena` / `disablearena` | Enable/disable arenas (with confirmation menus for disable-all) |
+| `arenagroup` | Arena group management |
+| `build` | Admin build mode in protected areas |
+| `maintenance` | `on` / `off` / `confirm` / `cancel` / `status` maintenance mode |
+| `manager` | World manager — `list`, `info`, `import`, `load`, `unload`, `goto`, `delete` (native `.bw` worlds) |
+| `importstats` | Migrate stats from other BedWars plugins |
+| `reset` | Wipe player data (console-only) |
+| `reload` | Configuration reload |
+| `remove` | Arena removal |
+| `save` | Save arena/world state (with confirmation menu) |
+| `token` · `tph` · `gui` | Economy token info; staff teleport-out (pull); hub GUI |
+| `pg` | Party-group utilities |
+| `level` · `importstats` | See above |
+
+> The exact node set is the registry above — 146 nodes — and the `/bw help` output always reflects the live registry (disabled commands disappear from tab-completion and help).
+
+## Permissions
+
+Both namespaces work: the modern **`bw.*`** namespace and the legacy-compatible **`bedwars.*`** namespace (identical nodes). Defaults below are per `plugin.yml`:
+
+| Node | Default | Grants |
+|---|---|---|
+| `bw.setup` / `bedwars.setup` | op | Arena setup commands and sessions; direct joins to Bungee game servers (setup/staff gate) |
+| `bw.vip` / `bedwars.vip` | false | VIP slot priority when joining full arenas |
+| `bw.admin` / `bedwars.admin` | op | Admin commands (force join, admin build, …) |
+| `bw.forcejoin` / `bedwars.forcejoin` | op | `/bw join forcejoin` on the Bungee lobby |
+| `bw.spectate` | true | Spectating games |
+| `bedwars.forcestart` | op | Force-start arena countdowns |
+| `bedwars.cmd.bypass` | op | Bypass blocked-command restrictions inside arenas |
+| `bedwars.groups` | op | Manage arena groups |
+| `bedwars.build` | op | Build in protected arena areas |
+| `bedwars.clone` | op | Clone arenas |
+| `bedwars.enableRotation` | op | Enable/disable arenas |
+| `bedwars.npc` | op | Manage join NPCs |
+| `bedwars.shout` | true | Use shout |
+| `bedwars.shout.bypass` | op | Bypass the shout cooldown |
+| `bedwars.tph` | op | Teleport players out of arenas (staff pull) |
+| `bedwars.party` | true | Party commands |
+| `bedwars.leaderboard.admin` | op | Create/remove leaderboard holograms |
+| `bedwars.setup.bypass` | false | Teleport into worlds that are in setup mode |
+| `bedwars.practice.use` | true | Practice command (while the add-on is enabled) |
+| `bedwars.practice.admin` | op | Practice admin commands |
+| `bedwars.practice.chat.spy` | op | Practice chat as spectator |
+| `bw.*` / `bedwars.*` | op | All of the above (includes `ranked.join`, `ranked.tournament.start`, `ranked.debug`, `economy`, `level`, `stats.others`, `replay.setwaiting`, `proxydebug`, `start.debug`) |
+
+**Command-node permissions:** on top of these, every one of the 146 command registry nodes can be given its own custom permission string in `Configs/commands.yml` — so a network can, for example, gate `/bw join ranked` behind a donor permission without touching plugin.yml nodes.
+
+## Related API surface
+
+Commands are themselves an extension point — implement `ParentCommand`/`SubCommand` from the API module to hang your own commands into the `/bw` tree with the same permissions, tab-completion and toggle/permission overrides: [developer API](../developer-api.md#custom-commands).

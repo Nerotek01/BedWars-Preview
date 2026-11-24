@@ -2,6 +2,8 @@
 
 What the plugin does. This page is a map, not a brochure: every system listed here is live in the current build and can be tested with the [2-day test loader](testing.md). The full feature set is larger than any page can usefully list — what follows are the systems testers will touch most.
 
+For the game itself — how a match plays, every mechanic with its shipped default value, the shop, the upgrades, the traps — there is a dedicated complete section: **[docs/gameplay](gameplay/README.md)**.
+
 The build **updates frequently** (version numbers change fast); the feature list below tracks the current line. Notable recent changes are summarized at the bottom.
 
 ## Game core

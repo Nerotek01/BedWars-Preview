@@ -8,14 +8,10 @@ Two rules this page follows:
 2. **Methodology or it didn't happen.** Each table says what was counted and how.
 
 <p align="center">
-  <img src="assets/architecture.gif" alt="BedWars system architecture, built up layer by layer" width="820">
+  <img src="assets/project-tree.gif" alt="The BedWars project tree expanding in an IDE — the real measured structure, module by module" width="820">
 </p>
 
 ## The codebase, measured
-
-<p align="center">
-  <img src="assets/stats.gif" alt="Terminal scan of the BedWars codebase" width="700">
-</p>
 
 | Measurement | Value | How it was counted |
 |---|---|---|
@@ -79,6 +75,6 @@ Stated plainly, because a buyer deserves the full picture **before** paying:
 4. **The loader makes zero network calls.** There is no licensing server, no phone-home, no telemetry — validation is entirely local cryptography. (Verified: the loader module contains no URL/Socket/HTTP code.)
 5. Tampering: the vault is integrity-checked (HMAC). A cryptographic proof of post-distribution modification triggers the tamper response — the local installation is wiped with random bytes and the license is permanently revoked. The rules around this are documented in [testing](testing.md) and [license](license.md); they are enforced only on verified tampering, never on crashes or honest bug reports.
 
-## Why GIFs instead of screenshots?
+## Why a generated recording instead of screenshots?
 
-Game screenshots and video captures of the running plugin are on the roadmap of this repository — the demo server (`mc.hypeland.org`) shows the live product in the meantime. The recordings on this page prove something different: **the size and shape of the thing you are buying**, which a gameplay clip cannot. Both kinds of evidence will be published here.
+Game screenshots and video captures of the running plugin are on the roadmap of this repository — the demo server (`mc.hypeland.org`) shows the live product in the meantime. The recording on this page proves something different: **the size and shape of the thing you are buying**, which a gameplay clip cannot. The project-tree animation walks the real repository structure — the same modules, packages and add-ons counted in the tables above — so the branching you see is the branching that ships. Both kinds of evidence will be published here.
