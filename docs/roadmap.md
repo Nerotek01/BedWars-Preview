@@ -39,7 +39,7 @@ The project is **not stopping** — it has been advancing continuously since 202
 
 | Channel | What |
 |---|---|
-| [Releases](https://github.com/Nerotek01/BedWars-Preview/releases) | The one fixed preview release — the 41-second intro film and preview material |
+| [Releases](https://github.com/Nerotek01/BedWars-Preview/releases) | The one fixed preview release — the 65-second intro film and preview material |
 | [Issues](https://github.com/Nerotek01/BedWars-Preview/issues) | Open bug tracker — your reports shape the updates |
 | [Discord #changelog](https://discord.gg/kEPvGp8Yz7) | **Every update, fix and announcement — as it lands** |
 | [Discord](https://discord.gg/kEPvGp8Yz7) | Announcements, tickets, direct access to the developer |
