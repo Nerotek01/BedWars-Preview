@@ -83,7 +83,7 @@ Verified online on 2026-11-24. Region and software facts checked against the liv
 
 ## Pricing and license
 
-**Pricing has not been determined yet.** The plugin is pre-release; the final price will be announced with the official release. The license is permanent and covers an owner's whole network — full terms and the no-refund policy: **[docs/license.md](docs/license.md)**.
+Pricing and purchase live on the **official store** — [store.hypeland.org/resources/bedwars](https://store.hypeland.org/resources/bedwars). One payment buys a **permanent license** that covers an owner's whole network — no subscriptions, no per-server fees. This repository deliberately quotes no prices; everything binding is on the store and the official Discord. Full terms and the no-refund policy: **[docs/license.md](docs/license.md)**.
 
 ## License
 

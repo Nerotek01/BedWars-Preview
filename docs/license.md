@@ -1,8 +1,8 @@
 # License & pricing
 
-## Pricing — not determined yet
+## Pricing
 
-**The price has not been set.** BedWars is pre-release; pricing will be announced with the official release, on the store and through the official Discord. Nothing on this repository will quote a number until it is final — if you see a price for BedWars anywhere other than the official channels at release time, it is not official.
+Current pricing and purchase are handled on the **official store** — [store.hypeland.org/resources/bedwars](https://store.hypeland.org/resources/bedwars) — and through the official Discord. This repository deliberately quotes no numbers: if you see a price for BedWars anywhere **other than the official store or the official Discord**, it is not official.
 
 What is already decided about pricing:
 
