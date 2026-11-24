@@ -46,3 +46,11 @@ This is the most frequently questioned choice, so it deserves a straight answer.
 ## A note on scale
 
 "Professional" does not mean "only giant networks". A single well-run MULTIARENA server with a few arenas is a perfectly normal deployment. What the requirements actually filter for is **operational seriousness** — a real server with a real operator — rather than size.
+
+## Anti-cheat and exploit posture
+
+**No known exploits.** At the time of each published preview build there are no known exploits — and if one is ever found, that is exactly what this preview repository exists to catch: report it through [Issues](https://github.com/Nerotek01/BedWars-Preview/issues) and it is fixed as a normal bug.
+
+**Designed to coexist with anti-cheat platforms.** BedWars is a server-side plugin — no client mod, no injected client code. Game teleports (respawns, lobby returns, arena re-joins) are routed through the plugin's built-in **teleport shield** instead of raw teleport spam, inventory restorations rebuild state directly rather than replaying fake player input — the two usual sources of false positives for movement anti-cheats.
+
+**If a specific anti-cheat flags BedWars activity anyway**, it is worth a report: test with it during a 2-day window and file the details (anti-cheat name, version, the flagged check) through the [bug-report template](../.github/ISSUE_TEMPLATE/bug_report.yml) — its environment field exists exactly for this, and compatibility reports are wanted.
