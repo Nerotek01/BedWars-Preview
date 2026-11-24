@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/logo.png" alt="BedWars" width="200">
+# BedWars
 
 **Competitive BedWars for Minecraft 1.8.8 — Spigot · Paper · PandaSpigot**
 
@@ -18,7 +18,7 @@
 
 ---
 
-> **Project status — read first.** BedWars is **not officially released yet**. It has been developed since **2022** by a **single developer** (no budget to hire a team; keeping the proprietary source closed is a deliberate choice). The build **updates frequently — the version number changes fast**, so this page never pins one: the latest test build always lives in [Releases](https://github.com/Nerotek01/BedWars-Preview/releases). Estimated time to public release: **it depends on the remaining work and circumstances — potentially up to a few months**, and it gets faster if people join to help. Details: [roadmap](docs/roadmap.md).
+> **Project status — read first.** BedWars is **not officially released yet**. It has been developed since **2022** by a **single developer** (no budget to hire a team; keeping the proprietary source closed is a deliberate choice). The build **updates frequently — the version number changes fast** — and updates are **not tracked here**: this repository keeps one fixed preview release ([Releases](https://github.com/Nerotek01/BedWars-Preview/releases)), while every update, fix and announcement is published in the **#changelog** channel of the [official Discord](https://discord.gg/kEPvGp8Yz7). Estimated time to public release: **it depends on the remaining work and circumstances — potentially up to a few months**, and it gets faster if people join to help. Details: [roadmap](docs/roadmap.md).
 
 ## What this repository is
 
@@ -27,25 +27,27 @@
 | **Preview hub** | Run the **full plugin on your own server** with the [2-day test loader](docs/testing.md) |
 | **Bug-report hub** | [Issues](https://github.com/Nerotek01/BedWars-Preview/issues) is the one open section — bug reports and collaboration are welcome |
 | **Not the source** | BedWars is commercial, proprietary software; the source is not published here |
-| **Evidence, not adjectives** | Closed source invites skepticism — so every claim on these pages is backed by measured numbers: see below |
+| **Complete game documentation** | Every mechanic, command, permission and placeholder documented — see [docs/gameplay](docs/gameplay/README.md) |
 
-## Evidence at a glance
+## The 30-second intro
 
-The recording below is generated from the real project tree — every number on it was counted from the source, not written by hand.
+What buying BedWars means: a serious, engineered product — written line by line, built and sealed with its own protection pipeline.
 
 <p align="center">
-  <img src="docs/assets/project-tree.gif" alt="The BedWars project tree expanding in an IDE — the real measured structure, module by module" width="820">
+  <a href="https://github.com/Nerotek01/BedWars-Preview/releases/download/v1.0.0/bedwars-intro.mp4">
+    <img src="docs/assets/intro-poster.png" alt="Watch the 30-second BedWars intro film" width="720">
+  </a>
 </p>
 
-Full breakdown, methodology and the complete module map: **[docs/architecture.md](docs/architecture.md)**
+The film (MP4, 30 s, with sound) is attached to the [fixed preview release](https://github.com/Nerotek01/BedWars-Preview/releases) — click the poster to watch it there, or download it for your own review channel.
 
 ## Documentation
 
 | Page | What's inside |
 |---|---|
-| **[Gameplay — the complete game documentation](docs/gameplay/README.md)** | **Everything about BedWars as a game:** [match flow & rules](docs/gameplay/match-flow.md), [generators & shop](docs/gameplay/generators-and-shop.md), [team upgrades & traps](docs/gameplay/team-upgrades.md), [player systems](docs/gameplay/player-systems.md), [commands & permissions](docs/gameplay/commands-and-permissions.md), [configuration map](docs/gameplay/configuration.md) |
+| **[Gameplay — the complete game documentation](docs/gameplay/README.md)** | **Everything about BedWars as a game:** [match flow & rules](docs/gameplay/match-flow.md), [generators & shop](docs/gameplay/generators-and-shop.md), [team upgrades & traps](docs/gameplay/team-upgrades.md), [player systems](docs/gameplay/player-systems.md), [commands & permissions](docs/gameplay/commands-and-permissions.md), [placeholders](docs/gameplay/placeholders.md), [configuration map](docs/gameplay/configuration.md) |
 | [Features](docs/features.md) | What the plugin does — the system map behind the gameplay pages |
-| [Architecture & evidence](docs/architecture.md) | Measured code statistics, module map, how the shipped jar is built and protected |
+| [Architecture](docs/architecture.md) | How the plugin is engineered, and how the shipped jar is built and protected |
 | [Requirements](docs/requirements.md) | The stack (Linux, Java 21, MongoDB, PlaceholderAPI), who this plugin is for, and why 1.8.8 |
 | [Test before you buy](docs/testing.md) | The 2-day test loader: rules, security behavior disclosed **up front**, and answers to every question we could anticipate |
 | [Developer API](docs/developer-api.md) | Public API: 41 events, the add-on SPI, utilities and PlaceholderAPI expansions |
@@ -58,7 +60,7 @@ Full breakdown, methodology and the complete module map: **[docs/architecture.md
 
 | Way to evaluate | What you get |
 |---|---|
-| **[2-day test loader](docs/testing.md)** | The full plugin on **your own server for 2 days** — from [Releases](https://github.com/Nerotek01/BedWars-Preview/releases) or a [Discord ticket](https://discord.gg/kEPvGp8Yz7) |
+| **[2-day test loader](docs/testing.md)** | The full plugin on **your own server for 2 days** — issued personally through a [Discord ticket](https://discord.gg/kEPvGp8Yz7) |
 | **Live demo server** | Connect to `mc.hypeland.org` and play the current build on a real network |
 
 ### Live demo
@@ -93,6 +95,6 @@ BedWars is proprietary commercial software — Copyright (c) 2022–2026 Nerotek
 
 **Test it. Break it. Report it.**
 
-[Get the 2-day test loader](https://github.com/Nerotek01/BedWars-Preview/releases) · [Join the Discord](https://discord.gg/kEPvGp8Yz7) · [Visit the store](https://store.hypeland.org/resources/bedwars)
+[Follow the updates — Discord #changelog](https://discord.gg/kEPvGp8Yz7) · [Get the 2-day test loader](docs/testing.md) · [Visit the store](https://store.hypeland.org/resources/bedwars)
 
 </div>

@@ -101,7 +101,7 @@ No need — the purchase replaces the loader with the permanent jar, and your co
 <details>
 <summary><b>Why not just publish the jar like a normal plugin?</b></summary>
 
-The source is the product. Unprotected distribution of a 258K-line proprietary codebase ends exactly one way, so the protection model is local cryptography instead of an always-online DRM — which is also why the loader never phones home.
+The source is the product. Unprotected distribution of a proprietary codebase this valuable ends exactly one way, so the protection model is local cryptography instead of an always-online DRM — which is also why the loader never phones home.
 
 </details>
 <details>

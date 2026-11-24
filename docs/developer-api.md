@@ -1,6 +1,6 @@
 # Developer API
 
-BedWars ships a real public API — the `bedwars_api` module: **101 classes, 41 Bukkit events, an add-on SPI, and ~165 PlaceholderAPI identifiers across 3 expansions**. It is the same API the plugin's own 38 internal add-on modules build against. Everything below is taken from the shipped API surface.
+BedWars ships a real public API: **41 Bukkit events, an add-on SPI, custom commands, utilities and PlaceholderAPI identifiers across 3 expansions**. It is the same API the plugin's own internal add-ons build against, and everything below is taken from the shipped API surface.
 
 > **Status note:** the API is stable in shape but the plugin is pre-release — individual additions land with updates (which are frequent). Compile against the `bedwars_api` module; it is delivered with every distribution, and testers can request it through a [Discord ticket](https://discord.gg/kEPvGp8Yz7).
 
@@ -124,15 +124,15 @@ public void onShopBuy(ShopBuyEvent e) {
 
 The command layer is itself an API: implement `ParentCommand` / `SubCommand` (from `com.nerotek01.bedwars.api.command`) to hang your own commands into the `/bw` tree with the same permissions, tab-completion and toggle/permission overrides the built-in 146 command nodes get in `Configs/commands.yml`.
 
-## PlaceholderAPI — 3 expansions, ~165 identifiers
+## PlaceholderAPI — 3 expansions
 
 | Expansion | Sample identifiers |
 |---|---|
-| `bedwars` (main) | `%bedwars_version%`, `%bedwars_online_players%`, `%bedwars_server_ip%`, `%bedwars_arena_players%`, `%bedwars_arena_state%`, `%bedwars_team_alive%`, `%bedwars_team_color%`, `%bedwars_player_team%`, `%bedwars_language%`, plus per-player stats (`wins`, `final_kills`, `fkdr`, `wlr`, `bedsdestroyed`, …) |
-| `bedwarsranked` | Ranked stats and profile values |
-| `bedwarscosmetics` | Selected/owned cosmetics, category values (58 identifiers) |
+| `bedwars` (main) | `%bedwars_version%`, `%bedwars_online_players%`, `%bedwars_server_ip%`, `%bedwars_arena_players%`, `%bedwars_arena_state%`, `%bedwars_team_alive%`, `%bedwars_team_color%`, `%bedwars_player_team%`, `%bedwars_language%`, plus per-player stats (`wins`, `finalkills`, `fkdr`, `wlr`, `bedsdestroyed`, …) — and ranked values via the `rbw_` routing |
+| `ranked` | Ranked stats and profile values (`%ranked_stats_*%`, `%ranked_position%`, …) |
+| `cosmetics` | Selected/owned cosmetics, per-category collection values (58 identifiers) |
 
-The main expansion resolves both `%bedwars_<key>%` (self) and `%bedwars_<key>_<player>%` (target player) forms for stats.
+The main expansion resolves both `%bedwars_<key>%` (self) and `%bedwars_<key>_<player>%` (target player) forms for stats. The complete identifier reference: [gameplay/placeholders](gameplay/placeholders.md).
 
 ## Extending further
 

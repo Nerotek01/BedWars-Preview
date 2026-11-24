@@ -2,7 +2,7 @@
 
 ## Where the project stands
 
-BedWars is **pre-release and actively developed**. It has been built since **2022** by a **single developer** — a deliberate constraint shaped by two realities: no budget to hire a team, and keeping the proprietary source closed (the source is the product). The codebase now measures 258,586 lines of Java across 1,026 files ([evidence](architecture.md)).
+BedWars is **pre-release and actively developed**. It has been built since **2022** by a **single developer** — a deliberate constraint shaped by two realities: no budget to hire a team, and keeping the proprietary source closed (the source is the product). What the public can verify instead of source: the [complete game documentation](gameplay/README.md), the [developer API](developer-api.md), the [2-day test loader](testing.md) and the live demo server.
 
 ## Release timing — the honest version
 
@@ -25,7 +25,7 @@ They were switched off deliberately rather than shipped half-finished; no return
 
 ## Versioning policy
 
-- The build **updates frequently — version numbers change fast**, so documentation here does not pin them. The latest test build is always in [Releases](https://github.com/Nerotek01/BedWars-Preview/releases); the demo server MOTD carries "Latest Version" and is updated in step.
+- The build **updates frequently — version numbers change fast**, and updates are **not tracked on GitHub**: this repository keeps one fixed preview release, while every update, fix and announcement is published in the **#changelog** channel of the [official Discord](https://discord.gg/kEPvGp8Yz7). The demo server MOTD carries "Latest Version" and is updated in step.
 - Only the **current build line is supported and documented**. There is no legacy-version support and no old-version history kept here — older builds are not relevant to buyers or testers, and the current line is what the loader delivers.
 - Breaking configuration changes are avoided; new config keys merge additively into existing files without touching your values.
 
@@ -39,7 +39,8 @@ The project is **not stopping** — it has been advancing continuously since 202
 
 | Channel | What |
 |---|---|
-| [Releases](https://github.com/Nerotek01/BedWars-Preview/releases) | Every test build, as it lands |
+| [Releases](https://github.com/Nerotek01/BedWars-Preview/releases) | The one fixed preview release — the 30-second intro film and preview material |
 | [Issues](https://github.com/Nerotek01/BedWars-Preview/issues) | Open bug tracker — your reports shape the updates |
+| [Discord #changelog](https://discord.gg/kEPvGp8Yz7) | **Every update, fix and announcement — as it lands** |
 | [Discord](https://discord.gg/kEPvGp8Yz7) | Announcements, tickets, direct access to the developer |
 | Demo server `mc.hypeland.org` | Always running the current build |

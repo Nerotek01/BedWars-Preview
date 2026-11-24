@@ -1,8 +1,12 @@
 # BedWars — the complete game documentation
 
-This section documents **everything about BedWars as a game** — how a match flows, every mechanic with its real default value, the shop, the upgrades, the traps, the cosmetics, the ranked and replay systems, every command and every permission.
+<p align="center">
+  <img src="../assets/logo.png" alt="BedWars" width="240">
+</p>
 
-It is the companion to the technical pages: [features](../features.md) (the system map), [architecture](../architecture.md) (the measured codebase), [requirements](../requirements.md) (the stack), [developer API](../developer-api.md) (for plugin developers), [performance](../performance.md), [testing](../testing.md), [license](../license.md).
+This section documents **everything about BedWars as a game** — how a match flows, every mechanic with its real default value, the shop, the upgrades, the traps, the cosmetics, the ranked and replay systems, every command, every permission and every placeholder.
+
+It is the companion to the technical pages: [features](../features.md) (the system map), [architecture](../architecture.md) (how the plugin is engineered), [requirements](../requirements.md) (the stack), [developer API](../developer-api.md) (for plugin developers), [performance](../performance.md), [testing](../testing.md), [license](../license.md).
 
 > **How to read the numbers.** Every default in these pages is taken from the shipped configuration of the current build — they are the values testers get out of the box, not marketing copy. Nearly all of them are configurable (5,674 keys across 52 config files); where a value differs per game mode or arena group, that is called out. The build updates frequently, so pages here describe the current line rather than pinning version numbers.
 
@@ -19,6 +23,7 @@ BedWars is a team-versus-team survival game: teams spawn on their own island, re
 | [Team upgrades & traps](team-upgrades.md) | The six upgrade tracks with real costs and effects, the four traps, the trap queue |
 | [Player systems](player-systems.md) | Cosmetics, statistics, leaderboards, XP & levels, parties, quests, replays, ranked, spectator, languages, per-player settings |
 | [Commands & permissions](commands-and-permissions.md) | The complete command tree and every permission node, with defaults |
+| [Placeholders](placeholders.md) | The complete PlaceholderAPI reference — every identifier across the three expansions |
 | [Configuration map](configuration.md) | All shipped config files grouped by purpose, and how config auto-merging works |
 
 ## Game modes
