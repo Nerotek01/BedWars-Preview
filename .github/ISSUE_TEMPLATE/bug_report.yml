@@ -17,7 +17,7 @@ body:
     attributes:
       label: BedWars version
       description: Run `/bw version` in-game and paste the output (version, TPS, Java).
-      placeholder: "e.g. Bed-Wars 0.5.0 — /bw version output"
+      placeholder: "Paste the full /bw version output here"
     validations:
       required: true
   - type: dropdown
@@ -36,7 +36,7 @@ body:
     attributes:
       label: Which build are you testing?
       options:
-        - 1-day test loader (from Releases)
+        - 2-day test loader (from Releases)
         - Premium version (purchased)
         - Live demo server (mc.hypeland.org)
     validations:
