@@ -22,7 +22,7 @@ If you are running a small casual server with a shared host panel and no databas
 | **Spigot / Paper / PandaSpigot 1.8.8** | Required | Single-version focus — see the next section |
 | **PlaceholderAPI** | Required (plugin) | Text and scoreboard integration point |
 | **MongoDB** | Required | Durable per-player data: stats, cosmetics, progression, ranked profiles |
-| **Redis** | Optional | Pub/sub cache invalidation, cross-server parties, instant coin/level sync, crash recovery |
+| **Redis** | Optional (fail-fast switch) | Pub/sub cache invalidation, cross-server parties, instant coin/level sync, crash recovery. Since v0.6.2, `DATABASE.REDIS.REQUIRED: true` makes the server refuse to start while Redis is down — recommended for production networks |
 | **Vault** | Optional | External economy hook |
 | **Citizens** | Optional | Shopkeeper skin cosmetics and join NPCs |
 

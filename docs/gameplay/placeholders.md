@@ -1,6 +1,8 @@
 # Placeholders — the complete reference
 
-BedWars ships **three PlaceholderAPI expansions**: the main `bedwars` expansion, the `ranked` expansion and the `cosmetics` expansion. This page lists every identifier they resolve, taken from the shipped expansion code. All of them work wherever PlaceholderAPI does — scoreboards, tab, chat, holograms, placeholders in any plugin that supports PAPI.
+BedWars ships **three PlaceholderAPI expansions**: the main `bed-wars` expansion, the `ranked` expansion and the `cosmetics` expansion. This page lists every identifier they resolve, taken from the shipped expansion code. All of them work wherever PlaceholderAPI does — scoreboards, tab, chat, holograms, placeholders in any plugin that supports PAPI.
+
+> **Two spellings, one set of placeholders.** In external plugins that resolve PlaceholderAPI you must use the expansion identifier: `%bed-wars_<param>%` (e.g. `%bed-wars_stats_kills%`). The `%bedwars_<param>%` spelling used throughout this page is resolved by BedWars' built-in replacer inside its own menus, holograms and collection counters. The parameter paths are identical either way. Every token was re-verified end to end in the v0.6.4 placeholder audit (110 tokens across 320 language keys), and list messages centrally resolve `{prefix}` / `{server_ip}`.
 
 - The main expansion also accepts a **target player** form for statistics: `%bedwars_<key>_<playername>%` resolves that player's value.
 - Server/arena values resolve against the viewing player's context.
@@ -87,7 +89,7 @@ The dedicated ranked expansion resolves the same ranked values without the `rbw_
 
 ## Expansion 3 — `%cosmetics_*%`
 
-Per-category collection progress — `<category>` is one of: `victory_dance`, `final_kill`, `death_cry`, `shopkeeper_skin`, `kill_message`, `glyph`, `bed_destroy`, `wood_skin`, `projectile_trail`, `spray`.
+Per-category collection progress — `<category>` is one of: `victory_dance`, `final_kill`, `death_cry`, `shopkeeper_skin`, `kill_message`, `glyph`, `bed_destroy`, `wood_skin`, `projectile_trail`, `spray`, `island_topper`.
 
 | Placeholder | Value |
 |---|---|

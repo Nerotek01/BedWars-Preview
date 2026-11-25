@@ -83,6 +83,8 @@ Daily and weekly quests with internal-economy rewards and optional console comma
 - **Per-viewer isolated worlds** — two viewers watching the same replay never see each other
 - Favorites and a restore window; replay exit restores the pre-replay game mode and flight state
 - Waiting-lobby blocks are removed correctly on record (replay fidelity fixes are active in the current line)
+- **v0.6.2 recorder fix**: replays are recorded **and** watchable again — a registration bug and the BWR10 format gates had silently rejected post-v0.5.0 recordings (verified end to end). Fireball fire sync, NPC look-at, deposit popups and the end-screen item stomp all replay faithfully (v0.6.2 / v0.6.3)
+- **Replay trash**: deletions land in a 7-day trash (zip-compressed off the main thread), restorable with per-player cooldowns; replays auto-delete after 30 days and are capped at 200 per player with 80%-full warnings
 - Per-player replay settings live in the game settings menu
 
 ## Ranked

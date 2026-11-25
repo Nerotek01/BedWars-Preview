@@ -80,12 +80,12 @@ This page maps every shipped config to what it does. Values shown elsewhere in t
 
 | File | Governs |
 |---|---|
-| root `config.yml` | database (MongoDB — required; Redis optional), storage modes, core toggles |
+| root `config.yml` | database (MongoDB — required; Redis optional, with the v0.6.2 `DATABASE.REDIS.REQUIRED` fail-fast switch), storage modes, core toggles |
 | (Redis / MongoDB sections) | cross-server party sync, cache invalidation, coin/level sync |
 
 ## Reading order for a new operator
 
-1. `config.yml` — connect your MongoDB (and Redis if you have it)
+1. `config.yml` — connect your MongoDB (and Redis if you have it; set `DATABASE.REDIS.REQUIRED: true` on production networks so a Redis outage stops the server at boot instead of degrading)
 2. `server.yml` — choose MULTIARENA or BUNGEE
 3. `countdowns.yml` + `generators.yml` — match pacing to your community
 4. `commands.yml` — disable what your network does not use

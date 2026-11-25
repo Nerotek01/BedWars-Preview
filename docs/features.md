@@ -49,8 +49,8 @@ Three expansions — the main `%bedwars_*%` (stats, live game state, arena and t
 
 ## Configurability
 
-- 5,674 configuration keys shipped across 52 generated config files — from generator timings to hologram line spacing; the [configuration map](gameplay/configuration.md) groups every file by purpose
-- Every command can be toggled on/off and given a custom permission in `Configs/commands.yml` (146 toggle nodes)
+- Over 5,900 configuration keys shipped across 53 generated config files — from generator timings to hologram line spacing; the [configuration map](gameplay/configuration.md) groups every file by purpose
+- Every command can be toggled on/off and given a custom permission in `Configs/commands.yml` (89 command toggle nodes)
 - Per-player settings menus (game and replay settings), stored per player in MongoDB/Redis or YAML
 - Configuration auto-update: new keys merge into existing files additively — custom values are never touched
 - Localization built in: drop a `language<iso>.yml` into `Languages/` and it auto-registers; players each pick their own language
@@ -66,7 +66,7 @@ Three expansions — the main `%bedwars_*%` (stats, live game state, arena and t
 ## Networking and deployment
 
 - Two deployment modes, one jar: `MULTIARENA` and `BUNGEE` — in BUNGEE the plugin's LOBBY role is the network proxy: clickable chat arena browser, cross-server rejoin tickets, network-wide `/spectate`, one-click party moves
-- MongoDB (required) with optional Redis for pub/sub cache invalidation, cross-server parties, instant coin/level sync and crash recovery
+- MongoDB (required) with optional Redis for pub/sub cache invalidation, cross-server parties, instant coin/level sync and crash recovery — plus the v0.6.2 `DATABASE.REDIS.REQUIRED` fail-fast switch (the server refuses to start while Redis is down)
 - The `/bw menu` hub, map selector, join NPCs and arena groups with per-group stats and overrides
 
 ## Operator toolkit

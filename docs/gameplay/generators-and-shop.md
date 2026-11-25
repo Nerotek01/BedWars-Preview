@@ -12,7 +12,7 @@ Every team island has a base generator that spawns **iron** and **gold**:
 | **Gold** | 1 item / 10 s | 16 on the ground | first 30 s at **3 s** per item |
 
 - Ranked curve: identical except the iron ground limit rises to 64 — ranked games feed faster bridge economies.
-- **Forge upgrades** accelerate the island generator per team tier (see [team upgrades](team-upgrades.md#forge)):
+- **Forge upgrades** accelerate the island generator per team tier (see [team upgrades](team-upgrades.md#forge-tier-by-tier)):
   Tier 1 → iron 1.5 s ×2 + gold 4 s · Tier 2 → iron 1 s ×2 + gold 3 s · Tier 3 → adds an island emerald spawner (20 s) · Tier 4 → island emerald at 10 s + gold 2 s.
 - Generator **holograms** show the resource countdown (stacked holograms at 2.6 blocks above the generator, 0.30 line spacing).
 - The spinning ore block over the generator rotates 4°/tick with skull-bob animation, is animated only within 64 blocks of a viewer, and uses custom skull textures (configurable to any item or player head).

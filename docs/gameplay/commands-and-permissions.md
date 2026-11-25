@@ -69,9 +69,9 @@ Every command — root commands and every `/bw` subcommand — can be **individu
 | `build` | Admin build mode in protected areas |
 | `maintenance` | `on` / `off` / `confirm` / `cancel` / `status` maintenance mode |
 | `manager` | World manager — `list`, `info`, `import`, `load`, `unload`, `goto`, `delete` (native `.bw` worlds) |
-| `importstats` | Migrate stats from other BedWars plugins |
 | `reset` | Wipe player data (console-only) |
-| `reload` | Configuration reload |
+| `admin-login` | Password gate for protected accounts — **on by default**: `/bw admin-login <password>` unlocks a listed account (60 s timeout, 3 attempts, XP-bar countdown); `addop` / `removeop` / `listops` manage per-OP random 16-character passwords (shown once, stored salted SHA-256). Configure in `Configs/admin-login.yml` — change the shipped password before going live |
+| `reload` | Configuration reload (confirm menu, queued without lag — v0.6.2) |
 | `remove` | Arena removal |
 | `save` | Save arena/world state (with confirmation menu) |
 | `token` · `tph` · `gui` | Economy token info; staff teleport-out (pull); hub GUI |
