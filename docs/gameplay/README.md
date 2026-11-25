@@ -8,7 +8,7 @@ This section documents **everything about BedWars as a game** — how a match fl
 
 It is the companion to the technical pages: [features](../features.md) (the system map), [architecture](../architecture.md) (how the plugin is engineered), [requirements](../requirements.md) (the stack), [developer API](../developer-api.md) (for plugin developers), [performance](../performance.md), [testing](../testing.md), [license](../license.md).
 
-> **How to read the numbers.** Every default in these pages is taken from the shipped configuration of the current build — they are the values testers get out of the box, not marketing copy. Nearly all of them are configurable (5,674 keys across 52 config files); where a value differs per game mode or arena group, that is called out. The build updates frequently, so pages here describe the current line rather than pinning version numbers.
+> **How to read the numbers.** Every default in these pages is taken from the shipped configuration of the current build — they are the values testers get out of the box, not marketing copy. Nearly all of them are configurable (5,968 keys across 53 config files); where a value differs per game mode or arena group, that is called out. The build updates frequently, so pages here describe the current line rather than pinning version numbers.
 
 ## The game in one paragraph
 

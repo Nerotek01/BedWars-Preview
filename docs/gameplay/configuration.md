@@ -1,6 +1,6 @@
 # Configuration map
 
-BedWars ships **52 YAML configuration files with 5,674 keys** — counted from the shipped default resources of the current build, and every file regenerates and merges itself (see the auto-merge section below).
+BedWars ships **53 YAML configuration files with 5,968 keys** — counted from the shipped default resources of the current build, and every file regenerates and merges itself (see the auto-merge section below).
 
 This page maps every shipped config to what it does. Values shown elsewhere in this documentation (timings, prices, protections) are the shipped defaults read from exactly these files.
 
@@ -62,7 +62,7 @@ This page maps every shipped config to what it does. Values shown elsewhere in t
 |---|---|
 | `server.yml` | deployment mode (MULTIARENA / BUNGEE), lobby configuration |
 | `lobby.yml` | lobby behavior |
-| `commands.yml` | the command registry — 146 toggle nodes |
+| `commands.yml` | the command registry — 89 toggle nodes |
 | `blocked-commands.yml` | commands blocked inside arenas |
 | `addon-settings.yml` | global add-on switches |
 | `admin-login.yml` | the admin login gate (salted, constant-time checks, per-operator passwords, XP-bar timeout countdown) |

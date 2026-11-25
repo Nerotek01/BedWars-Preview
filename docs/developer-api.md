@@ -1,6 +1,6 @@
 # Developer API
 
-BedWars ships a real public API: **41 Bukkit events, an add-on SPI, custom commands, utilities and PlaceholderAPI identifiers across 3 expansions**. It is the same API the plugin's own internal add-ons build against, and everything below is taken from the shipped API surface.
+BedWars ships a real public API: **40 Bukkit events, an add-on SPI, custom commands, utilities and PlaceholderAPI identifiers across 3 expansions**. It is the same API the plugin's own internal add-ons build against, and everything below is taken from the shipped API surface.
 
 > **Status note:** the API is stable in shape but the plugin is pre-release — individual additions land with updates (which are frequent). Compile against the `bedwars_api` module; it is delivered with every distribution, and testers can request it through a [Discord ticket](https://discord.gg/kEPvGp8Yz7).
 
@@ -80,7 +80,7 @@ Bukkit.getServicesManager()
 
 The registry manages the whole lifecycle: it creates `Addons/<addon-id>/`, calls `onEnable(api)` at registration and `onDisable()` at BedWars shutdown or explicit unregister. Duplicate/invalid ids and throwing `onEnable` are caught and logged — registration returns the created data folder, or `null` on failure. `getDataFolder(addonId)`, `isRegistered(addonId)`, `getAddons()` and `unregisterAddon(addonId)` round out the registry API.
 
-## The event catalogue — 41 Bukkit events
+## The event catalogue — 40 Bukkit events
 
 All events are ordinary Bukkit events: register a normal `Listener` for them. Grouped exactly as they live in the API module:
 

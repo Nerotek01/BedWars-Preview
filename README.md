@@ -40,7 +40,7 @@
 | [Architecture](docs/architecture.md) | How the plugin is engineered, and how the shipped jar is built and protected |
 | [Requirements](docs/requirements.md) | The stack (Linux, Java 21, MongoDB, PlaceholderAPI), who this plugin is for, why 1.8.8 — and the anti-cheat/exploit posture |
 | [Test before you buy](docs/testing.md) | The 2-day test loader: rules, security behavior disclosed **up front**, and answers to every question we could anticipate |
-| [Developer API](docs/developer-api.md) | Public API: 41 events, the add-on SPI, utilities and PlaceholderAPI expansions |
+| [Developer API](docs/developer-api.md) | Public API: 40 events, the add-on SPI, utilities and PlaceholderAPI expansions |
 | [Performance](docs/performance.md) | Performance design notes and the load-test protocol |
 | [Data & privacy](docs/data-and-privacy.md) | Where player data lives, GDPR responsibilities, and what the loader does — and does not — do |
 | [Roadmap](docs/roadmap.md) | Release timing, temporarily disabled systems, project continuity |

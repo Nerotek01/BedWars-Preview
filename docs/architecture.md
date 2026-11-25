@@ -10,7 +10,7 @@ The plugin is built as a small set of cooperating layers, each with one responsi
 |---|---|
 | **Game engine** | Arena lifecycle (waiting → starting → playing → restarting), teams, beds, generators, sudden death — the state machine behind every match |
 | **Add-on layer** | The feature systems (ranked, replays, cosmetics, parties, quests, leaderboards, world borders, and the rest) — each a self-contained add-on with its own configuration, switchable per arena group |
-| **Public API** | The developer contract: 41 Bukkit events, the add-on SPI, custom commands, and utilities — the same surface third-party developers build against |
+| **Public API** | The developer contract: 40 Bukkit events, the add-on SPI, custom commands, and utilities — the same surface third-party developers build against |
 | **Platform adapters** | The 1.8.8-specific NMS layer isolated in one place — entity handling, chunk pinning, sidebar internals — so the game engine stays version-neutral |
 | **World engine** | The native `.bw` world format: zstd-compressed worlds, an Anvil importer, its own world store and locking — no external world plugins needed |
 | **Runtime services** | MongoDB (required) and optional Redis — every write off the main thread, cross-server state when you run a network |

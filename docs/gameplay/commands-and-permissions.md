@@ -4,7 +4,7 @@ The complete command surface of BedWars, as registered in the current build's co
 
 ## The command registry
 
-Every command — root commands and every `/bw` subcommand — can be **individually toggled on/off and given a custom permission** in `Configs/commands.yml` (146 toggle nodes). Disabling a parent node disables its whole subtree (disabling `BW` removes every `/bw` subcommand).
+Nearly every command — root commands and `/bw` subcommands — can be **individually toggled on/off and given a custom permission** in `Configs/commands.yml` (89 toggle nodes; `/bw menu` is deliberately permanent and a few console/setup utilities are not registry-toggled). Disabling a parent node disables its whole subtree (disabling `BW` removes every `/bw` subcommand).
 
 `PREFIX-FREE-ROOTS` optionally exposes chosen subcommands without the `bw` prefix (e.g. enabling `/cosmetics` and `/quickbuy` next to their `/bw` forms) — default: none.
 
@@ -78,7 +78,7 @@ Every command — root commands and every `/bw` subcommand — can be **individu
 | `pg` | Party-group utilities |
 | `level` · `importstats` | See above |
 
-> The exact node set is the registry above — 146 nodes — and the `/bw help` output always reflects the live registry (disabled commands disappear from tab-completion and help).
+> The exact node set is the registry above — 89 nodes — and the `/bw help` output always reflects the live registry (disabled commands disappear from tab-completion and help).
 
 ## Permissions
 
@@ -109,7 +109,7 @@ Both namespaces work: the modern **`bw.*`** namespace and the legacy-compatible 
 | `bedwars.practice.chat.spy` | op | Practice chat as spectator |
 | `bw.*` / `bedwars.*` | op | All of the above (includes `ranked.join`, `ranked.tournament.start`, `ranked.debug`, `economy`, `level`, `stats.others`, `replay.setwaiting`, `proxydebug`, `start.debug`) |
 
-**Command-node permissions:** on top of these, every one of the 146 command registry nodes can be given its own custom permission string in `Configs/commands.yml` — so a network can, for example, gate `/bw join ranked` behind a donor permission without touching plugin.yml nodes.
+**Command-node permissions:** on top of these, every one of the 89 command registry nodes can be given its own custom permission string in `Configs/commands.yml` — so a network can, for example, gate `/bw join ranked` behind a donor permission without touching plugin.yml nodes.
 
 ## Related API surface
 
