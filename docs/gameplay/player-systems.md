@@ -2,7 +2,7 @@
 
 Everything that lives on the player rather than the arena: cosmetics, statistics, leaderboards, XP and levels, parties, quests, replays, ranked play, the spectator experience, languages and per-player settings.
 
-## Cosmetics — 11 categories, 374 entries
+## Cosmetics, 11 categories, 374 entries
 
 Shipped counts, counted from the category configs (plus runtime-registered defaults):
 
@@ -19,7 +19,7 @@ Shipped counts, counted from the category configs (plus runtime-registered defau
 
 - Rarity tiers: **Legendary / Epic / Rare / Common**
 - Every category has a **live preview** (animated menu reveals), and **sign-based search** across all categories
-- Cosmetics are per-player and persist in your database; the selected-cosmetics state is exposed through PlaceholderAPI (`bedwarscosmetics` expansion — 58 identifiers)
+- Cosmetics are per-player and persist in your database; the selected-cosmetics state is exposed through PlaceholderAPI (`bedwarscosmetics` expansion, 58 identifiers)
 - Shopkeeper skins render through the shop NPC (Citizens integration optional)
 - `PlayerInvisibilityPotionEvent`, `PlayerBedBugSpawnEvent` and `PlayerDreamDefenderSpawnEvent` give API hooks into cosmetics-adjacent gameplay
 
@@ -29,7 +29,7 @@ Per player and per arena group:
 
 - **Kills, final kills, beds destroyed, wins, winstreaks (current and best), games, resources collected**
 - Ratio stats: **KDR, FKDR, WLR**
-- Per-group stats keep competitive Solo numbers separate from Doubles or 4v4 — different game sizes never mix into one ranking
+- Per-group stats keep competitive Solo numbers separate from Doubles or 4v4, different game sizes never mix into one ranking
 - `/stats` opens the stats menu; `bw.stats.others` lets staff inspect other players
 - Stats import: `/bw importstats` migrates data from other BedWars plugins
 
@@ -38,7 +38,7 @@ Per player and per arena group:
 - Hologram leaderboards cycle **daily / weekly / lifetime** top-10 pages
 - 6 default stat types plus **9 ranked** types when the ranked system is active
 - `/bw leaderboard create/remove/list/tp` manages them (permission-gated)
-- Leaderboard caches are maintained off the main thread with a background cache — holograms never re-scan the world on the tick path
+- Leaderboard caches are maintained off the main thread with a background cache, holograms never re-scan the world on the tick path
 
 ## XP & levels
 
@@ -53,7 +53,7 @@ Real default reward values:
 | Staying in a running match | 5 per teammate, 5 every 10 minutes |
 | Level 1 rank-up | 1,000 XP; every later level 5,000 XP |
 
-The XP level bar shows in the lobby and while playing (hidden while waiting, spectating, in replays and during the respawn countdown — all individually switchable). XP protection prevents reward farming exploits. Progress bar format, symbols and colors are fully configurable, and levels feed the PlaceholderAPI `%bedwars_level%`-style identifiers.
+The XP level bar shows in the lobby and while playing (hidden while waiting, spectating, in replays and during the respawn countdown, all individually switchable). XP protection prevents reward farming exploits. Progress bar format, symbols and colors are fully configurable, and levels feed the PlaceholderAPI `%bedwars_level%`-style identifiers.
 
 ## Parties
 
@@ -69,21 +69,21 @@ The XP level bar shows in the lobby and while playing (hidden while waiting, spe
 | Party polls | 30 s |
 | Invite send cooldown / command throttle | 3 s / 100 ms |
 
-Parties support invites, warp, merge, polls, chat, promote/demote — and **sync across servers through Redis** when it is configured. An AlessioDP Parties integration option and internal-party adapter API let networks plug their own party system in.
+Parties support invites, warp, merge, polls, chat, promote/demote, and **sync across servers through Redis** when it is configured. An AlessioDP Parties integration option and internal-party adapter API let networks plug their own party system in.
 
 ## Quests
 
-Daily and weekly quests with internal-economy rewards and optional console command rewards (`{player} {uuid}` placeholders) — the quest cycle and reward flows are part of the shipped add-on layer.
+Daily and weekly quests with internal-economy rewards and optional console command rewards (`{player} {uuid}` placeholders), the quest cycle and reward flows are part of the shipped add-on layer.
 
 ## Replays
 
 - **Full-match recording**: every movement, block change, entity and particle event of the match
 - Spectator-style **camera binding**: watch the match from any recorded player's view
 - **±10-second seek**, play/pause and speed controls
-- **Per-viewer isolated worlds** — two viewers watching the same replay never see each other
+- **Per-viewer isolated worlds**, two viewers watching the same replay never see each other
 - Favorites and a restore window; replay exit restores the pre-replay game mode and flight state
 - Waiting-lobby blocks are removed correctly on record (replay fidelity fixes are active in the current line)
-- **v0.6.2 recorder fix**: replays are recorded **and** watchable again — a registration bug and the BWR10 format gates had silently rejected post-v0.5.0 recordings (verified end to end). Fireball fire sync, NPC look-at, deposit popups and the end-screen item stomp all replay faithfully (v0.6.2 / v0.6.3)
+- **v0.6.2 recorder fix**: replays are recorded **and** watchable again, a registration bug and the BWR10 format gates had silently rejected post-v0.5.0 recordings (verified end to end). Fireball fire sync, NPC look-at, deposit popups and the end-screen item stomp all replay faithfully (v0.6.2 / v0.6.3)
 - **Replay trash**: deletions land in a 7-day trash (zip-compressed off the main thread), restorable with per-player cooldowns; replays auto-delete after 30 days and are capped at 200 per player with 80%-full warnings
 - Per-player replay settings live in the game settings menu
 
@@ -98,13 +98,13 @@ Daily and weekly quests with internal-economy rewards and optional console comma
 
 - Join any running arena as a spectator (`/spectate`, enabled for everyone by default)
 - **Paginated teleporter GUI** to jump between players
-- **First-person spectate** of recent deaths (death cam) — enter and leave events fire through the API
+- **First-person spectate** of recent deaths (death cam), enter and leave events fire through the API
 - Spectator options menu (per-player settings), spectators see the arena without interfering: AFK kicks, teleport shield and collision rules keep them out of the match
 - Network-wide `/spectate` in BUNGEE mode
 
 ## Play again
 
-The post-match "play again" flow carries teams straight into the next match of the same arena group — with a per-group configuration (`play-again.yml`) and rejoin protections that prevent it from being used to escape a losing position.
+The post-match "play again" flow carries teams straight into the next match of the same arena group, with a per-group configuration (`play-again.yml`) and rejoin protections that prevent it from being used to escape a losing position.
 
 ## Languages
 
@@ -114,14 +114,14 @@ The post-match "play again" flow carries teams straight into the next match of t
 
 ## Per-player settings
 
-The **Game Settings menu** (comparator item) holds every personal toggle: hotbar manager (category-to-slot layout), Quick Buy layout, replay settings — saved automatically per player in MongoDB/Redis (or YAML without Redis), never imposed server-wide.
+The **Game Settings menu** (comparator item) holds every personal toggle: hotbar manager (category-to-slot layout), Quick Buy layout, replay settings, saved automatically per player in MongoDB/Redis (or YAML without Redis), never imposed server-wide.
 
-## Practice — temporarily disabled
+## Practice, temporarily disabled
 
 The Practice add-on (bridging, MLG and fireball/TNT jump training, including invisible-practice modes with private chat) is **temporarily disabled in every current build** while it is being reworked. Its command tree (`/practice`, `/invispractice`, `/bwpracticeadmin`) exists but answers "temporarily unavailable". No return date is promised.
 
-## Private Games — temporarily disabled
+## Private Games, temporarily disabled
 
 The Private Games add-on (custom hosted lobbies with host-controlled settings) is **temporarily disabled in every current build** for the same reason. The `/privategames` tree responds the same way.
 
-Both systems are documented because their configuration, permissions and commands ship intact — they will return without requiring operators to re-learn anything.
+Both systems are documented because their configuration, permissions and commands ship intact, they will return without requiring operators to re-learn anything.

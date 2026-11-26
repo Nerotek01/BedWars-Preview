@@ -4,22 +4,22 @@ The complete command surface of BedWars, as registered in the current build's co
 
 ## The command registry
 
-Nearly every command — root commands and `/bw` subcommands — can be **individually toggled on/off and given a custom permission** in `Configs/commands.yml` (89 toggle nodes; `/bw menu` is deliberately permanent and a few console/setup utilities are not registry-toggled). Disabling a parent node disables its whole subtree (disabling `BW` removes every `/bw` subcommand).
+Nearly every command, root commands and `/bw` subcommands, can be **individually toggled on/off and given a custom permission** in `Configs/commands.yml` (89 toggle nodes; `/bw menu` is deliberately permanent and a few console/setup utilities are not registry-toggled). Disabling a parent node disables its whole subtree (disabling `BW` removes every `/bw` subcommand).
 
-`PREFIX-FREE-ROOTS` optionally exposes chosen subcommands without the `bw` prefix (e.g. enabling `/cosmetics` and `/quickbuy` next to their `/bw` forms) — default: none.
+`PREFIX-FREE-ROOTS` optionally exposes chosen subcommands without the `bw` prefix (e.g. enabling `/cosmetics` and `/quickbuy` next to their `/bw` forms), default: none.
 
 ## Root commands
 
 | Command | Purpose |
 |---|---|
-| `/bw` | The main tree — below |
+| `/bw` | The main tree, below |
 | `/spectate` | Spectate a running arena (enabled for all players by default) |
-| `/party` | Party system — invites, warp, polls, chat (see [player systems](player-systems.md#parties)) |
+| `/party` | Party system, invites, warp, polls, chat (see [player systems](player-systems.md#parties)) |
 | `/stats` | Personal statistics menu |
 | `/shout` | Shout across the arena chat (2 s cooldown; `!` prefix also triggers it) |
 | `/rejoin` | Rejoin your running arena within the rejoin window |
 | `/leave` | Leave the current arena |
-| `/replay` | Replay system — browse and watch recorded matches |
+| `/replay` | Replay system, browse and watch recorded matches |
 | `/quests` | Daily / weekly quests |
 | `/hotbar` | Hotbar manager (category-to-slot preferences) |
 | `/spawn` | Return to the arena spawn / lobby |
@@ -33,7 +33,7 @@ Nearly every command — root commands and `/bw` subcommands — can be **indivi
 
 | Subcommand | Purpose |
 |---|---|
-| `join` | Join an arena — `map <arena>`, `group <group>`, `random`, or with permission `forcejoin` |
+| `join` | Join an arena, `map <arena>`, `group <group>`, `random`, or with permission `forcejoin` |
 | `join ranked` | Join the ranked queue |
 | `leave` · `quit` | Leave the current arena |
 | `gui` · `map-gui` | The `/bw menu` hub and the map selector GUI |
@@ -56,10 +56,10 @@ Nearly every command — root commands and `/bw` subcommands — can be **indivi
 
 | Subcommand | Purpose |
 |---|---|
-| `setuparena` | Arena setup wizard — **Guided** (step-by-step with auto-validation), **Staff** (read-only audit), **Developer** (classic command set) |
+| `setuparena` | Arena setup wizard, **Guided** (step-by-step with auto-validation), **Staff** (read-only audit), **Developer** (classic command set) |
 | `setup` | Setup-mode session controls |
 | `start` | Start / shorten / force-start the countdown (permissions) |
-| `admin` | Admin toolkit — freeze, revive, setteam, event skip/rollback, rotatebed, build mode |
+| `admin` | Admin toolkit, freeze, revive, setteam, event skip/rollback, rotatebed, build mode |
 | `debug` | Live arena event feed for debugging |
 | `proxydebug` | Operations dashboard for the BUNGEE topology |
 | `version` | Build info with live TPS, worker-thread CPU and JVM heap |
@@ -68,17 +68,17 @@ Nearly every command — root commands and `/bw` subcommands — can be **indivi
 | `arenagroup` | Arena group management |
 | `build` | Admin build mode in protected areas |
 | `maintenance` | `on` / `off` / `confirm` / `cancel` / `status` maintenance mode |
-| `manager` | World manager — `list`, `info`, `import`, `load`, `unload`, `goto`, `delete` (native `.bw` worlds) |
+| `manager` | World manager, `list`, `info`, `import`, `load`, `unload`, `goto`, `delete` (native `.bw` worlds) |
 | `reset` | Wipe player data (console-only) |
-| `admin-login` | Password gate for protected accounts — **on by default**: `/bw admin-login <password>` unlocks a listed account (60 s timeout, 3 attempts, XP-bar countdown); `addop` / `removeop` / `listops` manage per-OP random 16-character passwords (shown once, stored salted SHA-256). Configure in `Configs/admin-login.yml` — change the shipped password before going live |
-| `reload` | Configuration reload (confirm menu, queued without lag — v0.6.2) |
+| `admin-login` | Password gate for protected accounts, **on by default**: `/bw admin-login <password>` unlocks a listed account (60 s timeout, 3 attempts, XP-bar countdown); `addop` / `removeop` / `listops` manage per-OP random 16-character passwords (shown once, stored salted SHA-256). Configure in `Configs/admin-login.yml`, change the shipped password before going live |
+| `reload` | Configuration reload (confirm menu, queued without lag, v0.6.2) |
 | `remove` | Arena removal |
 | `save` | Save arena/world state (with confirmation menu) |
 | `token` · `tph` · `gui` | Economy token info; staff teleport-out (pull); hub GUI |
 | `pg` | Party-group utilities |
 | `level` · `importstats` | See above |
 
-> The exact node set is the registry above — 89 nodes — and the `/bw help` output always reflects the live registry (disabled commands disappear from tab-completion and help).
+> The exact node set is the registry above, 89 nodes, and the `/bw help` output always reflects the live registry (disabled commands disappear from tab-completion and help).
 
 ## Permissions
 
@@ -109,8 +109,8 @@ Both namespaces work: the modern **`bw.*`** namespace and the legacy-compatible 
 | `bedwars.practice.chat.spy` | op | Practice chat as spectator |
 | `bw.*` / `bedwars.*` | op | All of the above (includes `ranked.join`, `ranked.tournament.start`, `ranked.debug`, `economy`, `level`, `stats.others`, `replay.setwaiting`, `proxydebug`, `start.debug`) |
 
-**Command-node permissions:** on top of these, every one of the 89 command registry nodes can be given its own custom permission string in `Configs/commands.yml` — so a network can, for example, gate `/bw join ranked` behind a donor permission without touching plugin.yml nodes.
+**Command-node permissions:** on top of these, every one of the 89 command registry nodes can be given its own custom permission string in `Configs/commands.yml`, so a network can, for example, gate `/bw join ranked` behind a donor permission without touching plugin.yml nodes.
 
 ## Related API surface
 
-Commands are themselves an extension point — implement `ParentCommand`/`SubCommand` from the API module to hang your own commands into the `/bw` tree with the same permissions, tab-completion and toggle/permission overrides: [developer API](../developer-api.md#custom-commands).
+Commands are themselves an extension point, implement `ParentCommand`/`SubCommand` from the API module to hang your own commands into the `/bw` tree with the same permissions, tab-completion and toggle/permission overrides: [developer API](../developer-api.md#custom-commands).

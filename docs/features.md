@@ -1,58 +1,58 @@
 # Features
 
-What the plugin does. This page is the system map: every system listed here is live in the current build and can be tested with the [2-day test loader](testing.md). For how a match actually plays — every mechanic with its shipped default value — see the complete [game documentation](gameplay/README.md); this page stays at the level of *what exists and what it is for*.
+What the plugin does. This page is the system map: every system listed here is live in the current build and can be tested with the [2-day test loader](testing.md). For how a match actually plays, every mechanic with its shipped default value, see the complete [game documentation](gameplay/README.md); this page stays at the level of *what exists and what it is for*.
 
-The build **updates frequently**; updates are announced in the **#changelog** channel of the [official Discord](https://discord.gg/kEPvGp8Yz7) — not tracked in this repository.
+The build **updates frequently**; updates are announced in the **#changelog** channel of the [official Discord](https://discord.gg/kEPvGp8Yz7), not tracked in this repository.
 
 ## Game core
 
-- The full game loop — waiting → starting → playing → restarting — with configurable team counts, sizes and colors (Solo, Doubles, 3v3v3v3, 4v4v4v4, and custom setups)
-- Tiered generators: iron & gold with a fast first-minute spawn phase; diamond & emerald in three tiers each, driven by a configurable schedule with per-group curves (including a slightly faster ranked curve) — vanilla-true item drops, ground-stack limits, and team resource counters
-- 7 next-event types with per-event sounds — Diamond II/III, Emerald II/III, Beds Destroy, Ender Dragon, Game End
+- The full game loop, waiting → starting → playing → restarting, with configurable team counts, sizes and colors (Solo, Doubles, 3v3v3v3, 4v4v4v4, and custom setups)
+- Tiered generators: iron & gold with a fast first-minute spawn phase; diamond & emerald in three tiers each, driven by a configurable schedule with per-group curves (including a slightly faster ranked curve), vanilla-true item drops, ground-stack limits, and team resource counters
+- 7 next-event types with per-event sounds, Diamond II/III, Emerald II/III, Beds Destroy, Ender Dragon, Game End
 - Sudden-death ender dragons with real flight AI: hunt targeting weighted by bed ownership, obstacle-avoidance steering, orbit-then-dive attacks, dodgeable fireballs, per-dragon speed and altitude variance, block chewing, and deposit-chest destruction
 - Shop specials engineered one-to-one: bed bugs, dream defenders, pop-up towers, egg bridges, magic milk, lava-drying sponges
-- Fireball and TNT jump physics with configurable knockback tier profiles — custom AoE also applies to **block impacts** (1.8.8 never fires `ProjectileHitEvent` for those, so the plugin drives it through `ExplosionPrimeEvent`)
+- Fireball and TNT jump physics with configurable knockback tier profiles, custom AoE also applies to **block impacts** (1.8.8 never fires `ProjectileHitEvent` for those, so the plugin drives it through `ExplosionPrimeEvent`)
 - Respawn protection, spectator mode with a paginated teleporter GUI and first-person spectate of recent deaths
-- Per-arena world borders, tracker compass, quick communications menu, anti-AFK with generator-collect gating, void-grace and teleport-shield protections — each one configurable
+- Per-arena world borders, tracker compass, quick communications menu, anti-AFK with generator-collect gating, void-grace and teleport-shield protections, each one configurable
 
 ## Arena setup and worlds
 
 - Three setup modes via `/bw setuparena`: **Guided** (step-by-step wizard with auto-validation), **Staff** (read-only audit) and **Developer** (the classic command set)
 - Auto-detection tools: wool-cluster team scanning and generator-cluster detection with duplicate and bounds checking
-- Multi-arena with cloning, per-map autoscale pools and on-demand async clones that build in under a second — clone pacing is tick-budgeted so batch clones never spike
-- A native `.bw` world format — zstd-compressed custom world engine with an Anvil importer and its own world store and locking. No external world plugins needed
+- Multi-arena with cloning, per-map autoscale pools and on-demand async clones that build in under a second, clone pacing is tick-budgeted so batch clones never spike
+- A native `.bw` world format, zstd-compressed custom world engine with an Anvil importer and its own world store and locking. No external world plugins needed
 
 ## Shop, upgrades and economy
 
 - 7 default shop categories plus a Quick Buy page with a sneak-click editor; the entire shop (categories, items, tiers, prices) is data-driven with per-group and per-map overrides
-- Hotbar Manager: every player sets the hotbar slot each shop category lands in — per-player, persisted, with sign-based fast search
-- Team upgrades: six tracks (Sharpened Swords, Reinforced Armor, Maniac Miner, Forge, Heal Pool, Feather Falling) plus four traps with a priced queue — full detail in [team upgrades & traps](gameplay/team-upgrades.md)
+- Hotbar Manager: every player sets the hotbar slot each shop category lands in, per-player, persisted, with sign-based fast search
+- Team upgrades: six tracks (Sharpened Swords, Reinforced Armor, Maniac Miner, Forge, Heal Pool, Feather Falling) plus four traps with a priced queue, full detail in [team upgrades & traps](gameplay/team-upgrades.md)
 - Ranked restrictions while the Ranked add-on is active
 - XP and leveling with a real reward curve, an internal token economy, optional Vault economy hooks, and command rewards with `{player} {uuid} {arena} {team}` placeholders
 
-## Cosmetics — 11 categories
+## Cosmetics, 11 categories
 
-374 shipped entries counted from the category configs (plus runtime-registered defaults): victory dances, final kill effects, bed break effects, projectile trails, death cries, kill messages, sprays, glyphs, shopkeeper skins, island toppers, wood skins — with **Legendary / Epic / Rare / Common** rarity tiers, live previews, animated menu reveals and sign-based search across every category.
+374 shipped entries counted from the category configs (plus runtime-registered defaults): victory dances, final kill effects, bed break effects, projectile trails, death cries, kill messages, sprays, glyphs, shopkeeper skins, island toppers, wood skins, with **Legendary / Epic / Rare / Common** rarity tiers, live previews, animated menu reveals and sign-based search across every category.
 
 ## Competitive systems
 
 - **Ranked play**: Elo/MMR profiles, seasons, placement matches, ranked leaderboards, ranked tournaments, queue isolation (practice and ranked never interfere)
 - **Replays**: full-match recording, spectator-style camera binding, ±10-second seek, per-viewer isolated worlds, play/pause and speed controls, favorites and a restore window
 - **Leaderboard holograms**: daily / weekly / lifetime top-10 cycling pages for 6 default stat types plus 9 ranked types
-- **Statistics**: kills, final kills, beds, winstreaks (current and best), resources, KDR / FKDR / WLR ratios — per player and per arena group
+- **Statistics**: kills, final kills, beds, winstreaks (current and best), resources, KDR / FKDR / WLR ratios, per player and per arena group
 - **Parties**: invites, warp, merge, polls, chat, promote/demote, Redis cross-server sync, external-party adapter
 - **Quests**: daily and weekly quests with economy and console-command rewards
 
 ## PlaceholderAPI
 
-Three expansions — the main `%bedwars_*%` (stats, live game state, arena and team values, XP and level), `%ranked_*%` (ranked profiles, queue, leaderboard positions), and `%cosmetics_*%` (per-category collection progress and selections). The complete identifier reference: [placeholders](gameplay/placeholders.md).
+Three expansions, the main `%bedwars_*%` (stats, live game state, arena and team values, XP and level), `%ranked_*%` (ranked profiles, queue, leaderboard positions), and `%cosmetics_*%` (per-category collection progress and selections). The complete identifier reference: [placeholders](gameplay/placeholders.md).
 
 ## Configurability
 
-- Over 5,900 configuration keys shipped across 53 generated config files — from generator timings to hologram line spacing; the [configuration map](gameplay/configuration.md) groups every file by purpose
+- Over 5,900 configuration keys shipped across 53 generated config files, from generator timings to hologram line spacing; the [configuration map](gameplay/configuration.md) groups every file by purpose
 - Every command can be toggled on/off and given a custom permission in `Configs/commands.yml` (89 command toggle nodes)
 - Per-player settings menus (game and replay settings), stored per player in MongoDB/Redis or YAML
-- Configuration auto-update: new keys merge into existing files additively — custom values are never touched
+- Configuration auto-update: new keys merge into existing files additively, custom values are never touched
 - Localization built in: drop a `language<iso>.yml` into `Languages/` and it auto-registers; players each pick their own language
 
 ## Performance engineering
@@ -65,8 +65,8 @@ Three expansions — the main `%bedwars_*%` (stats, live game state, arena and t
 
 ## Networking and deployment
 
-- Two deployment modes, one jar: `MULTIARENA` and `BUNGEE` — in BUNGEE the plugin's LOBBY role is the network proxy: clickable chat arena browser, cross-server rejoin tickets, network-wide `/spectate`, one-click party moves
-- MongoDB (required) with optional Redis for pub/sub cache invalidation, cross-server parties, instant coin/level sync and crash recovery — plus the v0.6.2 `DATABASE.REDIS.REQUIRED` fail-fast switch (the server refuses to start while Redis is down)
+- Two deployment modes, one jar: `MULTIARENA` and `BUNGEE`, in BUNGEE the plugin's LOBBY role is the network proxy: clickable chat arena browser, cross-server rejoin tickets, network-wide `/spectate`, one-click party moves
+- MongoDB (required) with optional Redis for pub/sub cache invalidation, cross-server parties, instant coin/level sync and crash recovery, plus the v0.6.2 `DATABASE.REDIS.REQUIRED` fail-fast switch (the server refuses to start while Redis is down)
 - The `/bw menu` hub, map selector, join NPCs and arena groups with per-group stats and overrides
 
 ## Operator toolkit
@@ -78,9 +78,9 @@ Three expansions — the main `%bedwars_*%` (stats, live game state, arena and t
 
 ## Temporarily unavailable
 
-Two systems are **temporarily disabled — in this preview and in the current main version** while they are being reworked (no return date promised yet; announced in Discord #changelog when they return):
+Two systems are **temporarily disabled, in this preview and in the current main version** while they are being reworked (no return date promised yet; announced in Discord #changelog when they return):
 
-- **Practice add-on** — bridging, MLG and fireball/TNT jump training
-- **Private Games** — custom hosted lobbies with host-controlled settings
+- **Practice add-on**, bridging, MLG and fireball/TNT jump training
+- **Private Games**, custom hosted lobbies with host-controlled settings
 
 Everything else on this page is live.

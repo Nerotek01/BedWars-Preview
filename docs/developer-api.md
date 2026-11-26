@@ -2,7 +2,7 @@
 
 BedWars ships a real public API: **40 Bukkit events, an add-on SPI, custom commands, utilities and PlaceholderAPI identifiers across 3 expansions**. It is the same API the plugin's own internal add-ons build against, and everything below is taken from the shipped API surface.
 
-> **Status note:** the API is stable in shape but the plugin is pre-release — individual additions land with updates (which are frequent). Compile against the `bedwars_api` module; it is delivered with every distribution, and testers can request it through a [Discord ticket](https://discord.gg/kEPvGp8Yz7).
+> **Status note:** the API is stable in shape but the plugin is pre-release, individual additions land with updates (which are frequent). Compile against the `bedwars_api` module; it is delivered with every distribution, and testers can request it through a [Discord ticket](https://discord.gg/kEPvGp8Yz7).
 
 ## Getting the API instance
 
@@ -31,9 +31,9 @@ Your plugin should `softdepend: [Bed-Wars]` and fetch the API in `onEnable`.
 | `getScoreboardUtil()` / `getScoreboardManager()` | Sidebar and tab handling |
 | `getAFKUtil()` | AFK state and generator-collect gating |
 | `getPartyUtil()` | Party state (internal or adapter-provided) |
-| `getAddonRegistry()` | The external add-on SPI — below |
+| `getAddonRegistry()` | The external add-on SPI, below |
 | `getSetupSession()` / `isInSetupSession()` | Arena setup session probes |
-| `getRestoreAdapter()` / `setRestoreAdapter()` | World restore adapters — replace the default `.bw` engine if you have your own |
+| `getRestoreAdapter()` / `setRestoreAdapter()` | World restore adapters, replace the default `.bw` engine if you have your own |
 | `getVersionSupport()` | The 1.8.8 NMS layer |
 | `getLanguageByIso()` / `getPlayerLanguage()` / `getDefaultLang()` | The localization system |
 | `getServerType()` / `isAutoScale()` / `getLobbyWorld()` / `getVersion()` | Server topology |
@@ -78,9 +78,9 @@ Bukkit.getServicesManager()
       .registerAddon(this);
 ```
 
-The registry manages the whole lifecycle: it creates `Addons/<addon-id>/`, calls `onEnable(api)` at registration and `onDisable()` at BedWars shutdown or explicit unregister. Duplicate/invalid ids and throwing `onEnable` are caught and logged — registration returns the created data folder, or `null` on failure. `getDataFolder(addonId)`, `isRegistered(addonId)`, `getAddons()` and `unregisterAddon(addonId)` round out the registry API.
+The registry manages the whole lifecycle: it creates `Addons/<addon-id>/`, calls `onEnable(api)` at registration and `onDisable()` at BedWars shutdown or explicit unregister. Duplicate/invalid ids and throwing `onEnable` are caught and logged, registration returns the created data folder, or `null` on failure. `getDataFolder(addonId)`, `isRegistered(addonId)`, `getAddons()` and `unregisterAddon(addonId)` round out the registry API.
 
-## The event catalogue — 40 Bukkit events
+## The event catalogue, 40 Bukkit events
 
 All events are ordinary Bukkit events: register a normal `Listener` for them. Grouped exactly as they live in the API module:
 
@@ -96,7 +96,7 @@ All events are ordinary Bukkit events: register a normal `Listener` for them. Gr
 | **Sidebar** | `PlayerSidebarInitEvent` |
 | **Party** | `PartyDisbandEvent` |
 
-Example — react to a bed break:
+Example, react to a bed break:
 
 ```java
 public final class BedWarListener implements Listener {
@@ -109,7 +109,7 @@ public final class BedWarListener implements Listener {
 }
 ```
 
-Example — veto or modify a shop purchase:
+Example, veto or modify a shop purchase:
 
 ```java
 @EventHandler
@@ -124,11 +124,11 @@ public void onShopBuy(ShopBuyEvent e) {
 
 The command layer is itself an API: implement `ParentCommand` / `SubCommand` (from `com.nerotek01.bedwars.api.command`) to hang your own commands into the `/bw` tree with the same permissions, tab-completion and toggle/permission overrides the built-in 146 command nodes get in `Configs/commands.yml`.
 
-## PlaceholderAPI — 3 expansions
+## PlaceholderAPI, 3 expansions
 
 | Expansion | Sample identifiers |
 |---|---|
-| `bedwars` (main) | `%bedwars_version%`, `%bedwars_online_players%`, `%bedwars_server_ip%`, `%bedwars_arena_players%`, `%bedwars_arena_state%`, `%bedwars_team_alive%`, `%bedwars_team_color%`, `%bedwars_player_team%`, `%bedwars_language%`, plus per-player stats (`wins`, `finalkills`, `fkdr`, `wlr`, `bedsdestroyed`, …) — and ranked values via the `rbw_` routing |
+| `bedwars` (main) | `%bedwars_version%`, `%bedwars_online_players%`, `%bedwars_server_ip%`, `%bedwars_arena_players%`, `%bedwars_arena_state%`, `%bedwars_team_alive%`, `%bedwars_team_color%`, `%bedwars_player_team%`, `%bedwars_language%`, plus per-player stats (`wins`, `finalkills`, `fkdr`, `wlr`, `bedsdestroyed`, …), and ranked values via the `rbw_` routing |
 | `ranked` | Ranked stats and profile values (`%ranked_stats_*%`, `%ranked_position%`, …) |
 | `cosmetics` | Selected/owned cosmetics, per-category collection values (58 identifiers) |
 
@@ -136,8 +136,8 @@ The main expansion resolves both `%bedwars_<key>%` (self) and `%bedwars_<key>_<p
 
 ## Extending further
 
-- **RestoreAdapter** — swap the world restore engine for your own.
-- **Party / Level adapters** — plug your network's existing party or leveling system into the plugin.
-- **Localization** — ship `language<iso>.yml` files; players pick their language individually.
+- **RestoreAdapter**, swap the world restore engine for your own.
+- **Party / Level adapters**, plug your network's existing party or leveling system into the plugin.
+- **Localization**, ship `language<iso>.yml` files; players pick their language individually.
 
-If something you need is missing from the API, ask in a [Discord ticket](https://discord.gg/kEPvGp8Yz7) — API surface has grown with every update cycle and feature requests shape it.
+If something you need is missing from the API, ask in a [Discord ticket](https://discord.gg/kEPvGp8Yz7), API surface has grown with every update cycle and feature requests shape it.
