@@ -69,7 +69,7 @@ The XP level bar shows in the lobby and while playing (hidden while waiting, spe
 | Party polls | 30 s |
 | Invite send cooldown / command throttle | 3 s / 100 ms |
 
-Parties support invites, warp, merge, polls, chat, promote/demote, and **sync across servers through Redis** when it is configured. An AlessioDP Parties integration option and internal-party adapter API let networks plug their own party system in.
+Parties support invites, warp, merge, polls, chat, promote/demote, and **sync across servers through Redis** when it is configured. The internal party adapter API (the `Party` interface of the [developer API](../developer-api.md)) lets networks plug their own party system in, Bed-Wars ships its own party system exclusively.
 
 ## Quests
 
@@ -118,10 +118,10 @@ The **Game Settings menu** (comparator item) holds every personal toggle: hotbar
 
 ## Practice, temporarily disabled
 
-The Practice add-on (bridging, MLG and fireball/TNT jump training, including invisible-practice modes with private chat) is **temporarily disabled in every current build** while it is being reworked. Its command tree (`/practice`, `/invispractice`, `/bwpracticeadmin`) exists but answers "temporarily unavailable". No return date is promised.
+The Practice add-on (bridging, MLG and fireball/TNT jump training, including invisible-practice modes with private chat) is **temporarily disabled in every current build** while it is being reworked. Its command tree (`/practice`, `/invispractice`, `/bwpracticeadmin`) exists but answers with the developer notice, "This feature is temporarily closed by the original developer." No return date is promised.
 
 ## Private Games, temporarily disabled
 
-The Private Games add-on (custom hosted lobbies with host-controlled settings) is **temporarily disabled in every current build** for the same reason. The `/privategames` tree responds the same way.
+The Private Games add-on (custom hosted lobbies with host-controlled settings) is **temporarily disabled in every current build** for the same reason. The `/privategames` and `/pg` trees respond with the same developer notice.
 
 Both systems are documented because their configuration, permissions and commands ship intact, they will return without requiring operators to re-learn anything.

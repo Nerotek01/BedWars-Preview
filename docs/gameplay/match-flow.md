@@ -62,9 +62,9 @@ Default next-event schedule (seconds from match start):
 
 ```
 0:00  match start, spawn protection 2 s
-5:00  Beds Destroy , every bed becomes breakable
-10:00 Ender Dragon , sudden death begins
-18:00 Game End     , hard force-end, 480 s (8 min) after the dragon spawned
+5:00  Beds Destroy, every bed becomes breakable
+10:00 Ender Dragon, sudden death begins
+18:00 Game End, hard force-end, 480 s (8 min) after the dragon spawned
 ```
 
 Each next-event carries its own sound (7 event types with per-event sounds: Diamond II/III, Emerald II/III, Beds Destroy, Ender Dragon, Game End). The event timer is shown live on the sidebar; operators can **skip or roll back** a stage (`/bw admin rollback-event` re-arms the stage with a 60 s countdown).

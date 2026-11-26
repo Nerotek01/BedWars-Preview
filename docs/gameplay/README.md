@@ -35,7 +35,7 @@ Arenas are defined per map and per arena group, the plugin ships with the classi
 - **3v3v3v3** and **4v4v4v4**, the large-team layouts
 - **Custom team counts**, team count, team size and team colors are per-arena settings (see [configuration](configuration.md))
 
-Two systems are **temporarily disabled everywhere** (preview and current main builds) while they are being reworked, they are documented for completeness but produce a "temporarily unavailable" response in this build:
+Two systems are **temporarily disabled everywhere** (preview and current main builds) while they are being reworked, they are documented for completeness but respond with the developer notice, "This feature is temporarily closed by the original developer.", in this build:
 
 - **Practice**, bridging, MLG and fireball/TNT jump training ([player systems](player-systems.md#practice--temporarily-disabled))
 - **Private Games**, custom hosted lobbies ([player systems](player-systems.md#private-games--temporarily-disabled))

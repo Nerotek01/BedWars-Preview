@@ -10,7 +10,7 @@ This page maps every shipped config to what it does. Values shown elsewhere in t
 2. **Auto-merge on update.** When an update introduces new keys, they merge **additively** into your existing files, your values are never touched, never overwritten, never reset. Removing a plugin update does not cost you your tuning.
 3. **Override layers:** per-arena-group and per-map overrides sit on top of the defaults (menu layouts, shop contents, prices, generator curves per group, ranked keeps its own slightly faster curve).
 4. **Language files auto-register:** drop `language<iso>.yml` into `Languages/` and it registers; players pick their own language.
-5. **Command registry:** `Configs/commands.yml` can disable any of the 146 command nodes or attach a custom permission to it ([commands & permissions](commands-and-permissions.md)).
+5. **Command registry:** `Configs/commands.yml` can disable any of the 89 command toggle nodes or attach a custom permission to it ([commands & permissions](commands-and-permissions.md)).
 
 ## The shipped files, by purpose
 
@@ -30,7 +30,8 @@ This page maps every shipped config to what it does. Values shown elsewhere in t
 | `spectator.yml` | spectator rules and teleporter |
 | `team-selector.yml` | team selection menu |
 | `compass.yml` | tracker compass (player tracking) |
-| `voidless` / `waterheightlimit` / `heightlimitnotifier` | per-arena limit add-ons (void-fall grace, water height, build height notices) |
+
+The per-arena limit add-ons (`voidless`, `water-height-limit`, `height-limit-notifier`) are not separate files: their master switches live in `addon-settings.yml` and their per-arena values in each arena's own config.
 
 ### Shop, upgrades & economy
 
@@ -54,7 +55,7 @@ This page maps every shipped config to what it does. Values shown elsewhere in t
 | `leaderboard.yml` | leaderboard holograms |
 | `scoreboard.yml` · `tab-format.yml` | sidebar and tab-list formats |
 | `sounds.yml` | every sound mapping |
-| `bossbar.yml` (add-on) | boss bar states |
+| `arena-broadcast.yml` (BOSS-BAR section) · `tab-format.yml` (bossbar section) | boss bar states |
 
 ### Arena & lobby infrastructure
 

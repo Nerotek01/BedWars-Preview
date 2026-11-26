@@ -40,7 +40,7 @@ The build **updates frequently**; updates are announced in the **#changelog** ch
 - **Replays**: full-match recording, spectator-style camera binding, ±10-second seek, per-viewer isolated worlds, play/pause and speed controls, favorites and a restore window
 - **Leaderboard holograms**: daily / weekly / lifetime top-10 cycling pages for 6 default stat types plus 9 ranked types
 - **Statistics**: kills, final kills, beds, winstreaks (current and best), resources, KDR / FKDR / WLR ratios, per player and per arena group
-- **Parties**: invites, warp, merge, polls, chat, promote/demote, Redis cross-server sync, external-party adapter
+- **Parties**: invites, warp, merge, polls, chat, promote/demote, Redis cross-server sync, an internal party adapter API for custom party systems
 - **Quests**: daily and weekly quests with economy and console-command rewards
 
 ## PlaceholderAPI

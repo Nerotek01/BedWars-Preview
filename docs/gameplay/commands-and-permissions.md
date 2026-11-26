@@ -72,7 +72,7 @@ Nearly every command, root commands and `/bw` subcommands, can be **individually
 | `reset` | Wipe player data (console-only) |
 | `admin-login` | Password gate for protected accounts, **on by default**: `/bw admin-login <password>` unlocks a listed account (60 s timeout, 3 attempts, XP-bar countdown); `addop` / `removeop` / `listops` manage per-OP random 16-character passwords (shown once, stored salted SHA-256). Configure in `Configs/admin-login.yml`, change the shipped password before going live |
 | `reload` | Configuration reload (confirm menu, queued without lag, v0.6.2) |
-| `remove` | Arena removal |
+| `remove` | Undo single setup placements (`spawn` / `bed` / `shop` / `upgrade` / `killdrops` / `waitingspawn` / `spectspawn` / `waitingpos`) |
 | `save` | Save arena/world state (with confirmation menu) |
 | `token` · `tph` · `gui` | Economy token info; staff teleport-out (pull); hub GUI |
 | `pg` | Party-group utilities |
