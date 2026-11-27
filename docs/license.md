@@ -29,7 +29,7 @@ BedWars is **proprietary commercial software**, Copyright (c) 2022–2026 Nerote
 | **Co-owned / joint-ownership networks** | Contact before purchase, so the license names the right entity |
 | Reselling or sub-licensing BedWars itself | Not licensed, write first if you believe you have a case |
 
-The rule of thumb: if more than one legal entity would be running the plugin, talk to us first, it is cheaper than guessing wrong. Purchases, license questions and arrangements go through the [official Discord](https://discord.gg/kEPvGp8Yz7).
+The rule of thumb: if more than one legal entity would be running the plugin, talk to us first, it is cheaper than guessing wrong. Purchases, license questions and arrangements go through the [official Discord](https://discord.gg/JqUSGzWxxG).
 
 ## Refunds, the plain version
 

@@ -23,7 +23,7 @@ These rules are the official loader policy ([full policy on the store docs](http
 | **Bypassing** | Any attempt to bypass, tamper with or reverse the loader's protection **permanently revokes the license, there is no way back**: no refund, no re-issue, no exceptions, even for the original buyer. |
 | **Repeat attempts** | Repeated bypass attempts can lead to a full blacklist: no future purchases, no replacements, no support. |
 | **Sharing or reselling** | Loaders are bound to the buyer. A shared, resold or re-uploaded loader is invalidated and the associated license is permanently revoked, including for the original buyer. |
-| **Infrastructure change** | Server IP changed mid-test? Open a ticket on the [Discord](https://discord.gg/kEPvGp8Yz7), a replacement loader is re-issued from your record. This is normal and free; it is *not* treated as a violation. |
+| **Infrastructure change** | Server IP changed mid-test? Open a ticket on the [Discord](https://discord.gg/JqUSGzWxxG), a replacement loader is re-issued from your record. This is normal and free; it is *not* treated as a violation. |
 | **Honest testing** | Crash it, overload it, break arenas, file bug reports, that is what the trial is *for*. Crashes and bug reports never trigger any enforcement. |
 
 ## What the loader actually does, disclosed up front

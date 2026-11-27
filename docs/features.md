@@ -2,7 +2,7 @@
 
 What the plugin does. This page is the system map: every system listed here is live in the current build and can be tested with the [2-day test loader](testing.md). For how a match actually plays, every mechanic with its shipped default value, see the complete [game documentation](gameplay/README.md); this page stays at the level of *what exists and what it is for*.
 
-The build **updates frequently**; updates are announced in the **#changelog** channel of the [official Discord](https://discord.gg/kEPvGp8Yz7), not tracked in this repository.
+The build **updates frequently**; updates are announced in the **#changelog** channel of the [official Discord](https://discord.gg/JqUSGzWxxG), not tracked in this repository.
 
 ## Game core
 

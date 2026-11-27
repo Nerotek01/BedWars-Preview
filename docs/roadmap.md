@@ -25,7 +25,7 @@ They were switched off deliberately rather than shipped half-finished; no return
 
 ## Versioning policy
 
-- The build **updates frequently, version numbers change fast**, and updates are **not tracked on GitHub**: this repository keeps one fixed preview release, while every update, fix and announcement is published in the **#changelog** channel of the [official Discord](https://discord.gg/kEPvGp8Yz7). The demo server MOTD carries "Latest Version" and is updated in step.
+- The build **updates frequently, version numbers change fast**, and updates are **not tracked on GitHub**: this repository keeps one fixed preview release, while every update, fix and announcement is published in the **#changelog** channel of the [official Discord](https://discord.gg/JqUSGzWxxG). The demo server MOTD carries "Latest Version" and is updated in step.
 - Only the **current build line is supported and documented**. There is no legacy-version support and no old-version history kept here, older builds are not relevant to buyers or testers, and the current line is what the loader delivers.
 - Breaking configuration changes are avoided; new config keys merge additively into existing files without touching your values.
 
@@ -41,6 +41,6 @@ The project is **not stopping**, it has been advancing continuously since 2022 a
 |---|---|
 | [Releases](https://github.com/Nerotek01/BedWars-Preview/releases) | The one fixed preview release, the fixed reference point for evaluating the current build |
 | [Issues](https://github.com/Nerotek01/BedWars-Preview/issues) | Open bug tracker, your reports shape the updates |
-| [Discord #changelog](https://discord.gg/kEPvGp8Yz7) | **Every update, fix and announcement, as it lands** |
-| [Discord](https://discord.gg/kEPvGp8Yz7) | Announcements, tickets, direct access to the developer |
+| [Discord #changelog](https://discord.gg/JqUSGzWxxG) | **Every update, fix and announcement, as it lands** |
+| [Discord](https://discord.gg/JqUSGzWxxG) | Announcements, tickets, direct access to the developer |
 | Demo server `mc.hypeland.org` | Always running the current build |

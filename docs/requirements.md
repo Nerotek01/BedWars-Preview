@@ -11,7 +11,7 @@ Concretely, the target operator looks like this:
 - Already runs, or is willing to run, a **MongoDB** instance, standard infrastructure for any network that takes player data seriously
 - Wants per-player progression, ranked play, replays and cross-server features, i.e., needs a real persistence layer
 
-If you are running a small casual server with a shared host panel and no database, the honest answer is: this plugin will cost you setup effort that a lighter plugin would not. That is a fair trade we chose knowingly, every "heavy" requirement below buys something the target operator actually needs. If you are unsure whether your setup qualifies, ask in a [Discord ticket](https://discord.gg/kEPvGp8Yz7) before testing, setups get checked with you.
+If you are running a small casual server with a shared host panel and no database, the honest answer is: this plugin will cost you setup effort that a lighter plugin would not. That is a fair trade we chose knowingly, every "heavy" requirement below buys something the target operator actually needs. If you are unsure whether your setup qualifies, ask in a [Discord ticket](https://discord.gg/JqUSGzWxxG) before testing, setups get checked with you.
 
 ## The stack
 

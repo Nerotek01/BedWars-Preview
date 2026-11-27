@@ -10,7 +10,7 @@
 [![Java](https://img.shields.io/badge/Java-21%2B-f89820)](docs/requirements.md)
 [![Issues](https://img.shields.io/badge/bug%20reports-open-58a6ff)](.github/ISSUE_TEMPLATE/bug_report.yml)
 &nbsp;
-[![Discord](https://img.shields.io/badge/Discord-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/kEPvGp8Yz7)
+[![Discord](https://img.shields.io/badge/Discord-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/JqUSGzWxxG)
 [![Demo](https://img.shields.io/badge/demo-mc.hypeland.org-62b472?style=flat-square)](#live-demo)
 [![Docs](https://img.shields.io/badge/docs-index-8b949e?style=flat-square)](#documentation)
 
@@ -18,7 +18,7 @@
 
 ---
 
-> **Project status, read first.** BedWars is **not officially released yet**, there is **no stable release**: every build published here and on the store is a development build, and the version number moves fast. It is, however, **fully usable in production today**, with **no known medium-severity bugs** (rough edges are expected only in BUNGEE mode, see below). It has been developed since **2022** by a **single developer** (no budget to hire a team; keeping the proprietary source closed is a deliberate choice). The build **updates frequently, the version number changes fast**, and updates are **not tracked here**: this repository keeps one fixed preview release ([Releases](https://github.com/Nerotek01/BedWars-Preview/releases)), while every update, fix and announcement is published in the **#changelog** channel of the [official Discord](https://discord.gg/kEPvGp8Yz7). Estimated time to public release: **it depends on the remaining work and circumstances, potentially up to a few months**, and it gets faster if people join to help. Details: [roadmap](docs/roadmap.md).
+> **Project status, read first.** BedWars is **not officially released yet**, there is **no stable release**: every build published here and on the store is a development build, and the version number moves fast. It is, however, **fully usable in production today**, with **no known medium-severity bugs** (rough edges are expected only in BUNGEE mode, see below). It has been developed since **2022** by a **single developer** (no budget to hire a team; keeping the proprietary source closed is a deliberate choice). The build **updates frequently, the version number changes fast**, and updates are **not tracked here**: this repository keeps one fixed preview release ([Releases](https://github.com/Nerotek01/BedWars-Preview/releases)), while every update, fix and announcement is published in the **#changelog** channel of the [official Discord](https://discord.gg/JqUSGzWxxG). Estimated time to public release: **it depends on the remaining work and circumstances, potentially up to a few months**, and it gets faster if people join to help. Details: [roadmap](docs/roadmap.md).
 >
 > **BUNGEE mode is still under active development**, hitting rough edges there is normal and expected. If you run into a Bungee bug, please report it and bear with us; **MULTIARENA** is the stable, battle-tested setup today.
 
@@ -71,7 +71,7 @@ Verified online on 2026-11-24. Region and software facts checked against the liv
 - **Found something that behaves wrong? [Please report it](https://github.com/Nerotek01/BedWars-Preview/issues).** Reports from testers directly shape the next update.
 - Before you report: search existing issues, run `/bw version` and `/bw debug`, and include reproduction steps, [the template](.github/ISSUE_TEMPLATE/bug_report.yml) walks you through it.
 - **Pull requests are not accepted**, this is a preview and bug-report hub, not a source mirror. Any PR is closed unreviewed ([policy](.github/PULL_REQUEST_TEMPLATE.md)).
-- Purchase, license or setup questions go to a [Discord ticket](https://discord.gg/kEPvGp8Yz7).
+- Purchase, license or setup questions go to a [Discord ticket](https://discord.gg/JqUSGzWxxG).
 
 ## Pricing and license
 
@@ -81,7 +81,7 @@ Pricing and purchase live on the **official store**, [store.hypeland.org/resourc
 
 Ranked play is native to BedWars. The **Ranked bot itself** - the hosting and the maintenance of the main Ranked bot server - is operated with our partner developer **giqnt**; that is the only piece outside Nerotek's own code.
 
-- **Connecting the bot to your server:** join the [official Nerotek Discord](https://discord.gg/kEPvGp8Yz7) and contact **giqnt** - ask him to connect the Ranked bot with your Minecraft server. giqnt coordinates the bot with your server and issues your **Ranked addon activation token, free of charge**. The required steps usually complete **within a few minutes**.
+- **Connecting the bot to your server:** join the [official Nerotek Discord](https://discord.gg/JqUSGzWxxG) and contact **giqnt** - ask him to connect the Ranked bot with your Minecraft server. giqnt coordinates the bot with your server and issues your **Ranked addon activation token, free of charge**. The required steps usually complete **within a few minutes**.
 - **No dependency:** the Ranked addon itself has **no dependency** on this process - nothing to buy, nothing to install separately. The coordination with giqnt is purely the Ranked bot configuration side: the token system and the Discord contact. The addon's own setup stays your `ranked.yml` work, documented on the store docs ([store.hypeland.org/docs](https://store.hypeland.org/docs)).
 - **Support boundary:** problems inside the plugin (arenas, queue, MMR, seasons, `ranked.yml`) have **nothing to do with giqnt** and belong to the regular Nerotek support flow through a Discord ticket. Only the Ranked bot connection, the token system and the Discord side are giqnt's responsibility.
 
@@ -93,6 +93,6 @@ BedWars is proprietary commercial software, Copyright (c) 2022–2026 Nerotek01,
 
 **Test it. Break it. Report it.**
 
-[Follow the updates, Discord #changelog](https://discord.gg/kEPvGp8Yz7) · [Get the 2-day test loader](docs/testing.md) · [Visit the store](https://store.hypeland.org/resources/bedwars)
+[Follow the updates, Discord #changelog](https://discord.gg/JqUSGzWxxG) · [Get the 2-day test loader](docs/testing.md) · [Visit the store](https://store.hypeland.org/resources/bedwars)
 
 </div>
