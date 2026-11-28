@@ -17,7 +17,7 @@ The build **updates frequently**; updates are announced in the **#changelog** ch
 
 ## Arena setup and worlds
 
-- Three setup modes via `/bw setuparena`: **Guided** (step-by-step wizard with auto-validation), **Staff** (read-only audit) and **Developer** (the classic command set)
+- Three setup modes via `/bw setuparena`: **Guided** (step-by-step wizard with auto-validation), **Staff** (read-only audit) and **Developer** (the classic command set), the full walkthrough lives in [arena setup](gameplay/arena-setup.md)
 - Auto-detection tools: wool-cluster team scanning and generator-cluster detection with duplicate and bounds checking
 - Multi-arena with cloning, per-map autoscale pools and on-demand async clones that build in under a second, clone pacing is tick-budgeted so batch clones never spike
 - A native `.bw` world format, zstd-compressed custom world engine with an Anvil importer and its own world store and locking. No external world plugins needed
@@ -25,10 +25,11 @@ The build **updates frequently**; updates are announced in the **#changelog** ch
 ## Shop, upgrades and economy
 
 - 7 default shop categories plus a Quick Buy page with a sneak-click editor; the entire shop (categories, items, tiers, prices) is data-driven with per-group and per-map overrides
+- The **Team Chest Deposit add-on**: punch your team chest to deposit the held stack (sneak to deposit everything), with the last-sword rule, chest ownership enforcement and floating deposit holograms, detail in [generators & shop](gameplay/generators-and-shop.md#team-chest-deposit-add-on)
 - Hotbar Manager: every player sets the hotbar slot each shop category lands in, per-player, persisted, with sign-based fast search
 - Team upgrades: six tracks (Sharpened Swords, Reinforced Armor, Maniac Miner, Forge, Heal Pool, Feather Falling) plus four traps with a priced queue, full detail in [team upgrades & traps](gameplay/team-upgrades.md)
 - Ranked restrictions while the Ranked add-on is active
-- XP and leveling with a real reward curve, an internal token economy, optional Vault economy hooks, and command rewards with `{player} {uuid} {arena} {team}` placeholders
+- XP and leveling with a real reward curve, an internal token economy, optional Vault economy hooks, and command rewards with `{player} {player_uuid} {arena} {arena_display} {arena_group} {team} {team_color} {money}` placeholders
 
 ## Cosmetics, 11 categories
 
@@ -37,7 +38,7 @@ The build **updates frequently**; updates are announced in the **#changelog** ch
 ## Competitive systems
 
 - **Ranked play**: Elo/MMR profiles, seasons, placement matches, ranked leaderboards, ranked tournaments, queue isolation (practice and ranked never interfere)
-- **Replays**: full-match recording, spectator-style camera binding, ±10-second seek, per-viewer isolated worlds, play/pause and speed controls, favorites and a restore window
+- **Replays**: full-match recording (movement, blocks, entities, particles, NPC head-look, even vanilla `/fill` and `/setblock` structure edits), spectator-style camera binding, ±10-second seek, per-viewer isolated worlds, play/pause and speed controls, favorites and a restore window
 - **Leaderboard holograms**: daily / weekly / lifetime top-10 cycling pages for 6 default stat types plus 9 ranked types
 - **Statistics**: kills, final kills, beds, winstreaks (current and best), resources, KDR / FKDR / WLR ratios, per player and per arena group
 - **Parties**: invites, warp, merge, polls, chat, promote/demote, Redis cross-server sync, an internal party adapter API for custom party systems
@@ -67,11 +68,12 @@ Three expansions, the main `%bedwars_*%` (stats, live game state, arena and team
 
 - Two deployment modes, one jar: `MULTIARENA` and `BUNGEE`, in BUNGEE the plugin's LOBBY role is the network proxy: clickable chat arena browser, cross-server rejoin tickets, network-wide `/spectate`, one-click party moves
 - MongoDB (required) with optional Redis for pub/sub cache invalidation, cross-server parties, instant coin/level sync and crash recovery, plus the v0.6.2 `DATABASE.REDIS.REQUIRED` fail-fast switch (the server refuses to start while Redis is down)
-- The `/bw menu` hub, map selector, join NPCs and arena groups with per-group stats and overrides
+- The `/bw menu` hub, fully configurable (action-driven items, extra custom items, a filler pane, per-item click cooldowns), alongside the map selector, join NPCs and arena groups with per-group stats and overrides
 
 ## Operator toolkit
 
 - Maintenance mode, admin freeze, revive, setteam, event skip/rollback, rotatebed, admin build mode
+- A startup login gate holds connections with a clean kick message until every arena finishes loading (with a failsafe), so nobody joins a half-loaded server
 - `/bw debug` live event feed, `/bw proxydebug` operations dashboard, `/bw version` with live TPS, worker-thread CPU and JVM heap
 - An admin login gate with salted, constant-time password checks and an XP-bar timeout countdown; per-operator random passwords
 - Clean console: filtered driver spam and self-healing database diagnostics

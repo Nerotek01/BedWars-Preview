@@ -41,7 +41,7 @@ This is the most frequently questioned choice, so it deserves a straight answer.
 | Mode | Shape |
 |---|---|
 | `MULTIARENA` | One server: lobby plus every arena. The simplest production deployment. |
-| `BUNGEE` | A network: the plugin's LOBBY role is the network proxy, clickable chat arena browser, cross-server rejoin tickets, network-wide `/spectate`, one-click party moves. One jar, both modes. |
+| `BUNGEE` | A network: the plugin's LOBBY role is the network proxy, clickable chat arena browser, cross-server rejoin tickets, network-wide `/spectate`, one-click party moves. One jar, both modes. `BUNGEE_LEGACY` is also accepted as the single-arena flavor with autoscale off. |
 
 ## A note on scale
 

@@ -19,7 +19,7 @@ Shipped counts, counted from the category configs (plus runtime-registered defau
 
 - Rarity tiers: **Legendary / Epic / Rare / Common**
 - Every category has a **live preview** (animated menu reveals), and **sign-based search** across all categories
-- Cosmetics are per-player and persist in your database; the selected-cosmetics state is exposed through PlaceholderAPI (`bedwarscosmetics` expansion, 58 identifiers)
+- Cosmetics are per-player and persist in your database; the selected-cosmetics state is exposed through PlaceholderAPI (the `cosmetics` expansion: per-category collection forms plus `owned_`/`selected_`/`total_` short forms)
 - Shopkeeper skins render through the shop NPC (Citizens integration optional)
 - `PlayerInvisibilityPotionEvent`, `PlayerBedBugSpawnEvent` and `PlayerDreamDefenderSpawnEvent` give API hooks into cosmetics-adjacent gameplay
 
@@ -37,7 +37,8 @@ Per player and per arena group:
 
 - Hologram leaderboards cycle **daily / weekly / lifetime** top-10 pages
 - 6 default stat types plus **9 ranked** types when the ranked system is active
-- `/bw leaderboard create/remove/list/tp` manages them (permission-gated)
+- Right-click the hologram (or look at it from up to 8 blocks away) to toggle to the next timeframe page, with a per-player click cooldown and a look-direction threshold so accidental glances never flip the page
+- `/bw leaderboard create/remove/list/tp` manages them (permission-gated), the daily/weekly rollover follows a configurable timezone and refresh interval
 - Leaderboard caches are maintained off the main thread with a background cache, holograms never re-scan the world on the tick path
 
 ## XP & levels
@@ -73,7 +74,9 @@ Parties support invites, warp, merge, polls, chat, promote/demote, and **sync ac
 
 ## Quests
 
-Daily and weekly quests with internal-economy rewards and optional console command rewards (`{player} {uuid}` placeholders), the quest cycle and reward flows are part of the shipped add-on layer.
+`/bw quests` opens the quest menu with **daily and weekly quests** (first win of the day, games played, beds broken, head hunter, and more) that track live progress and reset on their schedule. **In-game challenges** (defensive, support, offensive) can be completed multiple times per day with a per-day limit and a once-per-game rule.
+
+Rewards are granted through the internal economy (XP and token reward entries) with no external plugin required; optional external console commands can be configured per quest and are dispatched only when the providing plugin is installed. Default quest and challenge files are generated under `Addons/Quests/`, quest progress, schedules and reward state persist per player in the database.
 
 ## Replays
 
@@ -83,6 +86,7 @@ Daily and weekly quests with internal-economy rewards and optional console comma
 - **Per-viewer isolated worlds**, two viewers watching the same replay never see each other
 - Favorites and a restore window; replay exit restores the pre-replay game mode and flight state
 - Waiting-lobby blocks are removed correctly on record (replay fidelity fixes are active in the current line)
+- **Structure edits are captured too**: vanilla `/fill` and `/setblock` changes inside a running arena are recorded into its replay (bounded per command), alongside the sudden-death dragon's block chewing
 - **v0.6.2 recorder fix**: replays are recorded **and** watchable again, a registration bug and the BWR10 format gates had silently rejected post-v0.5.0 recordings (verified end to end). Fireball fire sync, NPC look-at, deposit popups and the end-screen item stomp all replay faithfully (v0.6.2 / v0.6.3)
 - **Replay trash**: deletions land in a 7-day trash (zip-compressed off the main thread), restorable with per-player cooldowns; replays auto-delete after 30 days and are capped at 200 per player with 80%-full warnings
 - Per-player replay settings live in the game settings menu
@@ -90,16 +94,19 @@ Daily and weekly quests with internal-economy rewards and optional console comma
 ## Ranked
 
 - **Elo/MMR profiles, seasons, placement matches**
-- Ranked leaderboards and **ranked tournaments** (`bw.ranked.tournament.start` starts one, with a confirmation menu)
+- Ranked leaderboards and **ranked tournaments** (`bw.ranked.tournament.start` starts one, with a confirmation menu); tournaments use an NPC-based sign-up with season-rules holograms in the waiting room, and every hologram stand is removed the moment a tournament ends or is cancelled
+- The waiting-room season-rules hologram is **per-player**: every queueing player sees only their own copy at the shared anchor, switchable via `HOLOGRAM.ENABLED` with every state text owner-editable
 - Ranked arenas keep their own faster generator curve and can apply shop purchase restrictions while ranked is active
-- Ranked profile values are exposed through the `bedwarsranked` PlaceholderAPI expansion
+- Ranked profile values are exposed through the `ranked` PlaceholderAPI expansion
 
 ## Spectator mode
 
 - Join any running arena as a spectator (`/spectate`, enabled for everyone by default)
 - **Paginated teleporter GUI** to jump between players
 - **First-person spectate** of recent deaths (death cam), enter and leave events fire through the API
-- Spectator options menu (per-player settings), spectators see the arena without interfering: AFK kicks, teleport shield and collision rules keep them out of the match
+- Spectator options menu (per-player settings): flight speed (none through Speed IV), auto teleport, night vision, first person, and show/hide other spectators
+- The live spectate picker (`/spectate menu`) lists every playing arena with players on it and refreshes itself in place as arenas start, stop or change population
+- Spectators see the arena without interfering: AFK kicks, teleport shield and collision rules keep them out of the match
 - Network-wide `/spectate` in BUNGEE mode
 
 ## Play again
@@ -114,7 +121,20 @@ The post-match "play again" flow carries teams straight into the next match of t
 
 ## Per-player settings
 
-The **Game Settings menu** (comparator item) holds every personal toggle: hotbar manager (category-to-slot layout), Quick Buy layout, replay settings, saved automatically per player in MongoDB/Redis (or YAML without Redis), never imposed server-wide.
+The **Game Settings menu** (comparator item) holds every personal toggle, saved automatically per player in MongoDB/Redis (or the YAML file store without Redis), never imposed server-wide. The menu is two pages in one frame, the Game page and the Replay page switch in place, with hotbar/quick-buy opener items, the two fast-search signs and a Reset All Settings button behind its own confirmation.
+
+**Game page toggles** (each re-renders only its own slot on toggle):
+
+- Drop Bed as Item · Trap Removal Confirmation · Auto Queue · Deposit-to-Chest (3-state) · Bed Break Sound · Auto Stats
+- Scoreboard visibility (live sidebar teardown) · boss bar · action bar · menu animations · menu click sounds
+- Game-end messages · game-end titles · death messages · join/leave messages · countdown titles
+
+**Replay page toggles:**
+
+- Replay-record opt-out (with a name-keyed sidecar; deposit holograms fail closed for opted-out players) · replay notification
+- Replay status bar · replay auto-exit · replay teleporter hints · replay health display · replay fireball trails · replay footsteps
+
+Plus the hotbar manager layout (category-to-slot), the Quick Buy layout, and the Settings Overview info book that states the live setting and page count.
 
 ## Practice, temporarily disabled
 

@@ -42,6 +42,8 @@ waiting ──▶ starting ──▶ playing ──▶ restarting ──▶ (wor
 | Respawn countdown | **5 s** | After death, while the bed stands |
 | Respawn invulnerability | 1,500 ms | Anti-spawnkill grace |
 | Respawn interaction protection | 5,000 ms | Blocks PVP damage and sensitive block interactions right after respawn |
+
+**Respawn-state chat**: while a player is respawning, their messages use a dedicated gray `[RESPAWNING]` prefix before the team tag and are visible only to their own team; shout (the `!` prefix, the shout word and `/shout`) is blocked while respawning.
 | Rejoin window | **120 s** | Disconnect mid-match and you can rejoin your running arena |
 | Rejoin cooldown | 15 min | Prevents instant rejoin abuse after leaving |
 | Hold game for last team member | off | Optional: pause elimination pressure for a team's last reconnecting player |
@@ -55,6 +57,8 @@ waiting ──▶ starting ──▶ playing ──▶ restarting ──▶ (wor
 | Flagged AFK after | 30 s without activity |
 | Kicked after | 60 s AFK |
 | AFK collect block | generator collection stops 120 s after the AFK flag, resources keep spawning but an AFK player stops harvesting them |
+
+Two more idle guards share the same configurable system: the **waiting room** kicks AFK joiners after 180 s (so a stale lobby never blocks the start), and **replay viewers** get their own warn and kick timers (840 s / 900 s) so an idle viewer never pins a replay world forever. Where a configured cross-server lobby exists, the AFK kick transfers the player there instead of disconnecting them.
 
 ## The match timeline
 
@@ -106,6 +110,8 @@ Both are individually switchable, as is generator-pillar clearing at sudden deat
 | **Water height limit** | water/lava buckets cannot be placed below Y=50 inside arenas |
 | **Spawn-phase hunger** | hunger depletion disabled by default both while waiting and in-game |
 | **Blocked commands** | a configurable blocked-command list applies inside arenas (bypass permission exists) |
+| **Bed placement** | placing bed blocks inside arenas is blocked, and leftover foreign bed placements are swept away by an NMS chunk sweeper (the sweep is recorded into the replay when configured) |
+| **Cactus defense** | placing a block next to (or under) a cactus no longer shatters it inside playing arenas, so cactus bed defense survives block placement |
 | **Hand fire extinguishing** | disabled by default |
 
 ## Game end

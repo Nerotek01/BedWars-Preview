@@ -6,6 +6,8 @@ The complete command surface of BedWars, as registered in the current build's co
 
 Nearly every command, root commands and `/bw` subcommands, can be **individually toggled on/off and given a custom permission** in `Configs/commands.yml` (89 toggle nodes; `/bw menu` is deliberately permanent and a few console/setup utilities are not registry-toggled). Disabling a parent node disables its whole subtree (disabling `BW` removes every `/bw` subcommand).
 
+`/bw` and `/bedwars` are the same tree: the second label registers while `COMMANDS.ALIASES.BEDWARS-ALIAS` stays enabled (default), so a network that prefers one canonical label can switch the alias off. The `INVISPRACTICE` node ships toggled off in the registry while the Invis Practice backend is being reworked, and the two temporarily-disabled add-on trees (`PRACTICE`, `PRIVATEGAMES`) keep their nodes and answer with the developer notice.
+
 `PREFIX-FREE-ROOTS` optionally exposes chosen subcommands without the `bw` prefix (e.g. enabling `/cosmetics` and `/quickbuy` next to their `/bw` forms), default: none.
 
 ## Root commands
@@ -35,6 +37,7 @@ Nearly every command, root commands and `/bw` subcommands, can be **individually
 |---|---|
 | `join` | Join an arena, `map <arena>`, `group <group>`, `random`, or with permission `forcejoin` |
 | `join ranked` | Join the ranked queue |
+| `spectate <player>` | Spectate a specific player or arena |
 | `leave` · `quit` | Leave the current arena |
 | `gui` · `map-gui` | The `/bw menu` hub and the map selector GUI |
 | `stats` | Statistics (also root `/stats`) |
@@ -56,8 +59,9 @@ Nearly every command, root commands and `/bw` subcommands, can be **individually
 
 | Subcommand | Purpose |
 |---|---|
-| `setuparena` | Arena setup wizard, **Guided** (step-by-step with auto-validation), **Staff** (read-only audit), **Developer** (classic command set) |
+| `setuparena` | Arena setup wizard, **Guided** (step-by-step with auto-validation), **Staff** (read-only audit), **Developer** (classic command set), see [arena setup](arena-setup.md) |
 | `setup` | Setup-mode session controls |
+| `setlobby` | Set the main lobby location |
 | `start` | Start / shorten / force-start the countdown (permissions) |
 | `admin` | Admin toolkit, freeze, revive, setteam, event skip/rollback, rotatebed, build mode |
 | `debug` | Live arena event feed for debugging |

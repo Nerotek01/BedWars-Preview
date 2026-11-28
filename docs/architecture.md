@@ -18,6 +18,23 @@ The plugin is built as a small set of cooperating layers, each with one responsi
 
 Two deployment modes, one jar: `MULTIARENA` (lobby plus every arena on one server) and `BUNGEE` (the plugin's LOBBY role is the network proxy, clickable chat arena browser, cross-server rejoin tickets, network-wide `/spectate`, one-click party moves).
 
+## The module map
+
+The codebase is built as a small set of Gradle modules, one responsibility each:
+
+| Module | Role |
+|---|---|
+| `bedwars_api` | The public developer API: events, interfaces, the add-on SPI |
+| `bedwars_plugin` | The implementation: game engine, add-ons, commands, storage |
+| `versionsupport_common` | Version-neutral platform abstractions |
+| `versionsupport_1_8_R3` | The 1.8.8 NMS adapter |
+| `sidebar_base` | Sidebar abstraction |
+| `sidebar_v1_8_R3` | The 1.8.8 sidebar implementation |
+| `worldmanager` | The native `.bw` world engine: store, locking, Anvil import |
+| `resetadapter_world` | The world restore adapter between the engine and the arenas |
+
+Third-party developers compile against `bedwars_api` only; the API module ships with every distribution.
+
 ## How the shipped jar is built and protected
 
 Stated plainly, because a buyer deserves the full picture **before** paying:

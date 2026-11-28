@@ -12,6 +12,7 @@ Every team island has a base generator that spawns **iron** and **gold**:
 | **Gold** | 1 item / 10 s | 16 on the ground | first 30 s at **3 s** per item |
 
 - Ranked curve: identical except the iron ground limit rises to 64, ranked games feed faster bridge economies.
+- Eliminated teams shut their island generators down when `disable-generator-for-empty-teams` is enabled: after the last member's final death the generators stop dropping resources and their holograms are removed for good.
 - **Forge upgrades** accelerate the island generator per team tier (see [team upgrades](team-upgrades.md#forge-tier-by-tier)):
   Tier 1 → iron 1.5 s ×2 + gold 4 s · Tier 2 → iron 1 s ×2 + gold 3 s · Tier 3 → adds an island emerald spawner (20 s) · Tier 4 → island emerald at 10 s + gold 2 s.
 - Generator **holograms** show the resource countdown (stacked holograms at 2.6 blocks above the generator, 0.30 line spacing).
@@ -73,12 +74,26 @@ Utility items engineered one-to-one with the vanilla BedWars feel, all configura
 | **Magic milk** | drinking it suppresses the enemy team's base-enter traps for 30 s |
 | **Sponge** | absorbs water in a 3-block radius (1 vertical), **dries lava too**, with absorb animation; despawns after its lifetime (4-block radius rule); denied within 3 blocks of generators/shop to protect the arena |
 
+## Team Chest Deposit add-on
+
+Enabled with the `addons.deposit` toggle: while a match runs, **punching (left-click) your team chest or an ender chest** deposits the held stack instantly, with a chest sound, a configurable success message naming the item and amount, and a floating `+N` item popup above the chest.
+
+- **Sneak-punch** deposits every matching stack at once (the held hotbar stack included), so three stacks of iron move in one click
+- **The last-sword rule always applies**: a player can never deposit their final sword (sneak-deposit keeps exactly one sword in hand)
+- **Team chest ownership is enforced**: another team's chest opens only after that team is eliminated, both the open and the deposit attempt are denied while the team lives
+- **Minimum deposit amounts** protect gear (swords, pickaxes, axes, shears, sticks and the compass need at least 2 in the inventory), non-depositable tools are rejected outright, pure resources deposit from the first item
+- **Full chests are handled per stack**: only stacks that actually fit transfer, and a chest-full message reports the leftover amount
+- Chests and ender chests carry per-player packet holograms (`PUNCH TO DEPOSIT`, `Team Chest`, `Ender Chest`), every deposit message and hologram line is editable in the add-on's language file
+- Chests of eliminated teams automatically become usable by the remaining teams once the elimination is announced
+- The deposit behavior is itself a per-player setting (a 3-state toggle in the Game Settings menu), and players who opt out see no deposit holograms
+
 ## Explosive physics
 
 Fireballs and TNT are first-class mechanics, not vanilla leftovers:
 
 - **Fireball jump physics** with configurable knockback tier profiles, and the custom AoE now also applies to **block impacts** (1.8.8's `ProjectileHitEvent` never fires for those, so it is driven via `ExplosionPrimeEvent`)
 - **TNT jump physics** with the same configurable profiles
+- Explosions carry a configurable **decorative spark mix** (flame embers, magic-crit sparks, lava pops, rising smoke inside the blast sphere), and every spark is recorded 1:1 into the replay, so the replayed explosion is exactly the live one while the center blast itself stays vanilla
 - Team helmet grants **Respiration** permanently in-arena (default on)
 - Eating a golden apple on your bed and placing blocks on the bed without sneaking are conveniences enabled by default
 - Grass and foliage are breakable inside base protection (configurable, new)
