@@ -1,5 +1,9 @@
 <div align="center">
 
+<p align="center">
+  <img src="assets/logo.png" alt="BedWars" width="200">
+</p>
+
 # BedWars
 
 **Competitive BedWars for Minecraft 1.8.8, Spigot · Paper · PandaSpigot**

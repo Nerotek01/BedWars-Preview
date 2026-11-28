@@ -12,7 +12,7 @@ The build **updates frequently**; updates are announced in the **#changelog** ch
 - Sudden-death ender dragons with real flight AI: hunt targeting weighted by bed ownership, obstacle-avoidance steering, orbit-then-dive attacks, dodgeable fireballs, per-dragon speed and altitude variance, block chewing, and deposit-chest destruction
 - Shop specials engineered one-to-one: bed bugs, dream defenders, pop-up towers, egg bridges, magic milk, lava-drying sponges
 - Fireball and TNT jump physics with configurable knockback tier profiles, custom AoE also applies to **block impacts** (1.8.8 never fires `ProjectileHitEvent` for those, so the plugin drives it through `ExplosionPrimeEvent`)
-- Respawn protection, spectator mode with a paginated teleporter GUI and first-person spectate of recent deaths
+- Respawn protection, spectator mode with a paginated teleporter GUI, a live spectate picker (`/spectate menu`), and first-person spectate of recent deaths
 - Per-arena world borders, tracker compass, quick communications menu, anti-AFK with generator-collect gating, void-grace and teleport-shield protections, each one configurable
 
 ## Arena setup and worlds
@@ -29,7 +29,7 @@ The build **updates frequently**; updates are announced in the **#changelog** ch
 - Hotbar Manager: every player sets the hotbar slot each shop category lands in, per-player, persisted, with sign-based fast search
 - Team upgrades: six tracks (Sharpened Swords, Reinforced Armor, Maniac Miner, Forge, Heal Pool, Feather Falling) plus four traps with a priced queue, full detail in [team upgrades & traps](gameplay/team-upgrades.md)
 - Ranked restrictions while the Ranked add-on is active
-- XP and leveling with a real reward curve, an internal token economy, optional Vault economy hooks, and command rewards with `{player} {player_uuid} {arena} {arena_display} {arena_group} {team} {team_color} {money}` placeholders
+- XP and leveling with a real reward curve, an internal token economy (the only economy the plugin uses), Vault permission integration for cosmetics unlocks, and command rewards with `{player} {player_uuid} {arena} {arena_display} {arena_group} {team} {team_color} {money}` placeholders
 
 ## Cosmetics, 11 categories
 
@@ -52,7 +52,7 @@ Three expansions, the main `%bedwars_*%` (stats, live game state, arena and team
 
 - Over 5,900 configuration keys shipped across 53 generated config files, from generator timings to hologram line spacing; the [configuration map](gameplay/configuration.md) groups every file by purpose
 - Every command can be toggled on/off and given a custom permission in `Configs/commands.yml` (89 command toggle nodes)
-- Per-player settings menus (game and replay settings), stored per player in MongoDB/Redis or YAML
+- Per-player settings menus (27 personal game, interface, message and replay toggles), stored per player in MongoDB/Redis or YAML
 - Configuration auto-update: new keys merge into existing files additively, custom values are never touched
 - Localization built in: drop a `language<iso>.yml` into `Languages/` and it auto-registers; players each pick their own language
 

@@ -14,9 +14,9 @@ Nearly every command, root commands and `/bw` subcommands, can be **individually
 
 | Command | Purpose |
 |---|---|
-| `/bw` | The main tree, below |
+| `/bw` | The main tree, below. `/bedwars` is a switchable alias (`COMMANDS.ALIASES.BEDWARS-ALIAS.ENABLED`) |
 | `/spectate` · `/spec` | Spectate a running arena or a specific player (enabled for all players by default, throttled per player) |
-| `/party` | Party system, invites, warp, polls, chat (see [player systems](player-systems.md#parties)) |
+| `/party` (aliases `/p`, `/pc`) | Party system, invites, warp, polls, chat (see [player systems](player-systems.md#parties)) |
 | `/stats` | Personal statistics menu |
 | `/shout` | Shout across the arena chat (2 s cooldown; `!` prefix also triggers it) |
 | `/rejoin` | Rejoin your running arena within the rejoin window |
@@ -26,7 +26,8 @@ Nearly every command, root commands and `/bw` subcommands, can be **individually
 | `/hotbar` | Hotbar manager (category-to-slot preferences) |
 | `/spawn` | Return to the arena spawn / lobby |
 | `/map` | Map selector |
-| `/practice` · `/invispractice` · `/bwpracticeadmin` | Practice add-on (temporarily disabled) |
+| `/practice` · `/bwpracticeadmin` | Practice add-on (temporarily disabled) |
+| `/invispractice` | Invis Practice, a Ranked sub-module (live whenever Ranked is configured; see [player systems](player-systems.md#ranked)) |
 | `/privategames` | Private Games add-on (temporarily disabled) |
 
 ## The `/bw` tree
@@ -51,7 +52,7 @@ Nearly every command, root commands and `/bw` subcommands, can be **individually
 | `level` | Level / XP info |
 | `hotbar` | Hotbar manager |
 | `spawn` | Spawn / lobby return |
-| `npc` | Join-NPC management (permission-gated) |
+| `npc` | Join-NPC management (permission-gated): `create`/`add`, `move` (repositions the NPC you look at), `remove`, `list`, `select`, `info`, `tp`, `setskin`, `setgroup`, `setname` |
 | `help` | Command help |
 
 **Operator & setup**
@@ -62,7 +63,7 @@ Nearly every command, root commands and `/bw` subcommands, can be **individually
 | `setup` | Setup-mode session controls |
 | `setlobby` | Set the main lobby location (available on MULTIARENA and BUNGEE proxy roles) |
 | `start` | Start / shorten / force-start the countdown (permissions) |
-| `admin` | Admin toolkit, freeze, revive, setteam, event skip/rollback, rotatebed, build mode |
+| `admin` | Admin toolkit, freeze/unfreeze, revive, setteam, event skip/rollback, rotatebed, restorebed, timespeed, build mode (detail below) |
 | `debug` | Live arena event feed for debugging |
 | `proxydebug` | Operations dashboard for the BUNGEE topology |
 | `version` | Build info with live TPS, worker-thread CPU and JVM heap |
@@ -82,6 +83,24 @@ Nearly every command, root commands and `/bw` subcommands, can be **individually
 | `level` · `importstats` | See above |
 
 > The exact node set is the registry above, 89 nodes, and the `/bw help` output always reflects the live registry (disabled commands disappear from tab-completion and help).
+
+### The `/bw admin` toolkit
+
+| Subcommand | Purpose |
+|---|---|
+| `build` | In-arena admin build mode while the arena is PLAYING (auto-cleared on leave, disconnect or state change; beds and protected zones stay unbreakable) |
+| `revive <team> [player]` | Rebuild a fully eliminated team's bed and return its still-spectating ex-members |
+| `setteam <player> <team>` | Force a player onto a team (swaps alive players, targeted revive for spectators) |
+| `rotatebed [team]` | Rotate a team's bed 180 degrees in place (twice restores the original orientation) |
+| `restorebed <team> [confirm]` | Rebuild a team's destroyed bed |
+| `skip-event` | Fire the current next event immediately |
+| `rollback-event [steps]` | Roll the next event one stage back (never past the first event) |
+| `timespeed [get/reset/0.25/0.5/1/2/4]` | Read or change the arena time-speed multiplier, `reset` returns to normal |
+| `freeze` / `unfreeze <player\|team\|all>` | Hard-freeze a player or whole team (movement, menus, items, damage and commands blocked; dedicated frozen-team chat; persists across reconnects) |
+
+### The `/party` tree
+
+`help`, `invite` (or a bare player name), `accept`, `decline`, `leave`, `disband`, `remove`/`kick`, `promote`/`leader`, `transfer`, `demote`, `info`, `list`, `chat`, `mute`, `privacy`, `ignore`, `warp`, `home`, `sethome`, `delhome`, `poll`, `vote`, `merge`, `mergeaccept`, `mergedeny`, `kickoffline`.
 
 ## Permissions
 
@@ -110,7 +129,7 @@ Both namespaces work: the modern **`bw.*`** namespace and the legacy-compatible 
 | `bedwars.practice.use` | true | Practice command (while the add-on is enabled) |
 | `bedwars.practice.admin` | op | Practice admin commands |
 | `bedwars.practice.chat.spy` | op | Practice chat as spectator |
-| `bw.*` / `bedwars.*` | op | All of the above (includes `ranked.join`, `ranked.tournament.start`, `ranked.debug`, `economy`, `level`, `stats.others`, `replay.setwaiting`, `proxydebug`, `start.debug`) |
+| `bw.*` / `bedwars.*` | op | All of the above. In the `bw.*` namespace the wildcard also covers `bw.ranked.join`, `bw.ranked.tournament.start`, `bw.ranked.debug`, `bw.economy`, `bw.level`, `bw.stats.others`, `bw.replay.setwaiting`, `bw.proxydebug` and `bw.start.debug` |
 
 **Command-node permissions:** on top of these, every one of the 89 command registry nodes can be given its own custom permission string in `Configs/commands.yml`, so a network can, for example, gate `/bw join ranked` behind a donor permission without touching plugin.yml nodes.
 

@@ -133,12 +133,15 @@ The **Game Settings menu** (comparator item) holds every personal toggle, saved 
 
 - Replay-record opt-out (with a name-keyed sidecar; deposit holograms fail closed for opted-out players) · replay notification
 - Replay status bar · replay auto-exit · replay teleporter hints · replay health display · replay fireball trails · replay footsteps
+- Replay chat lines · replay deposit flash popups · replay storage warnings (the 80%-full notices)
 
 Plus the hotbar manager layout (category-to-slot), the Quick Buy layout, and the Settings Overview info book that states the live setting and page count.
 
 ## Practice, temporarily disabled
 
-The Practice add-on (bridging, MLG and fireball/TNT jump training, including invisible-practice modes with private chat) is **temporarily disabled in every current build** while it is being reworked. Its command tree (`/practice`, `/invispractice`, `/bwpracticeadmin`) exists but answers with the developer notice, "This feature is temporarily closed by the original developer." No return date is promised.
+The Practice add-on (bridging, MLG and fireball/TNT jump training) is **temporarily disabled in every current build** while it is being reworked. Its command tree (`/practice`, `/bwpracticeadmin`) exists but answers with the developer notice, "This feature is temporarily closed by the original developer." No return date is promised.
+
+**Invis Practice is not part of this**: it is a Ranked sub-module and stays available through the Ranked menu, `/bw ranked invispractice` or `/invispractice` whenever the Ranked add-on is configured (see [Ranked](#ranked)).
 
 ## Private Games, temporarily disabled
 
