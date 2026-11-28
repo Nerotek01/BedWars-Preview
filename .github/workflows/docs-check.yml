@@ -1,0 +1,13 @@
+name: docs check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check links, anchors and placeholders in all markdown
+        run: python3 tools/check_docs.py
