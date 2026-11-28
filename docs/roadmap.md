@@ -25,7 +25,7 @@ They were switched off deliberately rather than shipped half-finished; no return
 
 ## Versioning policy
 
-- The build **updates frequently, version numbers change fast**, and updates are **not tracked on GitHub**: this repository keeps one fixed preview release, while every update, fix and announcement is published in the **#changelog** channel of the [official Discord](https://discord.gg/JqUSGzWxxG). The demo server MOTD carries "Latest Version" and is updated in step.
+- The build **updates frequently, version numbers change fast**, and updates are **not tracked on GitHub**: this repository keeps one fixed preview release, while every update, fix and announcement is published in the **#changelog** channel of the [official Discord](https://discord.gg/JqUSGzWxxG).
 - Only the **current build line is supported and documented**. There is no legacy-version support and no old-version history kept here, older builds are not relevant to buyers or testers, and the current line is what the loader delivers.
 - Breaking configuration changes are avoided; new config keys merge additively into existing files without touching your values.
 

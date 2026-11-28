@@ -35,7 +35,7 @@
 
 | Page | What's inside |
 |---|---|
-| **[Gameplay, the complete game documentation](docs/gameplay/README.md)** | **Everything about BedWars as a game:** [match flow & rules](docs/gameplay/match-flow.md), [generators & shop](docs/gameplay/generators-and-shop.md), [team upgrades & traps](docs/gameplay/team-upgrades.md), [player systems](docs/gameplay/player-systems.md), [commands & permissions](docs/gameplay/commands-and-permissions.md), [placeholders](docs/gameplay/placeholders.md), [configuration map](docs/gameplay/configuration.md) |
+| **[Gameplay, the complete game documentation](docs/gameplay/README.md)** | **Everything about BedWars as a game:** [match flow & rules](docs/gameplay/match-flow.md), [arena setup](docs/gameplay/arena-setup.md), [generators & shop](docs/gameplay/generators-and-shop.md), [team upgrades & traps](docs/gameplay/team-upgrades.md), [player systems](docs/gameplay/player-systems.md), [commands & permissions](docs/gameplay/commands-and-permissions.md), [placeholders](docs/gameplay/placeholders.md), [configuration map](docs/gameplay/configuration.md) |
 | [Features](docs/features.md) | What the plugin does, the system map behind the gameplay pages |
 | [Architecture](docs/architecture.md) | How the plugin is engineered, and how the shipped jar is built and protected |
 | [Requirements](docs/requirements.md) | The stack (Linux, Java 21, MongoDB, PlaceholderAPI), who this plugin is for, why 1.8.8, and the anti-cheat/exploit posture |
@@ -60,11 +60,11 @@
 | Address | `mc.hypeland.org` |
 | Region | Tehran, IR |
 | Software | PandaSpigot 1.8.8 (protocol 47) |
-| Slots | 100 |
-| Running | The current BedWars test build, the server MOTD carries "Latest Version" and is updated with the newest build |
+| Slots | 20 (as reported by the live server ping) |
+| Running | The current BedWars test build |
 | Access | No registration, no whitelist, just connect |
 
-Verified online on 2026-11-24. Region and software facts checked against the live server status.
+Verified online on 2026-11-28. Region and software facts checked against the live server status ping.
 
 ## Bug reports and collaboration
 

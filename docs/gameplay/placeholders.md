@@ -89,21 +89,26 @@ The dedicated ranked expansion resolves the same ranked values without the `rbw_
 
 ## Expansion 3, `%cosmetics_*%`
 
-Per-category collection progress, `<category>` is one of: `victory_dance`, `final_kill`, `death_cry`, `shopkeeper_skin`, `kill_message`, `glyph`, `bed_destroy`, `wood_skin`, `projectile_trail`, `spray`, `island_topper`.
+Collection progress and selections per category. The per-category form covers ten categories, `<category>` is one of: `victory_dance`, `final_kill`, `death_cry`, `shopkeeper_skin`, `kill_message`, `glyph`, `bed_destroy`, `wood_skin`, `projectile_trail`, `spray`.
 
 | Placeholder | Value |
 |---|---|
 | `%cosmetics_<category>_unlocked%` | owned entries of the category |
 | `%cosmetics_<category>_total%` | total entries of the category |
 | `%cosmetics_<category>_percentage%` | collection completion in percent |
-| `%cosmetics_<category>_selected%` | the player's current selection |
+| `%cosmetics_<category>_selected%` | the player's current selection (`none` when nothing is selected) |
 
-Selections and owned counts, short forms:
+Operators and holders of `bedwars.cosmetics.admin` / `bedwars.cosmetics.use.all` resolve every collection as fully unlocked.
+
+Selections and owned/total counts also resolve as short forms, `<x>` per category:
 
 | Placeholder | Value |
 |---|---|
-| `%cosmetics_owned_vd%` · `%cosmetics_owned_finalkill%` · `%cosmetics_owned_dc%` · `%cosmetics_owned_bbe%` · `%cosmetics_owned_spray%` · `%cosmetics_owned_ws%` · `%cosmetics_owned_shopkeeper%` · `%cosmetics_owned_pt%` · `%cosmetics_owned_km%` · `%cosmetics_owned_gly%` · `%cosmetics_owned_island%` | owned counts per category (victory dances, final kills, death cries, bed destroy, sprays, wood skins, shopkeeper skins, projectile trails, kill messages, glyphs, island toppers) |
+| `%cosmetics_owned_vd%` · `%cosmetics_owned_finalkill%` · `%cosmetics_owned_dc%` · `%cosmetics_owned_bbe%` · `%cosmetics_owned_spray%` · `%cosmetics_owned_ws%` · `%cosmetics_owned_shopkeeper%` · `%cosmetics_owned_pt%` · `%cosmetics_owned_km%` · `%cosmetics_owned_gly%` · `%cosmetics_owned_island%` | owned counts per category (victory dances, final kills, death cries, bed destroy effects, sprays, wood skins, shopkeeper skins, projectile trails, kill messages, glyphs, island toppers) |
 | `%cosmetics_selected_vd%` · `%cosmetics_selected_finalkill%` · `%cosmetics_selected_dc%` · `%cosmetics_selected_bbe%` · `%cosmetics_selected_spray%` · `%cosmetics_selected_ws%` · `%cosmetics_selected_skin%` · `%cosmetics_selected_pt%` · `%cosmetics_selected_km%` · `%cosmetics_selected_glyph%` · `%cosmetics_selected_islandtopper%` | the selected cosmetic per category |
+| `%cosmetics_total_vd%` · `%cosmetics_total_finalkill%` · `%cosmetics_total_dc%` · `%cosmetics_total_bbe%` · `%cosmetics_total_spray%` · `%cosmetics_total_ws%` · `%cosmetics_total_shopkeeper%` · `%cosmetics_total_pt%` · `%cosmetics_total_km%` · `%cosmetics_total_gly%` · `%cosmetics_total_island%` | the category's total entry count |
+
+> Island toppers are a physical island decoration rather than a menu selection, so they resolve through the short forms only: `owned_island` returns the owned count, `total_island` the shipped entry count and `selected_islandtopper` always returns `none`.
 
 ## Registering and using
 

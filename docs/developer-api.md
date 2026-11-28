@@ -122,7 +122,7 @@ public void onShopBuy(ShopBuyEvent e) {
 
 ## Custom commands
 
-The command layer is itself an API: implement `ParentCommand` / `SubCommand` (from `com.nerotek01.bedwars.api.command`) to hang your own commands into the `/bw` tree with the same permissions, tab-completion and toggle/permission overrides the built-in 146 command nodes get in `Configs/commands.yml`.
+The command layer is itself an API: implement `ParentCommand` / `SubCommand` (from `com.nerotek01.bedwars.api.command`) to hang your own commands into the `/bw` tree with the same permissions, tab-completion and toggle/permission overrides the built-in command tree gets in `Configs/commands.yml` (89 toggle nodes).
 
 ## PlaceholderAPI, 3 expansions
 
@@ -130,7 +130,7 @@ The command layer is itself an API: implement `ParentCommand` / `SubCommand` (fr
 |---|---|
 | `bedwars` (main) | `%bedwars_version%`, `%bedwars_online_players%`, `%bedwars_server_ip%`, `%bedwars_arena_players%`, `%bedwars_arena_state%`, `%bedwars_team_alive%`, `%bedwars_team_color%`, `%bedwars_player_team%`, `%bedwars_language%`, plus per-player stats (`wins`, `finalkills`, `fkdr`, `wlr`, `bedsdestroyed`, …), and ranked values via the `rbw_` routing |
 | `ranked` | Ranked stats and profile values (`%ranked_stats_*%`, `%ranked_position%`, …) |
-| `cosmetics` | Selected/owned cosmetics, per-category collection values (58 identifiers) |
+| `cosmetics` | Selected/owned cosmetics, per-category collection values plus `owned_`/`selected_`/`total_` short forms |
 
 The main expansion resolves both `%bedwars_<key>%` (self) and `%bedwars_<key>_<player>%` (target player) forms for stats. The complete identifier reference: [gameplay/placeholders](gameplay/placeholders.md).
 

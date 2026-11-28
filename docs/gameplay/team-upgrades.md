@@ -48,7 +48,7 @@ The upgrades menu shows the three queue slots as stained-glass panes with the ar
 
 ## Menu layout
 
-The default upgrade menu places the six tracks in a row, the four traps in the row below, and the three trap-queue slots at the bottom, every slot, icon, name, lore, price and receive-action is configurable in `upgrades.yml` (menu content is a simple `<component>,<slot>` list).
+The default upgrade menu places the tracks and traps in two upper rows, Sharpened Swords / Reinforced Armor / Maniac Miner at slots 10–12 with the first three traps beside them at 14–16, then Forge / Heal Pool / Feather Falling boots at 19–21 with the fourth trap at 23; a stained-glass separator row (27–35) sits under them and the three trap-queue slots close the menu at 39–41. Every slot, icon, name, lore, price and receive-action is configurable in `upgrades.yml` (menu content is a simple `<component>,<slot>` list), and any `<name>-UPGRADES-SETTINGS` section can define its own layout per arena group or per map.
 
 ## For developers
 

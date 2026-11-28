@@ -1,6 +1,6 @@
 # Configuration map
 
-BedWars ships **53 YAML configuration files with 5,968 keys**, counted from the shipped default resources of the current build, and every file regenerates and merges itself (see the auto-merge section below).
+BedWars ships **53 YAML files carrying 5,921 keys**, counted from the shipped default resources of the current build, and every file regenerates and merges itself (see the auto-merge section below).
 
 This page maps every shipped config to what it does. Values shown elsewhere in this documentation (timings, prices, protections) are the shipped defaults read from exactly these files.
 
@@ -8,9 +8,10 @@ This page maps every shipped config to what it does. Values shown elsewhere in t
 
 1. **Generated on first boot, then owned by you.** Default resources are unpacked into the plugin's data folder on first run; after that the files are yours to edit.
 2. **Auto-merge on update.** When an update introduces new keys, they merge **additively** into your existing files, your values are never touched, never overwritten, never reset. Removing a plugin update does not cost you your tuning.
-3. **Override layers:** per-arena-group and per-map overrides sit on top of the defaults (menu layouts, shop contents, prices, generator curves per group, ranked keeps its own slightly faster curve).
-4. **Language files auto-register:** drop `language<iso>.yml` into `Languages/` and it registers; players pick their own language.
-5. **Command registry:** `Configs/commands.yml` can disable any of the 89 command toggle nodes or attach a custom permission to it ([commands & permissions](commands-and-permissions.md)).
+3. **House style normalization at boot.** Every shipped and live YAML (Configs, Addons, Languages, Arenas) normalizes to one style at boot: single-quoted scalars, one header comment block per file, no anchors or aliases, duplicated keys collapse to their last occurrence. Custom values are preserved through the rebuild.
+4. **Override layers:** per-arena-group and per-map overrides sit on top of the defaults (menu layouts, shop contents, prices, generator curves per group, ranked keeps its own slightly faster curve).
+5. **Language files auto-register:** drop `language<iso>.yml` into `Languages/` and it registers; players pick their own language.
+6. **Command registry:** `Configs/commands.yml` can disable any of the 89 command toggle nodes or attach a custom permission to it ([commands & permissions](commands-and-permissions.md)).
 
 ## The shipped files, by purpose
 
@@ -47,35 +48,41 @@ The per-arena limit add-ons (`voidless`, `water-height-limit`, `height-limit-not
 
 | File | Governs |
 |---|---|
-| `bed-wars-menu.yml` | the `/bw menu` hub |
+| `bed-wars-menu.yml` | the `/bw menu` hub, action-driven items, custom items and the filler pane |
 | `menus.yml` | shared menu components |
 | `map-selector.yml` | map selector GUI |
-| `game-settings.yml` | per-player game settings menu |
-| `stats-menu.yml` | statistics menu |
-| `leaderboard.yml` | leaderboard holograms |
+| `game-settings.yml` | per-player game and replay settings menus, fast-search signs, reset flow |
+| `stats-menu.yml` | statistics menu (and its player search) |
+| `leaderboard.yml` | leaderboard holograms: refresh cadence, page templates, display tuning, every command-facing message |
 | `scoreboard.yml` · `tab-format.yml` | sidebar and tab-list formats |
 | `sounds.yml` | every sound mapping |
+| `spectator.yml` | spectator rules, the spectator options menu and the live spectate picker |
 | `arena-broadcast.yml` (BOSS-BAR section) · `tab-format.yml` (bossbar section) | boss bar states |
 
 ### Arena & lobby infrastructure
 
 | File | Governs |
 |---|---|
-| `server.yml` | deployment mode (MULTIARENA / BUNGEE), lobby configuration |
+| `server.yml` | deployment mode (MULTIARENA / BUNGEE), lobby configuration, the central debug logger switches, performance batch budgets and the arena chunk warm-up (`PERFORMANCE.ARENA-WARMUP.*`) |
 | `lobby.yml` | lobby behavior |
-| `commands.yml` | the command registry, 89 toggle nodes |
-| `blocked-commands.yml` | commands blocked inside arenas |
-| `addon-settings.yml` | global add-on switches |
+| `commands.yml` | the command registry, 89 toggle nodes, plus the `/bedwars` alias switch and `PREFIX-FREE-ROOTS` |
+| `addon-settings.yml` | global add-on switches and tuning (antidrop void-grace, cooldown pearl, deposit minimums and flash popup, freeze chat, height-limit notifier, invisibility footsteps, voidless groups) |
 | `admin-login.yml` | the admin login gate (salted, constant-time checks, per-operator passwords, XP-bar timeout countdown) |
+| `party.yml` | party command rules (limits, cooldowns, chat) and the shout prefixes |
+| `blocked-commands.yml` | commands blocked inside arenas |
 | `private-games.yml` · Practice add-on config | the two temporarily-disabled add-ons, their configuration ships intact |
+| `replay.yml` | replay recording and viewing rules (sampling, trash, retention, camera, loading screens) |
 
 ### Cosmetics & social
 
 | File | Governs |
 |---|---|
-| `Addons/Cosmetics/config.yml` + `Categories/*.yml` | the 11 cosmetic categories (374 entries), rarities, previews, menus |
+| `Addons/Cosmetics/config.yml` + `mainmenu.yml` + `Categories/*.yml` | the 11 cosmetic categories (374 shipped entries), rarities, previews, animated menu open, search |
 | `Addons/Party/config.yml` | party rules (limits, cooldowns, chat) |
-| replay add-on config | replay recording and viewing rules |
+| `Addons/Maintenance/config.yml` | maintenance mode titles, broadcasts, sounds and the join-denied message |
+| `Configs/replay.yml` (above) · `Addons/Play-Again/language.yml` · `Addons/Replay/language.yml` · `Addons/Party/language.yml` | add-on-owned message families live with their add-on |
+
+Runtime-generated add-on configs (ranked, quests, leaderboard data, stats-menu search, deposit and freeze data) are created in `Addons/` on first boot and follow the same auto-merge rules.
 
 ### Data & network
 

@@ -35,4 +35,4 @@ If your network falls under GDPR and you run BedWars:
 
 ## Loader privacy, the short version
 
-The test loader and the purchased jar validate **locally with cryptography** (AES-GCM vault + integrity HMAC), never by calling home. It collects no data. Full behavior disclosure: [testing.md](testing.md#what-the-loader-actually-does--disclosed-up-front).
+The test loader and the purchased jar validate **locally with cryptography** (AES-GCM vault + integrity HMAC), never by calling home. It collects no data. Full behavior disclosure: [testing.md](testing.md#what-the-loader-actually-does-disclosed-up-front).
