@@ -18,7 +18,7 @@ The build **updates frequently**; updates are announced in the **#changelog** ch
 ## Arena setup and worlds
 
 - Three setup modes via `/bw setuparena`: **Guided** (step-by-step wizard with auto-validation), **Staff** (read-only audit) and **Developer** (the classic command set), the full walkthrough lives in [arena setup](gameplay/arena-setup.md)
-- Auto-detection tools: wool-cluster team scanning and generator-cluster detection with duplicate and bounds checking
+- Auto-detection tools: wool-cluster team scanning with per-tick block-read budgets, parameter hover tooltips and world-border clamping, see [arena setup](gameplay/arena-setup.md)
 - Multi-arena with cloning, per-map autoscale pools and on-demand async clones that build in under a second, clone pacing is tick-budgeted so batch clones never spike
 - A native `.bw` world format, zstd-compressed custom world engine with an Anvil importer and its own world store and locking. No external world plugins needed
 

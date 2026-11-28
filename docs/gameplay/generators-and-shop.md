@@ -96,4 +96,3 @@ Fireballs and TNT are first-class mechanics, not vanilla leftovers:
 - Explosions carry a configurable **decorative spark mix** (flame embers, magic-crit sparks, lava pops, rising smoke inside the blast sphere), and every spark is recorded 1:1 into the replay, so the replayed explosion is exactly the live one while the center blast itself stays vanilla
 - Team helmet grants **Respiration** permanently in-arena (default on)
 - Eating a golden apple on your bed and placing blocks on the bed without sneaking are conveniences enabled by default
-- Grass and foliage are breakable inside base protection (configurable, new)

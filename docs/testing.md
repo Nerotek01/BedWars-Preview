@@ -38,7 +38,7 @@ A buyer should have the full security picture **before** paying, not after deliv
 | Does it affect performance? | Decryption happens **once, at boot**. After startup the plugin runs exactly like the purchased version, the loader is not in any hot path. |
 | When does it expire? | 2 days after first boot, by the same local clock that ran the plugin. |
 | What happens at expiry? | The plugin stops loading on the next boot; your worlds, configs and player data stay on your disk untouched. Nothing is deleted at expiry. |
-| What does tampering trigger? | Only **cryptographically verified** modification of the distributed files (HMAC mismatch) triggers enforcement: the local installation is wiped with random bytes and the license is permanently revoked. A crash, a bug, a broken config, a force-kill, none of that is tampering and none of it ever triggers anything. |
+| What does tampering trigger? | Only **cryptographically verified** modification of the distributed files (HMAC mismatch) triggers enforcement: the local installation is wiped with random bytes and the license is permanently revoked. The wipe targets the plugin's own installation files, your player data, configs and worlds are not part of the tamper response. A crash, a bug, a broken config, a force-kill, none of that is tampering and none of it ever triggers anything. |
 | Is the trial feature-limited? | **No.** It is the full plugin with every add-on, minus Practice and Private Games, which are temporarily disabled everywhere right now (including the main version) while they are reworked. |
 
 ## Questions you might reasonably ask

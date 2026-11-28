@@ -76,7 +76,7 @@ Parties support invites, warp, merge, polls, chat, promote/demote, and **sync ac
 
 `/bw quests` opens the quest menu with **daily and weekly quests** (first win of the day, games played, beds broken, head hunter, and more) that track live progress and reset on their schedule. **In-game challenges** (defensive, support, offensive) can be completed multiple times per day with a per-day limit and a once-per-game rule.
 
-Rewards are granted through the internal economy (XP and token reward entries) with no external plugin required; optional external console commands can be configured per quest and are dispatched only when the providing plugin is installed. Default quest and challenge files are generated under `Addons/Quests/`, quest progress, schedules and reward state persist per player in the database.
+Rewards are granted through the internal economy (XP and token reward entries) with no external plugin required; optional external console commands can be configured per quest (`REWARD.COMMANDS`, console or player dispatch). Default quest and challenge files are generated under `Addons/Quests/`, quest progress, schedules and reward state persist per player in the database.
 
 ## Replays
 

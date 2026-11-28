@@ -58,7 +58,7 @@ waiting ──▶ starting ──▶ playing ──▶ restarting ──▶ (wor
 | Kicked after | 60 s AFK |
 | AFK collect block | generator collection stops 120 s after the AFK flag, resources keep spawning but an AFK player stops harvesting them |
 
-Two more idle guards share the same configurable system: the **waiting room** kicks AFK joiners after 180 s (so a stale lobby never blocks the start), and **replay viewers** get their own warn and kick timers (840 s / 900 s) so an idle viewer never pins a replay world forever. Where a configured cross-server lobby exists, the AFK kick transfers the player there instead of disconnecting them.
+Two more idle guards share the same configurable system: the **waiting room** kicks AFK joiners after 180 s (so a stale lobby never blocks the start), and **replay viewers** are covered by the same anti-AFK scope (kicked after 900 s, warned before it happens) so an idle viewer never pins a replay world forever. Where a configured cross-server lobby exists, the AFK kick transfers the player there instead of disconnecting them.
 
 ## The match timeline
 
@@ -113,6 +113,8 @@ Both are individually switchable, as is generator-pillar clearing at sudden deat
 | **Bed placement** | placing bed blocks inside arenas is blocked, and leftover foreign bed placements are swept away by an NMS chunk sweeper (the sweep is recorded into the replay when configured) |
 | **Cactus defense** | placing a block next to (or under) a cactus no longer shatters it inside playing arenas, so cactus bed defense survives block placement |
 | **Hand fire extinguishing** | disabled by default |
+
+**Lobby protections** (outside arenas): item frames cannot be touched, fire cannot be lit or extinguished by hand, the weather never changes, items cannot be dropped and PVP is off; inside arenas, item frames and the weather stay protected the same way.
 
 ## Game end
 

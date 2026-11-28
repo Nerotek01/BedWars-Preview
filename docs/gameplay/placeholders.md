@@ -59,11 +59,25 @@ BedWars ships **three PlaceholderAPI expansions**: the main `bed-wars` expansion
 | `%bedwars_arena_players%` · `%bedwars_arena_spectators%` · `%bedwars_arena_max%` | current arena occupancy |
 | `%bedwars_arena_name%` · `%bedwars_arena_world%` · `%bedwars_arena_id%` | arena identity |
 | `%bedwars_arena_state%` · `%bedwars_arena_displayname%` · `%bedwars_arena_group%` · `%bedwars_arena_team_count%` | arena state / display name / group / team count |
-| `%bedwars_team_alive%` · `%bedwars_team_size%` | alive / total members of the player's team |
+| `%bedwars_team_alive%` · `%bedwars_player_team_size%` | current member count of the viewing player's team |
+| `%bedwars_team_size%` | the arena's team size (max players per team) |
 | `%bedwars_team_diamonds%` (`team_diamond`) · `%bedwars_team_emeralds%` (`team_emerald`) | team resource counters |
 | `%bedwars_ping%` | the player's ping |
 | `%bedwars_player_displayname%` · `%bedwars_player_name%` | identity |
 | `%bedwars_build_id%` | the arena build ID |
+
+### By-name and global lookups
+
+These resolve against named arenas and global state rather than the viewing player's context:
+
+| Placeholder | Value |
+|---|---|
+| `%bedwars_arena_status_<arena>%` | display status of a named arena (waiting / starting / playing / restarting) |
+| `%bedwars_arena_group_<arena>%` | group of a named arena (by name, unlike the viewer-context `%bedwars_current_arena_group%`) |
+| `%bedwars_arena_count_<arena1+arena2>%` | summed player count across the named arenas, `+`-separated |
+| `%bedwars_group_count_<group>%` | player count of an arena group |
+| `%bedwars_lb_<stat>_<x>_<pos>_name%` / `_value%` | lifetime top-10 leaderboard entry, `<stat>` one of `wins`, `finalkills`, `bedsdestroyed`, `winstreak`, `kills`, `level`; the middle segment is accepted and currently ignored by the resolver; `---`/`0` when the position is unranked |
+| `%bedwars_ranked_<key>%` | the viewing player's ranked profile statistic by key |
 
 ### Ranked values (routed through the main expansion)
 
@@ -72,8 +86,9 @@ BedWars ships **three PlaceholderAPI expansions**: the main `bed-wars` expansion
 | `%bedwars_rbw_leaderboard_<category>_<pos>_name%` / `_value%` | ranked leaderboard entry |
 | `%bedwars_rbw_position%` | the player's ranked position |
 | `%bedwars_rbw_stats_<key>%` | ranked profile statistic |
-| `%bedwars_rbw_queue_count%` | players in the ranked queue |
 | `%bedwars_rbw_rank_color%` | ELO rank color |
+
+The ranked queue count resolves through the dedicated ranked expansion only (`%ranked_queue_count%`); the `rbw_` routing does not carry it.
 
 ## Expansion 2, `%ranked_*%`
 

@@ -44,7 +44,7 @@
 | [Performance](docs/performance.md) | Performance design notes and the load-test protocol |
 | [Data & privacy](docs/data-and-privacy.md) | Where player data lives, GDPR responsibilities, and what the loader does, and does not, do |
 | [Roadmap](docs/roadmap.md) | Release timing, temporarily disabled systems, project continuity |
-| [License & pricing](docs/license.md) | License terms, network/ownership clarifications, refunds, pricing is **not determined yet** |
+| [License & pricing](docs/license.md) | License terms, what a license covers, network/ownership clarifications, refunds (pricing lives on the official store) |
 
 ## Try it
 

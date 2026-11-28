@@ -30,20 +30,19 @@ The classic unrestricted command set, including the advanced placements (`setspe
 - `/bw save` **requires confirmation**: the first run prompts for `/bw save confirm` (commit, teleport to lobby, persist, clean up holograms) or `/bw save cancel`, which fully tears the session down, no config is written, all setup holograms are removed and the editor is returned to the lobby
 - The **invisible world border is enforced exactly like in a live arena**: the arena's own `world-border.enabled` / `world-border.size` define the bounds, editors crossing the border are returned to their last safe position and placement outside is denied
 - **Chest-lock holograms** update incrementally: placing a chest or ender chest spawns exactly its own hologram (with a second stacked line, "Deposit is set automatically"), breaking it removes exactly that hologram
-- Setup worlds disable fire spread, daylight cycle, weather and mob spawning, and protect chests while the session runs
+- Setup worlds disable fire spread, the daylight cycle, the weather cycle, advancement announcements and phantom insomnia, and protect chests while the session runs
 - A **void-safety teleport** returns the editor to the waiting lobby spawn once if they fall, with a cooldown so the message never spams, and flight is re-enabled automatically afterwards
 - The **Setup Effects menu** (item frame in hotbar slot 4) offers Speed levels (II through X), a night vision toggle and the protection-ruler toggle, plus an info book
-- Every set location carries a **rotating particle ring marker** (team spawns, beds, shops, upgrades, kill drops, team island generators, public diamond/emerald generators, the waiting lobby and the spectator spawn) at a 1.2 block radius, team-colored, green for emerald and aqua for diamond generators, rendered through lightweight 1.8.8 particle packets and fully cleaned up when the session closes
+- **Green protection rulers** visualize each team's island-radius protection cube (and the waiting-room region) in-world while the session is active: particles run along the cube edges every 1 block and the corners every 0.5, rendered only within 80 blocks of the editor between Y 1 and 250. The rulers are toggleable from the effects menu and are fully cleaned up when the session closes. (An earlier build drew colored orbit rings around every placed marker; those were removed by owner request, the rulers are the only in-world marker effect today, alongside the orbiting generator displays over island generators)
 - All three setup scoreboards show the date plus a **unique per-session setup id**, mirroring the arena sidebars
 - Setup sessions are fully isolated: per-session state (like the item-frame menu's generator-effects toggle) never writes shared configuration, so two concurrent setups cannot interfere
 - Double-shift toggles the floating status hologram; the rotating guide holograms are exclusive to Guided mode and can never be re-enabled in Staff or Developer mode
 
 ## Auto-detection tools
 
-| Command | Mode | What it does |
-|---|---|---|
-| `/bw autocreateteams` | Guided | Scans the world for **wool clusters** and registers a team per cluster. Scan parameters (search radius, Y range, wool-cluster threshold, result timeout) come from `setup.auto-create-teams.*`, the active values are shown in the command's hover tooltip, and the radius is clamped to the arena's configured `world-border.size`, wool outside the border is never reported. If no wool or no cluster meets the threshold, a clean red message explains the cause and the fix |
-| `/bw autogenerators` (alias `/bw autogen`) | Guided + Developer | Scans for **3x3 horizontal areas of diamond or emerald blocks** and registers a shared generator at each cluster's center. Parameters live under `setup.auto-generators.*`; duplicates against existing `generator.Diamond` / `generator.Emerald` entries are skipped, and clusters detected outside the arena border are rejected with a clean error that reports how many were skipped |
+`/bw autocreateteams` (Guided mode only) scans the world for **wool clusters** and registers a team per cluster: a configurable cluster threshold (default: 5 wool blocks), Y range and search radius (all read from `SETUP.AUTO-CREATE-TEAMS.*` and shown in the command's hover tooltip), with a **per-tick block-read budget** so even a huge map scans without a lag spike. The search radius is clamped to the arena's configured `world-border.size`, wool outside the border is never reported, and if no cluster meets the threshold a clean red message explains the cause and the fix.
+
+Island generators are placed with `/bw addgenerator`, which detects the owning team automatically from the team standing at the placement position.
 
 ## The setup-session commands
 
@@ -56,8 +55,7 @@ The classic unrestricted command set, including the advanced placements (`setspe
 | `/bw setbed <team>` | Set a team's bed location (rejects duplicates) |
 | `/bw setshop <team>` | Set the team's shop NPC location (rejects duplicates) |
 | `/bw setupgrade <team>` | Set the team's upgrade NPC location (rejects duplicates) |
-| `/bw addgenerator <type> [team]` | Add a generator (diamond/emerald shared, iron/gold/upgrade team) |
-| `/bw autogenerators` · `/bw autogen` | Auto-detect 3x3 diamond and emerald block clusters (see above) |
+| `/bw addgenerator <type> [team]` | Add a generator (diamond/emerald shared, iron/gold/upgrade team; the team is detected automatically from the team standing there) |
 | `/bw removegenerator` | Remove a generator |
 | `/bw settype <type>` | Set the arena game type |
 | `/bw setwaitingspawn` | Set the waiting lobby spawn |

@@ -15,7 +15,7 @@ Nearly every command, root commands and `/bw` subcommands, can be **individually
 | Command | Purpose |
 |---|---|
 | `/bw` | The main tree, below |
-| `/spectate` | Spectate a running arena (enabled for all players by default) |
+| `/spectate` · `/spec` | Spectate a running arena or a specific player (enabled for all players by default, throttled per player) |
 | `/party` | Party system, invites, warp, polls, chat (see [player systems](player-systems.md#parties)) |
 | `/stats` | Personal statistics menu |
 | `/shout` | Shout across the arena chat (2 s cooldown; `!` prefix also triggers it) |
@@ -37,7 +37,6 @@ Nearly every command, root commands and `/bw` subcommands, can be **individually
 |---|---|
 | `join` | Join an arena, `map <arena>`, `group <group>`, `random`, or with permission `forcejoin` |
 | `join ranked` | Join the ranked queue |
-| `spectate <player>` | Spectate a specific player or arena |
 | `leave` · `quit` | Leave the current arena |
 | `gui` · `map-gui` | The `/bw menu` hub and the map selector GUI |
 | `stats` | Statistics (also root `/stats`) |
@@ -61,7 +60,7 @@ Nearly every command, root commands and `/bw` subcommands, can be **individually
 |---|---|
 | `setuparena` | Arena setup wizard, **Guided** (step-by-step with auto-validation), **Staff** (read-only audit), **Developer** (classic command set), see [arena setup](arena-setup.md) |
 | `setup` | Setup-mode session controls |
-| `setlobby` | Set the main lobby location |
+| `setlobby` | Set the main lobby location (available on MULTIARENA and BUNGEE proxy roles) |
 | `start` | Start / shorten / force-start the countdown (permissions) |
 | `admin` | Admin toolkit, freeze, revive, setteam, event skip/rollback, rotatebed, build mode |
 | `debug` | Live arena event feed for debugging |
@@ -79,7 +78,7 @@ Nearly every command, root commands and `/bw` subcommands, can be **individually
 | `remove` | Undo single setup placements (`spawn` / `bed` / `shop` / `upgrade` / `killdrops` / `waitingspawn` / `spectspawn` / `waitingpos`) |
 | `save` | Save arena/world state (with confirmation menu) |
 | `token` · `tph` · `gui` | Economy token info; staff teleport-out (pull); hub GUI |
-| `pg` | Party-group utilities |
+| `pg` | Private Games add-on tree (temporarily disabled, answers with the developer notice) |
 | `level` · `importstats` | See above |
 
 > The exact node set is the registry above, 89 nodes, and the `/bw help` output always reflects the live registry (disabled commands disappear from tab-completion and help).
