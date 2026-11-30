@@ -26,10 +26,18 @@ REPO_PAGES = {
 }
 # Leftover-authoring markers that should never ship.
 BAD_MARKERS = ("TODO", "FIXME", "XXX", "undefined", "NaN")
+# CJK corner-bracket placeholders (【...】) are treated like the markers above:
+# anything still wrapped in them is an open authoring placeholder.
+PLACEHOLDER_CHARS = "\u3010\u3011"
 
 LINK_RE = re.compile(r'\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)')
 IMAGE_RE = re.compile(r'!\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)')
+# Raw HTML <img src="..."> references: GitHub renders these, so a stale src
+# breaks the page just like a broken markdown image would.
+HTML_IMG_RE = re.compile(r'<img\s[^>]*src=["\']([^"\']+)["\']', re.IGNORECASE)
 HEADING_RE = re.compile(r'^(#{1,6})\s+(.*?)(?:\s+#+)?\s*$')
+ROW_RE = re.compile(r'^\s*\|')
+DELIM_RE = re.compile(r'^\s*\|(?:[^|]*\|)+\s*$')
 
 
 def slugify(heading_text):
@@ -77,6 +85,38 @@ def strip_fences(text):
     return "\n".join(out)
 
 
+def check_image_src(target, rel, problems):
+    if target.startswith(("http://", "https://")):
+        return
+    resolved = posixpath.normpath(posixpath.join(posixpath.dirname(rel), target))
+    if not os.path.exists(os.path.join(REPO, resolved)):
+        problems.append(f"{rel}: broken image reference {target} (resolved {resolved})")
+
+
+def check_tables(text, rel, problems):
+    """Flag pipe rows that would render as literal text on GitHub: a table
+    block whose first row is not followed by a |---| delimiter row."""
+    lines = text.splitlines()
+    i = 0
+    while i < len(lines):
+        if not ROW_RE.match(lines[i]):
+            i += 1
+            continue
+        start = i
+        while i < len(lines) and ROW_RE.match(lines[i]):
+            i += 1
+        block = lines[start:i]
+        # The first row of a multi-row block must be a header followed by a
+        # delimiter (|---|). A block that never contains one is an orphan
+        # fragment and renders as plain text, not a table.
+        if len(block) > 1:
+            has_delim = any(re.match(r'^\s*\|[\s:-]+\|', b) or re.match(r'^\s*\|-+\|', b) or re.match(r'^\s*\|\s*-+', b) for b in block[1:2])
+            if not has_delim:
+                problems.append(
+                    f"{rel}: table block starting at line {start + 1} has no header/delimiter row "
+                    f"(GitHub renders these rows as plain text): {block[0].strip()[:80]}")
+
+
 def main():
     files = markdown_files()
     all_headings = {os.path.relpath(p, REPO): headings_of(p) for p in files}
@@ -90,6 +130,11 @@ def main():
         for marker in BAD_MARKERS:
             if marker in raw:
                 problems.append(f"{rel}: leftover authoring marker {marker!r} found")
+
+        for ch in PLACEHOLDER_CHARS:
+            if ch in raw:
+                problems.append(f"{rel}: leftover 【...】 placeholder brackets found, replace them with plain wording")
+                break
 
         for match in LINK_RE.finditer(text):
             target = match.group(1)
@@ -121,12 +166,12 @@ def main():
                         f"(no heading slug matches in {resolved})")
 
         for match in IMAGE_RE.finditer(text):
-            target = match.group(1)
-            if target.startswith(("http://", "https://")):
-                continue
-            resolved = posixpath.normpath(posixpath.join(posixpath.dirname(rel), target))
-            if not os.path.exists(os.path.join(REPO, resolved)):
-                problems.append(f"{rel}: broken image {target}")
+            check_image_src(match.group(1), rel, problems)
+
+        for match in HTML_IMG_RE.finditer(text):
+            check_image_src(match.group(1), rel, problems)
+
+        check_tables(text, rel, problems)
 
     if problems:
         print(f"docs check: {len(problems)} problem(s) found\n")

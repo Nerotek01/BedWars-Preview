@@ -124,6 +124,17 @@ public void onShopBuy(ShopBuyEvent e) {
 
 The command layer is itself an API: implement `ParentCommand` / `SubCommand` (from `com.nerotek01.bedwars.api.command`) to hang your own commands into the `/bw` tree with the same permissions, tab-completion and toggle/permission overrides the built-in command tree gets in `Configs/commands.yml` (89 toggle nodes).
 
+## The ranked gameserver protocol
+
+Ranked play speaks to the hosted Ranked bot over a documented protocol, so operators and developers know exactly what the transport does (the bot server itself is hosted and maintained by our partner giqnt, the connection is set up free of charge through Discord):
+
+- **Identity**: the server is identified by its gameserver token; the bot socket lives at `<ws-base-url>/ws/gameserver` and every request carries a `Bed-Wars/<version>` User-Agent.
+- **Game lifecycle**: `game.create` is idempotent per game id (a duplicate gets the original result), success is answered at countdown start, `game.list` answers with started and ended games, and failed starts are reported to `/server-games/<id>/start-failure`.
+- **Results**: result reporting to `/server-games/<id>/result` includes each player's uuid and retries on api downtime for about 10 minutes; games hosted on arenas that are disabled are dropped and voided through `game.list`.
+- **Thread safety**: WebSocket handlers run on the main thread, so arena and player state is never touched off-thread.
+- **Failure isolation**: the ranked profile fetch at pre-login is bounded to two seconds, so a slow or down ranked api can never stall logins; the fetch continues in the background and the profile lands in the cache when it completes.
+- **Boundary validation**: remote gameserver messages and game ids are validated before any arena action uses them, `player.message.send` payloads are clamped to 256 characters and `game.create` ids must match `[A-Za-z0-9-]` (max 64).
+
 ## PlaceholderAPI, 3 expansions
 
 | Expansion | Sample identifiers |

@@ -1,19 +1,14 @@
 <div align="center">
 
-<p align="center">
-  <img src="assets/logo.png" alt="BedWars" width="200">
-</p>
-
 # BedWars
 
 **Competitive BedWars for Minecraft 1.8.8, Spigot · Paper · PandaSpigot**
 
-[![Status](https://img.shields.io/badge/status-pre--release-blue)](docs/roadmap.md)
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.8.8-62b472)](docs/requirements.md)
-[![Server](https://img.shields.io/badge/Spigot%20%C2%B7%20Paper%20%C2%B7%20PandaSpigot-supported-2ea44f)](docs/requirements.md)
-[![Java](https://img.shields.io/badge/Java-21%2B-f89820)](docs/requirements.md)
-[![Issues](https://img.shields.io/badge/bug%20reports-open-58a6ff)](.github/ISSUE_TEMPLATE/bug_report.yml)
-&nbsp;
+[![Status](https://img.shields.io/badge/status-pre--release-blue?style=flat-square)](docs/roadmap.md)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.8.8-62b472?style=flat-square)](docs/requirements.md)
+[![Server](https://img.shields.io/badge/Spigot%20%C2%B7%20Paper%20%C2%B7%20PandaSpigot-supported-2ea44f?style=flat-square)](docs/requirements.md)
+[![Java](https://img.shields.io/badge/Java-21%2B-f89820?style=flat-square)](docs/requirements.md)
+[![Issues](https://img.shields.io/badge/bug%20reports-open-58a6ff?style=flat-square)](https://github.com/Nerotek01/BedWars-Preview/issues)
 [![Discord](https://img.shields.io/badge/Discord-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/JqUSGzWxxG)
 [![Demo](https://img.shields.io/badge/demo-mc.hypeland.org-62b472?style=flat-square)](#live-demo)
 [![Docs](https://img.shields.io/badge/docs-index-8b949e?style=flat-square)](#documentation)
@@ -22,13 +17,22 @@
 
 ---
 
-> **Project status, read first.** BedWars is **not officially released yet**, there is **no stable release**: every build published here and on the store is a development build, and the version number moves fast. It is, however, **fully usable in production today**, with **no known medium-severity bugs** (rough edges are expected only in BUNGEE mode, see below). It has been developed since **2022** by a **single developer** (no budget to hire a team; keeping the proprietary source closed is a deliberate choice). The build **updates frequently, the version number changes fast**, and updates are **not tracked here**: this repository keeps one fixed preview release ([Releases](https://github.com/Nerotek01/BedWars-Preview/releases)), while every update, fix and announcement is published in the **#changelog** channel of the [official Discord](https://discord.gg/JqUSGzWxxG). Estimated time to public release: **it depends on the remaining work and circumstances, potentially up to a few months**, and it gets faster if people join to help. Details: [roadmap](docs/roadmap.md).
+> **Project status, read first.** BedWars is **not officially released yet**, there is **no stable release**: every build published here and on the store is a development build, and the version number moves fast. It is, however, **fully usable in production today**, with **no known medium-severity bugs** (rough edges are expected only in BUNGEE mode, see below). Details: [roadmap](docs/roadmap.md).
 >
 > **BUNGEE mode is still under active development**, hitting rough edges there is normal and expected. If you run into a Bungee bug, please report it and bear with us; **MULTIARENA** is the stable, battle-tested setup today.
 
+| Status | |
+|---|---|
+| Development stage | Pre-release, no stable version yet, every build is a development build |
+| Production readiness | Fully usable in production today, no known medium-severity bugs |
+| Developed | Since **2022**, by a **single developer** (no budget to hire a team; keeping the proprietary source closed is a deliberate choice) |
+| Update cadence | The build updates frequently, the version number changes fast, updates are **not tracked here** |
+| Where updates land | One fixed preview release in [Releases](https://github.com/Nerotek01/BedWars-Preview/releases), every update, fix and announcement in the **#changelog** channel of the [official Discord](https://discord.gg/JqUSGzWxxG) |
+| Time to public release | It depends on the remaining work and circumstances, **potentially up to a few months**, and it gets faster if people join to help |
+
 ## What this repository is
 
-| | |
+| Role | What it means |
 |---|---|
 | **Preview hub** | Run the **full plugin on your own server** with the [2-day test loader](docs/testing.md) |
 | **Bug-report hub** | [Issues](https://github.com/Nerotek01/BedWars-Preview/issues) is the one open section, bug reports and collaboration are welcome |
@@ -59,7 +63,7 @@
 
 ### Live demo
 
-| | |
+| Fact | Value |
 |---|---|
 | Address | `mc.hypeland.org` |
 | Region | Tehran, IR |
@@ -81,7 +85,7 @@ Verified online on 2026-11-28. Region and software facts checked against the liv
 
 Pricing and purchase live on the **official store**, [store.hypeland.org/resources/bedwars](https://store.hypeland.org/resources/bedwars). One payment buys a **permanent license** that covers an owner's whole network, no subscriptions, no per-server fees. This repository deliberately quotes no prices; everything binding is on the store and the official Discord. Full terms and the no-refund policy: **[docs/license.md](docs/license.md)**.
 
-## Ranked play - the giqnt collaboration
+## Ranked play, the giqnt collaboration
 
 Ranked play is native to BedWars. The **Ranked bot itself** - the hosting and the maintenance of the main Ranked bot server - is operated with our partner developer **giqnt**; that is the only piece outside Nerotek's own code.
 
@@ -91,7 +95,7 @@ Ranked play is native to BedWars. The **Ranked bot itself** - the hosting and th
 
 ## License
 
-BedWars is proprietary commercial software, Copyright (c) 2022–2026 Nerotek01, all rights reserved. This repository publishes preview material and bug-report facilities only.
+BedWars is proprietary commercial software, Copyright (c) 2022-2026 Nerotek01, all rights reserved. This repository publishes preview material and bug-report facilities only.
 
 <div align="center">
 

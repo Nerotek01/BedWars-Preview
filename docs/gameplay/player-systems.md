@@ -15,7 +15,7 @@ Shipped counts, counted from the category configs (plus runtime-registered defau
 | Projectile trails | 52 |
 | Glyphs | 52 |
 | Island toppers | 14 |
-| Victory dances, final kill effects, bed break effects, wood skins | the remainder of 374 |
+| Victory dances · Final kill effects · Bed break effects · Wood skins | 1 each (4 total) |
 
 - Rarity tiers: **Legendary / Epic / Rare / Common**
 - Every category has a **live preview** (animated menu reveals), and **sign-based search** across all categories
@@ -31,14 +31,15 @@ Per player and per arena group:
 - Ratio stats: **KDR, FKDR, WLR**
 - Per-group stats keep competitive Solo numbers separate from Doubles or 4v4, different game sizes never mix into one ranking
 - `/stats` opens the stats menu; `bw.stats.others` lets staff inspect other players
-- Stats import: `/bw importstats` migrates data from other BedWars plugins
+- Stats import: the `/bw importstats` registry node ships present in `Configs/commands.yml` but has no live handler in the current build, it is listed here so nobody mistakes it for a working import path
 
 ## Leaderboards
 
 - Hologram leaderboards cycle **daily / weekly / lifetime** top-10 pages
-- 6 default stat types plus **9 ranked** types when the ranked system is active
+- **6 default stat types**: wins, final kills, beds destroyed, winstreak, kills and player level; **9 ranked types** (Elo, Wins, Games, Losses, W/L, Streak, MVPs, Kills, Beds) appear automatically when the ranked add-on is enabled
 - Right-click the hologram (or look at it from up to 8 blocks away) to toggle to the next timeframe page, with a per-player click cooldown and a look-direction threshold so accidental glances never flip the page
-- `/bw leaderboard create/remove/list/tp` manages them (permission-gated), the daily/weekly rollover follows a configurable timezone and refresh interval
+- `/bw leaderboard create/remove/list/tp` manages them (`bedwars.leaderboard.admin` for create/remove), the daily/weekly rollover follows a configurable `timezone` and `update-interval`
+- Display tuning is owner-owned in the add-on config: `display.line-spacing` (0.34), `display.base-y-offset` (2.5), `display.interaction-radius` (8.0), `display.click-cooldown-ms` (300) and `display.view-dot-threshold` (0.95), plus every visible line, page template and command-facing message
 - Leaderboard caches are maintained off the main thread with a background cache, holograms never re-scan the world on the tick path
 
 ## XP & levels
@@ -97,6 +98,8 @@ Rewards are granted through the internal economy (XP and token reward entries) w
 - Ranked leaderboards and **ranked tournaments** (`bw.ranked.tournament.start` starts one, with a confirmation menu); tournaments use an NPC-based sign-up with season-rules holograms in the waiting room, and every hologram stand is removed the moment a tournament ends or is cancelled
 - The waiting-room season-rules hologram is **per-player**: every queueing player sees only their own copy at the shared anchor, switchable via `HOLOGRAM.ENABLED` with every state text owner-editable
 - Ranked arenas keep their own faster generator curve and can apply shop purchase restrictions while ranked is active
+- **Invis Practice**, the ranked-style invisibility practice on a cloned arena, hangs off the ranked system: join through the chat route with a persistent action-bar waiting queue, leave via the per-player queue-leave bed item. The queue is isolated, a player waiting in it cannot join or spectate any arena and cannot enter the ranked queue, and the configured source map plus its queue clones are queue-only (nobody, operators included, can walk in through joins, forcejoin, the map selector or spectate)
+- The **Ranked bot protocol** (gameserver side) is documented for developers in the [developer API](../developer-api.md#the-ranked-gameserver-protocol); connecting the bot to a server is handled by our partner giqnt through Discord, free of charge
 - Ranked profile values are exposed through the `ranked` PlaceholderAPI expansion
 
 ## Spectator mode
@@ -117,7 +120,8 @@ The post-match "play again" flow carries teams straight into the next match of t
 
 - Localization built in: drop a `language<iso>.yml` into `Languages/` and it **auto-registers**
 - Every player picks their own language; the language follows the player, not the server
-- Language auto-entry handling keeps new message keys from breaking old files
+- Messages live in **per-category files** that are created and auto-updated independently: `language{iso}.yml` (the chat prefix only), `language{iso}_commands.yml`, `language{iso}_arena.yml`, `language{iso}_player.yml` and `language{iso}_shop.yml`, plus `Configs/tab-format.yml` for tab-list formats and animated titles; add-on-owned message families live with their add-on (Replay, Play-Again, Party each carry a `language.yml`)
+- Language auto-entry handling keeps new message keys from breaking old files: keys belonging to a category migrate out of the main file once on startup, values preserved, and new keys merge into the correct category file without touching user edits
 
 ## Per-player settings
 
@@ -141,7 +145,7 @@ Plus the hotbar manager layout (category-to-slot), the Quick Buy layout, and the
 
 The Practice add-on (bridging, MLG and fireball/TNT jump training) is **temporarily disabled in every current build** while it is being reworked. Its command tree (`/practice`, `/bwpracticeadmin`) exists but answers with the developer notice, "This feature is temporarily closed by the original developer." No return date is promised.
 
-**Invis Practice is not part of this**: it is a Ranked sub-module and stays available through the Ranked menu, `/bw ranked invispractice` or `/invispractice` whenever the Ranked add-on is configured (see [Ranked](#ranked)).
+**Invis Practice is not part of this**: it is a Ranked sub-module and stays available through the Ranked menu and `/bw ranked invispractice` whenever the Ranked add-on is configured. The standalone `/invispractice` root ships toggled off in the command registry, so `/bw ranked invispractice` is the route that works out of the box (see [Ranked](#ranked)).
 
 ## Private Games, temporarily disabled
 

@@ -26,7 +26,7 @@ Those belong in a [Discord ticket](https://discord.gg/JqUSGzWxxG), not in Issues
 
 ## Corrections to this repository's own files
 
-If something in the README or docs is factually wrong, open a regular issue and name the page and the claim. Docs fixes land with the next update.
+If something in the README or docs is factually wrong, open a [documentation correction](https://github.com/Nerotek01/BedWars-Preview/issues/new?template=docs_correction.yml) issue and quote the claim you are correcting (the form walks you through it). Docs fixes land with the next update.
 
 ## A note on pull requests
 

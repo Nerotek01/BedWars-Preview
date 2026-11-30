@@ -1,14 +1,14 @@
 blank_issues_enabled: false
 contact_links:
   - name: Game documentation, gameplay, shop, upgrades, commands & permissions
-    url: https://github.com/Nerotek01/BedWars-Preview/tree/Nerotek/docs/gameplay
+    url: https://github.com/Nerotek01/BedWars-Preview#documentation
     about: Everything about BedWars as a game, with every shipped default documented, check here before reporting behavior that might be intentional.
   - name: Purchase, license and setup support (Discord ticket)
     url: https://discord.gg/JqUSGzWxxG
     about: Questions, purchases, license help, replacement loaders and the 2-day test loader, open a ticket and talk directly to the developer.
-  - name: Buy the Premium version
+  - name: Buy the full version (official store)
     url: https://store.hypeland.org/resources/bedwars
-    about: The store sells the full Premium version, permanent license, one payment, every server of one owner covered.
-  - name: Live demo server (mc.hypeland.org)
+    about: The store sells the full version, permanent license, one payment, every server of one owner covered.
+  - name: Demo server guide (store docs)
     url: https://store.hypeland.org/docs/getting-started/test-server
-    about: Connect to mc.hypeland.org and try the current build on a live network, no registration, no whitelist.
+    about: How to evaluate the build live on mc.hypeland.org, the current demo network, no registration, no whitelist.

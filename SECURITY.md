@@ -3,7 +3,7 @@
 ## Current standing
 
 - **No known exploits** exist in the current build, the plugin is maintained in its most up-to-date state, and there is **no known conflict with any anti-cheat plugin**.
-- BedWars is a competitive game mode and is treated accordingly: exploit classes around shop dupe tricks, generator manipulation, respawn/bed timing, replay state and proxy handoffs have been the target of repeated dedicated audit passes (three consecutive audit sweeps delivered ~90, ~200 and ~170 targeted fixes, see [features](docs/features.md)).
+- BedWars is a competitive game mode and is treated accordingly: exploit classes around shop dupe tricks, generator manipulation, respawn/bed timing, replay state and proxy handoffs have been the target of repeated dedicated audit passes (three consecutive audit sweeps of the shipped build delivered roughly 90, 200 and 170 targeted fixes, the v2.38.0 performance and stability sweep, the v2.39.0 thread-safety and debug sweep and the v2.40.0 precision and correctness sweep).
 - Protection against environmental abuse is built in and configurable: anti-AFK with generator-collect gating, blocked-command lists, per-arena world borders, hotbar/menu click throttles, and the admin-login gate with salted constant-time password checks.
 
 ## Reporting a vulnerability

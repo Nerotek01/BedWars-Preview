@@ -12,6 +12,8 @@ You are considering running a plugin that stores player data on a Minecraft netw
 
 BedWars stores player data **on your infrastructure, in your database**. There is no vendor-hosted backend for player data. Under GDPR terms, that makes the **server operator the data controller** for their players, the plugin is a data processor you run, not a service you subscribe to. Data retention is therefore controlled by you: purge or archive collections on your own schedule, and `/bw reset` (console-only) wipes all player data on demand.
 
+The reset command is built for exactly that job and refuses to be casual about it: the first invocation prints a **full preview** of everything that will be wiped (every statistic and per-group stat, win streaks, levels and XP, economy balances, quick-buy and hotbar layouts, cosmetics owned and selected, favourite maps, practice profiles) and opens a **60-second confirmation window**, only `/bw reset confirm` executes it, `/bw reset cancel` or the window expiring aborts. Online players are kicked first with a clear message and their quit-time save flushes are given 3 seconds to finish **before** the database is touched, so nothing pre-reset can be written back afterwards, and they rejoin onto a clean slate. When MongoDB is disabled the command refuses with an explanation instead of pretending to reset.
+
 ## What leaves your server, the complete list
 
 This is the full outbound-connection inventory of the plugin and the loader, checked against the source:

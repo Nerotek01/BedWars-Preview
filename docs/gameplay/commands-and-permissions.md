@@ -27,7 +27,7 @@ Nearly every command, root commands and `/bw` subcommands, can be **individually
 | `/spawn` | Return to the arena spawn / lobby |
 | `/map` | Map selector |
 | `/practice` · `/bwpracticeadmin` | Practice add-on (temporarily disabled) |
-| `/invispractice` | Invis Practice, a Ranked sub-module (live whenever Ranked is configured; see [player systems](player-systems.md#ranked)) |
+| `/invispractice` | Invis Practice standalone root, ships **toggled off** in the command registry (`INVISPRACTICE.ENABLED: false`); the live route is `/bw ranked invispractice` and the Ranked menu (see [player systems](player-systems.md#ranked)) |
 | `/privategames` | Private Games add-on (temporarily disabled) |
 
 ## The `/bw` tree
@@ -43,16 +43,16 @@ Nearly every command, root commands and `/bw` subcommands, can be **individually
 | `stats` | Statistics (also root `/stats`) |
 | `leaderboard` | `create` / `remove` / `list` / `tp` leaderboard holograms |
 | `cosmetics` | `menu`, `search`, `help`, `set`, `setplayerlocation`, `setpreviewlocation`, `setislandtopperposition` |
-| `quickbuy` | Quick Buy editor |
 | `upgradesmenu` | Team upgrades menu |
 | `teleporter` | Spectator teleporter |
 | `quests` | Quests menu |
 | `replay` | Replay system |
 | `ranked` | Ranked info/queue |
 | `level` | Level / XP info |
-| `hotbar` | Hotbar manager |
+| `hotbar` | Hotbar manager, with `/bw hotbar search <query>` fast category search |
+| `quickbuy` | Quick Buy editor, with `/bw quickbuy search <query>` fast item search |
 | `spawn` | Spawn / lobby return |
-| `npc` | Join-NPC management (permission-gated): `create`/`add`, `move` (repositions the NPC you look at), `remove`, `list`, `select`, `info`, `tp`, `setskin`, `setgroup`, `setname` |
+| `npc` | Join-NPC management (permission-gated): `create`/`add`, `move` (repositions the NPC you look at), `remove`, `list`, `select`, `info`, `tp`, `setskin`, `setgroup`, `setname`, `holo <line1\\line2\\reset>` (edits the hologram of the NPC in sight, per-NPC override stored under `JOIN-NPC-HOLOGRAMS.<id>`, `reset` restores the stored name) |
 | `help` | Command help |
 
 **Operator & setup**
@@ -62,10 +62,12 @@ Nearly every command, root commands and `/bw` subcommands, can be **individually
 | `setuparena` | Arena setup wizard, **Guided** (step-by-step with auto-validation), **Staff** (read-only audit), **Developer** (classic command set), see [arena setup](arena-setup.md) |
 | `setup` | Setup-mode session controls |
 | `setlobby` | Set the main lobby location (available on MULTIARENA and BUNGEE proxy roles) |
-| `start` | Start / shorten / force-start the countdown (permissions) |
+| `start` | Start / shorten the countdown; stays available through the STARTING countdown until it reaches the force-start threshold (default 5 s) |
+| `forcestart` | Force-start the arena even below the minimum player count (permission-gated); a stuck STARTING arena is detected by a 1-second watchdog and repaired automatically |
 | `admin` | Admin toolkit, freeze/unfreeze, revive, setteam, event skip/rollback, rotatebed, restorebed, timespeed, build mode (detail below) |
 | `debug` | Live arena event feed for debugging |
-| `proxydebug` | Operations dashboard for the BUNGEE topology |
+| `process` | Server-side diagnostics command |
+| `proxydebug` | Operations dashboard (admin only, OP or `bedwars.proxydebug`): server type and role, uptime, plugin version, live arena/player counts, per-add-on state with error flags, recent warning/error log entries and database (Mongo/Redis) statistics; on the BUNGEE LOBBY role it shows the proxy view |
 | `version` | Build info with live TPS, worker-thread CPU and JVM heap |
 | `clonearena` | Clone an arena (async, sub-second builds) |
 | `enablearena` / `disablearena` | Enable/disable arenas (with confirmation menus for disable-all) |
@@ -74,13 +76,12 @@ Nearly every command, root commands and `/bw` subcommands, can be **individually
 | `maintenance` | `on` / `off` / `confirm` / `cancel` / `status` maintenance mode |
 | `manager` | World manager, `list`, `info`, `import`, `load`, `unload`, `goto`, `delete` (native `.bw` worlds) |
 | `reset` | Wipe player data (console-only) |
-| `admin-login` | Password gate for protected accounts, **on by default**: `/bw admin-login <password>` unlocks a listed account (60 s timeout, 3 attempts, XP-bar countdown); `addop` / `removeop` / `listops` manage per-OP random 16-character passwords (shown once, stored salted SHA-256). Configure in `Configs/admin-login.yml`, change the shipped password before going live |
+| `admin-login` | Password gate for protected accounts, **on by default**: `/bw admin-login <password>` unlocks a listed account (60 s timeout, 3 attempts, XP-bar countdown). It asks on **every join** by default (`SESSION-MINUTES: 0`), with a configurable `AUTO-LOGIN-BY-IP` window (10 minutes default) as the skip path; `addop` / `removeop` / `listops` manage per-OP random 16-character passwords (shown once, stored salted SHA-256). Configure in `Configs/admin-login.yml`, change the shipped password before going live |
 | `reload` | Configuration reload (confirm menu, queued without lag, v0.6.2) |
 | `remove` | Undo single setup placements (`spawn` / `bed` / `shop` / `upgrade` / `killdrops` / `waitingspawn` / `spectspawn` / `waitingpos`) |
 | `save` | Save arena/world state (with confirmation menu) |
-| `token` · `tph` · `gui` | Economy token info; staff teleport-out (pull); hub GUI |
+| `token` · `tph` | Economy token info (`/bw token`, `/bw tokens`); staff teleport-out (staff pull) |
 | `pg` | Private Games add-on tree (temporarily disabled, answers with the developer notice) |
-| `level` · `importstats` | See above |
 
 > The exact node set is the registry above, 89 nodes, and the `/bw help` output always reflects the live registry (disabled commands disappear from tab-completion and help).
 
@@ -129,7 +130,8 @@ Both namespaces work: the modern **`bw.*`** namespace and the legacy-compatible 
 | `bedwars.practice.use` | true | Practice command (while the add-on is enabled) |
 | `bedwars.practice.admin` | op | Practice admin commands |
 | `bedwars.practice.chat.spy` | op | Practice chat as spectator |
-| `bw.*` / `bedwars.*` | op | All of the above. In the `bw.*` namespace the wildcard also covers `bw.ranked.join`, `bw.ranked.tournament.start`, `bw.ranked.debug`, `bw.economy`, `bw.level`, `bw.stats.others`, `bw.replay.setwaiting`, `bw.proxydebug` and `bw.start.debug` |
+| `bedwars.teleportshield.bypass` | false | Bypass the arena teleport shield, must be granted explicitly by a permissions plugin; never default, never covered by the `bw.*` / `bedwars.*` wildcards |
+| `bw.*` / `bedwars.*` | op | All of the above. In the `bw.*` namespace the wildcard also covers `bw.ranked.join`, `bw.ranked.tournament.start`, `bw.ranked.debug`, `bw.economy`, `bw.level`, `bw.stats.others`, `bw.replay.setwaiting`, `bw.proxydebug`, `bw.leaderboard.admin`, `bw.setup.bypass` and the practice trio `bw.practice.use` / `bw.practice.admin` / `bw.practice.chat.spy` |
 
 **Command-node permissions:** on top of these, every one of the 89 command registry nodes can be given its own custom permission string in `Configs/commands.yml`, so a network can, for example, gate `/bw join ranked` behind a donor permission without touching plugin.yml nodes.
 

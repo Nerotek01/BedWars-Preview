@@ -4,10 +4,13 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   check-docs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check links, anchors and placeholders in all markdown
+      - name: Check links, anchors, placeholders and tables in all markdown
         run: python3 tools/check_docs.py

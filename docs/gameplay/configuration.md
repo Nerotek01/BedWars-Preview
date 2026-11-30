@@ -1,6 +1,6 @@
 # Configuration map
 
-BedWars ships **53 YAML files carrying 5,921 keys**, counted from the shipped default resources of the current build, and every file regenerates and merges itself (see the auto-merge section below).
+BedWars ships **53 YAML files carrying 5,921 keys**, counted from the shipped default resources of the current build, and every file regenerates and merges itself (see the auto-merge section below). A live install carries more YAML than that: generated `Languages/` files, runtime add-on configs and arena files come on top (63 live files were verified on the demo install), the 53 here are the shipped templates every install starts from.
 
 This page maps every shipped config to what it does. Values shown elsewhere in this documentation (timings, prices, protections) are the shipped defaults read from exactly these files.
 
@@ -54,17 +54,19 @@ The per-arena limit add-ons (`voidless`, `water-height-limit`, `height-limit-not
 | `game-settings.yml` | per-player game and replay settings menus, fast-search signs, reset flow |
 | `stats-menu.yml` | statistics menu (and its player search) |
 | `leaderboard.yml` | leaderboard holograms: refresh cadence, page templates, display tuning, every command-facing message |
-| `scoreboard.yml` · `tab-format.yml` | sidebar and tab-list formats |
+| `scoreboard.yml` · `tab-format.yml` | sidebar and tab-list formats, the `TITLES.*` section (victory and game-over screens, game-start, countdown, sudden-death, respawned and bed-destroyed titles with per-title timings) and the owner-owned waiting-room dots (`WAITING-DOTS.*`) |
 | `sounds.yml` | every sound mapping |
 | `spectator.yml` | spectator rules, the spectator options menu and the live spectate picker |
-| `arena-broadcast.yml` (BOSS-BAR section) · `tab-format.yml` (bossbar section) | boss bar states |
+| `arena-broadcast.yml` (BOSS-BAR section) · `tab-format.yml` (bossbar section) | the two boss-bar sections |
 
 ### Arena & lobby infrastructure
 
 | File | Governs |
 |---|---|
-| `server.yml` | deployment mode (MULTIARENA / BUNGEE), lobby configuration, the central debug logger switches, performance batch budgets and the arena chunk warm-up (`PERFORMANCE.ARENA-WARMUP.*`) |
+| root `config.yml` | **deployment mode (`SERVER-TYPE`: MULTIARENA / BUNGEE)**, database (MongoDB, required; Redis optional, with the v0.6.2 `DATABASE.REDIS.REQUIRED` fail-fast switch), storage modes, the per-hologram-family master switches, core toggles |
+| `server.yml` | the central debug logger switches (`DEBUG.*`), performance batch budgets and the arena chunk warm-up (`PERFORMANCE.ARENA-WARMUP.*`), world-manager and arena-load-gate settings |
 | `lobby.yml` | lobby behavior |
+| (Redis / MongoDB sections) | cross-server party sync, cache invalidation, coin/level sync |
 | `commands.yml` | the command registry, 89 toggle nodes, plus the `/bedwars` alias switch and `PREFIX-FREE-ROOTS` |
 | `addon-settings.yml` | global add-on switches and tuning (antidrop void-grace, cooldown pearl, deposit minimums and flash popup, freeze chat, height-limit notifier, invisibility footsteps, voidless groups) |
 | `admin-login.yml` | the admin login gate (salted, constant-time checks, per-operator passwords, XP-bar timeout countdown) |
@@ -93,10 +95,9 @@ Runtime-generated add-on configs (ranked, quests, leaderboard data, stats-menu s
 
 ## Reading order for a new operator
 
-1. `config.yml`, connect your MongoDB (and Redis if you have it; set `DATABASE.REDIS.REQUIRED: true` on production networks so a Redis outage stops the server at boot instead of degrading)
-2. `server.yml`, choose MULTIARENA or BUNGEE
-3. `countdowns.yml` + `generators.yml`, match pacing to your community
-4. `commands.yml`, disable what your network does not use
-5. `Addons/*`, cosmetics categories and parties
+1. `config.yml`, connect your MongoDB (and Redis if you have it; set `DATABASE.REDIS.REQUIRED: true` on production networks so a Redis outage stops the server at boot instead of degrading) and choose the deployment mode with `SERVER-TYPE`
+2. `countdowns.yml` + `generators.yml`, match pacing to your community
+3. `commands.yml`, disable what your network does not use
+4. `Addons/*`, cosmetics categories and parties
 
 Everything else can stay at defaults, they are the values this documentation describes, and the values the demo server runs.

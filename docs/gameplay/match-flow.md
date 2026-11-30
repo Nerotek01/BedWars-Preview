@@ -24,7 +24,7 @@ waiting ──▶ starting ──▶ playing ──▶ restarting ──▶ (wor
 | Start countdown | **25 s** | Regular match start |
 | Shortened countdown | **3 s** | When at least **half the arena** is full (ratio 0.5), the classic BedWars "half full, fast start" |
 | Force start | **5 s** | `/bw start` (permission-gated) and force-start |
-| Countdown milestones | 60 / 50 / 40 / 30 / 20 / 10 | Title + sound announcements during the countdown |
+| Countdown milestones | 60 / 50 / 40 / 30 / 20 / 10 | Title + sound announcements during the countdown, the list is configurable and an empty list disables the announcements; at the 25 s default start only the milestones inside the window (20, 10) fire |
 | Spawn protection at start | 2,000 ms | Every player is briefly invulnerable as the match begins |
 
 ## Beds, lives and elimination
@@ -42,23 +42,28 @@ waiting ──▶ starting ──▶ playing ──▶ restarting ──▶ (wor
 | Respawn countdown | **5 s** | After death, while the bed stands |
 | Respawn invulnerability | 1,500 ms | Anti-spawnkill grace |
 | Respawn interaction protection | 5,000 ms | Blocks PVP damage and sensitive block interactions right after respawn |
-
-**Respawn-state chat**: while a player is respawning, their messages use a dedicated gray `[RESPAWNING]` prefix before the team tag and are visible only to their own team; shout (the `!` prefix, the shout word and `/shout`) is blocked while respawning.
 | Rejoin window | **120 s** | Disconnect mid-match and you can rejoin your running arena |
 | Rejoin cooldown | 15 min | Prevents instant rejoin abuse after leaving |
 | Hold game for last team member | off | Optional: pause elimination pressure for a team's last reconnecting player |
 | Elimination invulnerability | 100 ticks | Granted as a player is eliminated / moves to spectators |
 | Leave invulnerability | 60 ticks | Granted as a player leaves a running arena |
 
-**AFK handling** (in-match, configurable):
+**Respawn-state chat**: while a player is respawning, their messages use a dedicated gray `[RESPAWNING]` prefix before the team tag and are visible only to their own team; shout (the `!` prefix, the shout word and `/shout`) is blocked while respawning.
+
+**Whole-team abandon grace** (on by default, `TEAM-ABANDON-GRACE.*` in `Configs/gameplay.yml`): when a whole team leaves a running match (disconnect, `/bw leave`, AFK kick), the match does **not** end, it is held for **300 s** so the team can come back. Their bed stays intact during the hold (if the bed is destroyed during it, the game ends immediately, that team can never return). When the window expires with nobody back, the team is eliminated and the game ends. A broadcast with `{team_color} {team_name} {minutes} {seconds}` placeholders announces the hold and the return.
+
+**Leave drops** (v0.6.4, `ARENA-SETTINGS.LEAVE-ITEM-DROP` in `Configs/gameplay.yml`): what drops when a player leaves mid-game is a three-mode switch, `VALUABLES` (default, only diamonds, emeralds and gold ingots), `CUSTOM` (a configured material list) and `ALL` (everything except the plugin's own and permanent items). Custom Bed-Wars items, shop-tagged items and permanent hotbar items like the compass never drop in any mode, and the loot lands on the exact block the player left from (`DROP-ITEMS-ON-LEAVE`).
+
+**AFK handling** (in-match, `ENABLE-AFK-KICK` + `AFK.*` in `Configs/gameplay.yml`, configurable):
 
 | Setting | Default |
 |---|---|
 | Flagged AFK after | 30 s without activity |
-| Kicked after | 60 s AFK |
-| AFK collect block | generator collection stops 120 s after the AFK flag, resources keep spawning but an AFK player stops harvesting them |
+| Removed | 300 s after the flag (5 minutes idle in total) |
+| Chat warning | 60 s before the removal, once per AFK window |
+| Generator collect block | collection stops 120 s after the AFK flag, resources keep spawning but an AFK player stops harvesting them |
 
-Two more idle guards share the same configurable system: the **waiting room** kicks AFK joiners after 180 s (so a stale lobby never blocks the start), and **replay viewers** are covered by the same anti-AFK scope (kicked after 900 s, warned before it happens) so an idle viewer never pins a replay world forever. Where a configured cross-server lobby exists, the AFK kick transfers the player there instead of disconnecting them.
+The separate **anti-AFK add-on** (`ANTI-AFK` in `Configs/antiafk.yml`, on by default) covers the idle cases outside the match loop: the **waiting room** moves an AFK joiner out after 180 s (warned 60 s before, so a stale lobby never blocks the start) and **replay viewers** are warned twice (300 s and 120 s before) and kicked after 900 s, so an idle viewer never pins a replay world forever. The kick action is configurable per case, `LOBBY` (default) kicks to the lobby, `SERVER` transfers the player to a configured target server instead of disconnecting them.
 
 ## The match timeline
 
@@ -104,8 +109,10 @@ Both are individually switchable, as is generator-pillar clearing at sudden deat
 
 | Protection | Default |
 |---|---|
-| **Teleport shield** | blocks foreign teleports in/out of arenas (5 s plugin-issued permits; nether/end portals cancelled inside arena worlds; admin bypass permission exists) |
+| **Teleport shield** | blocks foreign teleports in/out of arenas (5 s plugin-issued permits; nether/end portals cancelled inside arena worlds; bypass only with an explicit `bedwars.teleportshield.bypass` grant, never op, never the wildcards) |
 | **Ender pearl guard** | enabled, catches pearl-on-fireball landings with precise ray hit detection (0.925 radius), snap-back correction (max 4 blocks) and pending-hit TTL, so pearls cannot be used to glitch out of arenas |
+| **Pearl on death** | a pearl thrown before death is removed the moment its thrower dies, it can never land afterwards and teleport the respawned (or spectating) player to where it hit |
+| **Pearl teleport guard** | a four-layer guard cancels every illegal pearl teleport outright instead of adjusting it: dead players, cross-world landings, landings outside the world-border firewall and non-participants (spectators, respawn-session players, waiting lobby); the pearl landing sound only plays inside a live match |
 | **Liquid placement near spawns** | blocked within 5 blocks XZ of team spawns, 8 blocks above spawn |
 | **Water height limit** | water/lava buckets cannot be placed below Y=50 inside arenas |
 | **Spawn-phase hunger** | hunger depletion disabled by default both while waiting and in-game |

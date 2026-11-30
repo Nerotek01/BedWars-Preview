@@ -8,7 +8,7 @@ A project of this scale cannot be judged from a README, and you should not have 
 
 ## How to get it
 
-1. Download the loader directly from the [Releases](https://github.com/Nerotek01/BedWars-Preview/releases/tag/v1.0.0) page of this repository: the current 2-day test build is attached there as a release asset. **No Discord ticket is needed to download it**, the ticket is only for support, replacement loaders and trial extensions ([rules below](#the-rules)).
+1. Download the loader directly from the [Releases](https://github.com/Nerotek01/BedWars-Preview/releases) page of this repository: the current 2-day test build is attached there as a release asset. **No Discord ticket is needed to download it**, the ticket is only for support, replacement loaders and trial extensions ([rules below](#the-rules)).
 2. Drop the loader on your **Linux** game server, start it, and test everything for **2 days**.
 
 ## The rules

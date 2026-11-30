@@ -29,7 +29,7 @@ The build **updates frequently**; updates are announced in the **#changelog** ch
 - Hotbar Manager: every player sets the hotbar slot each shop category lands in, per-player, persisted, with sign-based fast search
 - Team upgrades: six tracks (Sharpened Swords, Reinforced Armor, Maniac Miner, Forge, Heal Pool, Feather Falling) plus four traps with a priced queue, full detail in [team upgrades & traps](gameplay/team-upgrades.md)
 - Ranked restrictions while the Ranked add-on is active
-- XP and leveling with a real reward curve, an internal token economy (the only economy the plugin uses), Vault permission integration for cosmetics unlocks, and command rewards with `{player} {player_uuid} {arena} {arena_display} {arena_group} {team} {team_color} {money}` placeholders
+- XP and leveling with a real reward curve, an internal token economy as the shipped currency (purchases and rewards run on it out of the box), optional Vault permission integration for cosmetics unlocks, and command rewards with `{player} {player_uuid} {arena} {arena_display} {arena_group} {team} {team_color} {money}` placeholders
 
 ## Cosmetics, 11 categories
 
@@ -37,7 +37,7 @@ The build **updates frequently**; updates are announced in the **#changelog** ch
 
 ## Competitive systems
 
-- **Ranked play**: Elo/MMR profiles, seasons, placement matches, ranked leaderboards, ranked tournaments, queue isolation (practice and ranked never interfere)
+- **Ranked play**: Elo/MMR profiles, seasons, placement matches, ranked leaderboards, ranked tournaments, queue isolation (practice and ranked never interfere); the hosted Ranked bot talks to the plugin over a documented gameserver protocol ([developer API](developer-api.md#the-ranked-gameserver-protocol)), bot-side hosting is run with our partner giqnt
 - **Replays**: full-match recording (movement, blocks, entities, particles, NPC head-look, even vanilla `/fill` and `/setblock` structure edits), spectator-style camera binding, ±10-second seek, per-viewer isolated worlds, play/pause and speed controls, favorites and a restore window
 - **Leaderboard holograms**: daily / weekly / lifetime top-10 cycling pages for 6 default stat types plus 9 ranked types
 - **Statistics**: kills, final kills, beds, winstreaks (current and best), resources, KDR / FKDR / WLR ratios, per player and per arena group
@@ -50,7 +50,7 @@ Three expansions, the main `%bedwars_*%` (stats, live game state, arena and team
 
 ## Configurability
 
-- Over 5,900 configuration keys shipped across 53 generated config files, from generator timings to hologram line spacing; the [configuration map](gameplay/configuration.md) groups every file by purpose
+- 5,921 configuration keys shipped across 53 generated config files (a live install carries more on top: language, add-on and arena files), from generator timings to hologram line spacing; the [configuration map](gameplay/configuration.md) groups every file by purpose
 - Every command can be toggled on/off and given a custom permission in `Configs/commands.yml` (89 command toggle nodes)
 - Per-player settings menus (27 personal game, interface, message and replay toggles), stored per player in MongoDB/Redis or YAML
 - Configuration auto-update: new keys merge into existing files additively, custom values are never touched
@@ -58,7 +58,7 @@ Three expansions, the main `%bedwars_*%` (stats, live game state, arena and team
 
 ## Performance engineering
 
-- All MongoDB / Redis writes run off the main thread, with explicit timeouts and a saturated-write fallback so no write is lost
+- All MongoDB / Redis writes run off the main thread with explicit timeouts; when a write queue saturates, the plugin drops-and-logs the least critical writes instead of ever blocking the server thread
 - Tick-budgeted batching for sidebars, tab, holograms, chunk unloads, entity sweeps and restart teleports
 - Arena chunk warm-up: hot-spot chunks pre-warmed and pinned against 1.8.8's chunk-GC while the match runs
 - Bounded LRU caches, O(1) hot-path lookups, cached verdicts on liquid physics and explosions, distance-limited particle broadcast
@@ -72,10 +72,12 @@ Three expansions, the main `%bedwars_*%` (stats, live game state, arena and team
 
 ## Operator toolkit
 
-- Maintenance mode, admin freeze, revive, setteam, event skip/rollback, rotatebed, admin build mode
+- **Maintenance mode** (`/bw maintenance on|off`, admin, lobby world only): entering it stops every running arena, removes all players and spectators, ends practice sessions and clears the ranked/invis-practice queues, and blocks every arena, spectator, rejoin and queue join while it stays active (games created by the ranked Discord bot adapter are exempt so bot queueing keeps working); the on-screen title stays refreshed on every screen until the mode ends, staff holding `bedwars.admin` bypass the join block, and every title, broadcast, sound and the join-denied message is configurable in `Addons/Maintenance/config.yml`
+- Admin freeze, revive, setteam, event skip/rollback, rotatebed, admin build mode
 - A startup login gate holds connections with a clean kick message until every arena finishes loading (with a failsafe), so nobody joins a half-loaded server
-- `/bw debug` live event feed, `/bw proxydebug` operations dashboard, `/bw version` with live TPS, worker-thread CPU and JVM heap
+- `/bw debug` live event feed, `/bw process` server-side diagnostics, `/bw proxydebug` operations dashboard, `/bw version` with live TPS, worker-thread CPU and JVM heap
 - An admin login gate with salted, constant-time password checks and an XP-bar timeout countdown; per-operator random passwords
+- Console root reset (`/bw reset`, [data & privacy](data-and-privacy.md)): a full preview, a 60-second confirm window and a kick-then-flush order so nothing pre-reset can be written back
 - Clean console: filtered driver spam and self-healing database diagnostics
 
 ## Temporarily unavailable

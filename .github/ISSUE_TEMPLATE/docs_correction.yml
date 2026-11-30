@@ -1,0 +1,75 @@
+name: Documentation correction
+description: Report a factual error, a stale value or a broken link in this repository's README or docs pages
+title: "[Docs] "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Found something in the docs that is wrong?** This is the right place. Every
+        page in this repository is checked against the shipped build, but the build
+        updates frequently and a page can fall behind. Corrections land with the
+        next docs pass.
+
+        **Before you write it:** quote the exact sentence you are correcting, the
+        page it is on, and (if you can) what the build actually does, so the fix is
+        verifiable.
+
+  - type: dropdown
+    id: page
+    attributes:
+      label: Which page is it on?
+      options:
+        - README.md
+        - docs/features.md
+        - docs/architecture.md
+        - docs/requirements.md
+        - docs/testing.md
+        - docs/developer-api.md
+        - docs/performance.md
+        - docs/data-and-privacy.md
+        - docs/roadmap.md
+        - docs/license.md
+        - docs/gameplay/match-flow.md
+        - docs/gameplay/arena-setup.md
+        - docs/gameplay/generators-and-shop.md
+        - docs/gameplay/team-upgrades.md
+        - docs/gameplay/player-systems.md
+        - docs/gameplay/commands-and-permissions.md
+        - docs/gameplay/placeholders.md
+        - docs/gameplay/configuration.md
+        - Other / not sure
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: The wrong claim
+      description: Quote the exact sentence (or paste the line) that is factually wrong, stale or misleading.
+      placeholder: "On docs/gameplay/match-flow.md it says: ..."
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What it should say
+      description: What does the build actually do? If you verified it on your own server, name the build (`/bw version` output).
+      placeholder: "The build actually does ... (verified with /bw version: ...)"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Config file values, command output, screenshots or reproduction steps that back the correction.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and this is not a duplicate.
+          required: true
+        - label: This is a documentation correction, not a bug report or a support question.
+          required: true

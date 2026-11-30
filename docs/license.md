@@ -15,7 +15,7 @@ What is already decided about pricing:
 
 ## License terms
 
-BedWars is **proprietary commercial software**, Copyright (c) 2022–2026 Nerotek01, all rights reserved. Copying, modifying, distributing or reselling the plugin or its source is prohibited without the explicit written permission of the author.
+BedWars is **proprietary commercial software**, Copyright (c) 2022-2026 Nerotek01, all rights reserved. Copying, modifying, distributing or reselling the plugin or its source is prohibited without the explicit written permission of the author.
 
 **What a license covers:** one license covers **every server owned by one owner**, from a single lobby to a 50-server network. The unit is the owning person or organization, not the machine.
 

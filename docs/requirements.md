@@ -23,7 +23,7 @@ If you are running a small casual server with a shared host panel and no databas
 | **PlaceholderAPI** | Required (plugin) | Text and scoreboard integration point |
 | **MongoDB** | Required | Durable per-player data: stats, cosmetics, progression, ranked profiles |
 | **Redis** | Optional (fail-fast switch) | Pub/sub cache invalidation, cross-server parties, instant coin/level sync, crash recovery. Since v0.6.2, `DATABASE.REDIS.REQUIRED: true` makes the server refuse to start while Redis is down, recommended for production networks |
-| **Vault** | Optional | Permission integration for cosmetics unlocks; the plugin always uses its own built-in token economy, external economy plugins are not hooked |
+| **Vault** | Optional (permissions) | Permission lookups for cosmetics unlocks; purchases and rewards run on the plugin's built-in token economy, the shipped build does not hook an external economy |
 | **Citizens** | Optional | Shopkeeper skin cosmetics and join NPCs |
 
 ## Why Minecraft 1.8.8 only
@@ -42,6 +42,8 @@ This is the most frequently questioned choice, so it deserves a straight answer.
 |---|---|
 | `MULTIARENA` | One server: lobby plus every arena. The simplest production deployment. |
 | `BUNGEE` | A network: the plugin's LOBBY role is the network proxy, clickable chat arena browser, cross-server rejoin tickets, network-wide `/spectate`, one-click party moves. One jar, both modes. `BUNGEE_LEGACY` is also accepted as the single-arena flavor with autoscale off. |
+
+The mode is picked with `SERVER-TYPE` in the root `config.yml`. Two migration notes for existing installs: the old third mode `SHARED` was removed, and a `SERVER-TYPE: SHARED` value is migrated to `MULTIARENA` automatically at startup with a visible log line. On the first boot of a `BUNGEE` LOBBY instance the data folder moves to `plugins/BedWars-Proxy/` (Configs, Languages and Addons are copied, a marker file stays behind in the old folder).
 
 ## A note on scale
 

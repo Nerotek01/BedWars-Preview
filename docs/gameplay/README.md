@@ -1,9 +1,5 @@
 # BedWars, the complete game documentation
 
-<p align="center">
-  <img src="../assets/logo.png" alt="BedWars" width="240">
-</p>
-
 This section documents **everything about BedWars as a game**, how a match flows, every mechanic with its real default value, the shop, the upgrades, the traps, the cosmetics, the ranked and replay systems, every command, every permission and every placeholder.
 
 It is the companion to the technical pages: [features](../features.md) (the system map), [architecture](../architecture.md) (how the plugin is engineered), [requirements](../requirements.md) (the stack), [developer API](../developer-api.md) (for plugin developers), [performance](../performance.md), [testing](../testing.md), [license](../license.md).

@@ -6,7 +6,7 @@ Performance claims are cheap, here is what backs them: the design decisions that
 
 | System | What it does |
 |---|---|
-| **Async persistence** | Every MongoDB / Redis write runs off the main thread, with explicit timeouts and a saturated-write fallback, no write is ever dropped under pressure |
+| **Async persistence** | Every MongoDB / Redis write runs off the main thread, with explicit timeouts; when a write queue saturates, the plugin drops-and-logs the least critical writes rather than ever blocking the server thread |
 | **Tick-budgeted batching** | Sidebars, tab lists, holograms, chunk unloads, entity sweeps and restart teleports each consume a configurable per-tick budget instead of spiking |
 | **Arena chunk warm-up** | Hot-spot chunks are pre-warmed and pinned against 1.8.8's chunk-GC for the whole match |
 | **Bounded caches** | LRU caches with hard bounds, O(1) hot-path lookups, cached verdicts on liquid physics and explosions |
@@ -19,7 +19,7 @@ These are the reasons behind the [requirements](requirements.md): a real databas
 
 The public demo server runs the current build of this plugin, in a production topology:
 
-| | |
+| Fact | Value |
 |---|---|
 | Address | `mc.hypeland.org` |
 | Region | Tehran, IR |
@@ -36,7 +36,7 @@ The numbers below will be filled in from a structured load test before the offic
 
 | Parameter | Value |
 |---|---|
-| Hardware | 【test hardware, to be specified with results】 |
+| Hardware | the reference test hardware, named with the results |
 | Java | 21, default flags unless noted |
 | Server | PandaSpigot 1.8.8 |
 | Mode | MULTIARENA, N concurrent arenas |
@@ -47,10 +47,10 @@ The numbers below will be filled in from a structured load test before the offic
 
 | Metric | Target | Result |
 |---|---|---|
-| TPS during full load (peak concurrent players) | ≥ 19.9 sustained | 【pending load test】 |
-| MSPT (milliseconds per tick) at peak | 【pending】 | 【pending load test】 |
-| JVM heap after 24 h soak (memory stability / leak check) | flat after warm-up | 【pending load test】 |
-| Arena restart time (full reset, .bw engine) | 【pending】 | 【pending load test】 |
-| Concurrent full matches before TPS degradation | 【pending】 | 【pending load test】 |
+| TPS during full load (peak concurrent players) | ≥ 19.9 sustained | pending, published with the load-test run |
+| MSPT (milliseconds per tick) at peak | published with the run | pending, published with the load-test run |
+| JVM heap after 24 h soak (memory stability / leak check) | flat after warm-up | pending, published with the load-test run |
+| Arena restart time (full reset, .bw engine) | published with the run | pending, published with the load-test run |
+| Concurrent full matches before TPS degradation | published with the run | pending, published with the load-test run |
 
-Fields marked 【pending load test】 are waiting on the scheduled load-test run and will be published with hardware details and raw graphs. No invented numbers will appear in this table, the demo server and the trial loader exist so nobody has to take this page's word for anything in the meantime.
+The pending fields are waiting on the scheduled load-test run and will be published with hardware details and raw graphs. No invented numbers appear in this table, the demo server and the trial loader exist so nobody has to take this page's word for anything in the meantime.

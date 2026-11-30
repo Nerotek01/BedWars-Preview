@@ -48,7 +48,7 @@ body:
       label: Which build are you testing?
       options:
         - 2-day test loader (from Releases)
-        - Premium version (purchased)
+        - Full version (purchased)
         - Live demo server (mc.hypeland.org)
     validations:
       required: true
