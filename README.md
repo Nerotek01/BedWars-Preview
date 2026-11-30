@@ -63,16 +63,7 @@
 
 ### Live demo
 
-| Fact | Value |
-|---|---|
-| Address | `mc.hypeland.org` |
-| Region | Tehran, IR |
-| Software | PandaSpigot 1.8.8 (protocol 47) |
-| Slots | 20 (as reported by the live server ping) |
-| Running | The current BedWars test build |
-| Access | No registration, no whitelist, just connect |
-
-Verified online on 2026-11-28. Region and software facts checked against the live server status ping.
+`mc.hypeland.org`
 
 ## Bug reports and collaboration
 
