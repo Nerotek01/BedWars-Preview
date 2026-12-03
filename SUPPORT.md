@@ -26,7 +26,7 @@ Support is in English and Persian.
 | Where | What |
 |---|---|
 | This repository's [docs index](README.md#documentation) | Features, architecture, requirements, testing, API, performance, privacy, roadmap, license |
-| [Store docs](https://store.hypeland.org/docs) | Purchase docs, loader policy reference, test-server guide |
+| [Store docs](https://www.hypeland.org/docs) | Purchase docs, loader policy reference, test-server guide |
 | `/bw version`, `/bw debug`, `/bw proxydebug` | Live diagnostics from inside the plugin (TPS, worker CPU, JVM heap, event feed) |
 
 ## Response expectations

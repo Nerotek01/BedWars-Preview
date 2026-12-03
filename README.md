@@ -34,7 +34,7 @@
 
 | Role | What it means |
 |---|---|
-| **Preview hub** | Run the **full plugin on your own server** with the [2-day test loader](docs/testing.md) |
+| **Preview hub** | Run the **full plugin on your own server** with the [2-day test loader](docs/testing.md), issued through a Discord ticket |
 | **Bug-report hub** | [Issues](https://github.com/Nerotek01/BedWars-Preview/issues) is the one open section, bug reports and collaboration are welcome |
 | **Not the source** | BedWars is commercial, proprietary software; the source is not published here |
 | **Complete game documentation** | Every mechanic, command, permission and placeholder documented, see [docs/gameplay](docs/gameplay/README.md) |
@@ -58,7 +58,7 @@
 
 | Way to evaluate | What you get |
 |---|---|
-| **[2-day test loader](docs/testing.md)** | The full plugin on **your own server for 2 days**, the loader is downloaded directly from the [Releases page](https://github.com/Nerotek01/BedWars-Preview/releases), no ticket needed |
+| **[2-day test loader](docs/testing.md)** | The full plugin on **your own server for 2 days**, issued personally through a [Discord ticket](https://discord.gg/JqUSGzWxxG), setup help included |
 | **Live demo server** | Connect to `mc.hypeland.org` and play the current build on a real network |
 
 ### Live demo
@@ -74,14 +74,14 @@
 
 ## Pricing and license
 
-Pricing and purchase live on the **official store**, [store.hypeland.org/resources/bedwars](https://store.hypeland.org/resources/bedwars). One payment buys a **permanent license** that covers an owner's whole network, no subscriptions, no per-server fees. This repository deliberately quotes no prices; everything binding is on the store and the official Discord. Full terms and the no-refund policy: **[docs/license.md](docs/license.md)**.
+Pricing and purchase live on the **official store**, [www.hypeland.org/resources/bedwars](https://www.hypeland.org/resources/bedwars). One payment buys a **permanent license** that covers an owner's whole network, no subscriptions, no per-server fees. This repository deliberately quotes no prices; everything binding is on the store and the official Discord. Full terms and the no-refund policy: **[docs/license.md](docs/license.md)**.
 
 ## Ranked play, the giqnt collaboration
 
 Ranked play is native to BedWars. The **Ranked bot itself** - the hosting and the maintenance of the main Ranked bot server - is operated with our partner developer **giqnt**; that is the only piece outside Nerotek's own code.
 
 - **Connecting the bot to your server:** join the [official Nerotek Discord](https://discord.gg/JqUSGzWxxG) and contact **giqnt** - ask him to connect the Ranked bot with your Minecraft server. giqnt coordinates the bot with your server and issues your **Ranked addon activation token, free of charge**. The required steps usually complete **within a few minutes**.
-- **No dependency:** the Ranked addon itself has **no dependency** on this process - nothing to buy, nothing to install separately. The coordination with giqnt is purely the Ranked bot configuration side: the token system and the Discord contact. The addon's own setup stays your `ranked.yml` work, documented on the store docs ([store.hypeland.org/docs](https://store.hypeland.org/docs)).
+- **No dependency:** the Ranked addon itself has **no dependency** on this process - nothing to buy, nothing to install separately. The coordination with giqnt is purely the Ranked bot configuration side: the token system and the Discord contact. The addon's own setup stays your `ranked.yml` work, documented on the store docs ([www.hypeland.org/docs](https://www.hypeland.org/docs)).
 - **Support boundary:** problems inside the plugin (arenas, queue, MMR, seasons, `ranked.yml`) have **nothing to do with giqnt** and belong to the regular Nerotek support flow through a Discord ticket. Only the Ranked bot connection, the token system and the Discord side are giqnt's responsibility.
 
 ## License
@@ -92,6 +92,6 @@ BedWars is proprietary commercial software, Copyright (c) 2022-2026 Nerotek01, a
 
 **Test it. Break it. Report it.**
 
-[Follow the updates, Discord #changelog](https://discord.gg/JqUSGzWxxG) · [Get the 2-day test loader](docs/testing.md) · [Visit the store](https://store.hypeland.org/resources/bedwars)
+[Follow the updates, Discord #changelog](https://discord.gg/JqUSGzWxxG) · [Get the 2-day test loader](docs/testing.md) · [Visit the store](https://www.hypeland.org/resources/bedwars)
 
 </div>

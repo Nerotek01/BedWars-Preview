@@ -4,16 +4,16 @@ A project of this scale cannot be judged from a README, and you should not have 
 
 **The trial is 2 days**, long enough to watch memory across a restart cycle, see how arenas behave over consecutive matches, and let your regulars actually play it.
 
-> The store on [store.hypeland.org](https://store.hypeland.org/resources/bedwars) sells the full version. The free test loader is published exclusively on the [Releases](https://github.com/Nerotek01/BedWars-Preview/releases) page of this repository.
+> The store on [www.hypeland.org](https://www.hypeland.org/resources/bedwars) sells the full version. The free test loader is **issued personally through a [Discord ticket](https://discord.gg/JqUSGzWxxG)**, with setup help included.
 
 ## How to get it
 
-1. Download the loader directly from the [Releases](https://github.com/Nerotek01/BedWars-Preview/releases) page of this repository: the current 2-day test build is attached there as a release asset. **No Discord ticket is needed to download it**, the ticket is only for support, replacement loaders and trial extensions ([rules below](#the-rules)).
+1. Open a ticket on the [official Discord](https://discord.gg/JqUSGzWxxG) and ask for the test loader: the current 2-day test build is **issued personally, with setup help**, usually within minutes. The same ticket handles support, replacement loaders and trial extensions ([rules below](#the-rules)).
 2. Drop the loader on your **Linux** game server, start it, and test everything for **2 days**.
 
 ## The rules
 
-These rules are the official loader policy ([full policy on the store docs](https://store.hypeland.org/docs/reference/license-loader)), the same protections apply to the test loader. They are strict on one thing only: **deliberate bypass attempts**. Nothing here penalizes crashing, misconfiguration, honest testing or bug reports.
+These rules are the official loader policy ([full policy on the store docs](https://www.hypeland.org/docs/reference/license-loader)), the same protections apply to the test loader. They are strict on one thing only: **deliberate bypass attempts**. Nothing here penalizes crashing, misconfiguration, honest testing or bug reports.
 
 | Rule | Policy |
 |---|---|

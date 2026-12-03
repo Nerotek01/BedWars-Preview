@@ -2,7 +2,7 @@
 
 ## Pricing
 
-Current pricing and purchase are handled on the **official store**, [store.hypeland.org/resources/bedwars](https://store.hypeland.org/resources/bedwars), and through the official Discord. This repository deliberately quotes no numbers: if you see a price for BedWars anywhere **other than the official store or the official Discord**, it is not official.
+Current pricing and purchase are handled on the **official store**, [www.hypeland.org/resources/bedwars](https://www.hypeland.org/resources/bedwars), and through the official Discord. This repository deliberately quotes no numbers: if you see a price for BedWars anywhere **other than the official store or the official Discord**, it is not official.
 
 What is already decided about pricing:
 
@@ -41,4 +41,4 @@ The one exception-shaped rule worth restating: attempting to bypass, tamper with
 
 ## The loader policy
 
-The complete test-loader policy (bypassing, IP binding, sharing, replacement) lives in [testing.md](testing.md#the-rules) and on the [store docs](https://store.hypeland.org/docs/reference/license-loader). The short of it: enforcement is aimed only at deliberate tampering and redistribution, never at testers, crashers or bug reporters.
+The complete test-loader policy (bypassing, IP binding, sharing, replacement) lives in [testing.md](testing.md#the-rules) and on the [store docs](https://www.hypeland.org/docs/reference/license-loader). The short of it: enforcement is aimed only at deliberate tampering and redistribution, never at testers, crashers or bug reporters.
