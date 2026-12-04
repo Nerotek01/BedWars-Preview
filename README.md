@@ -61,6 +61,12 @@
 | **[2-day test loader](docs/testing.md)** | The full plugin on **your own server for 2 days**, issued personally through a [Discord ticket](https://discord.gg/JqUSGzWxxG), setup help included |
 | **Live demo server** | Connect to `mc.hypeland.org` and play the current build on a real network |
 
+### Test loader download (Releases)
+
+The 2-day test loader can be downloaded from the **[Releases](https://github.com/Nerotek01/BedWars-Preview/releases)** section. Access is issued through a **[Discord ticket](https://discord.gg/JqUSGzWxxG)**; open a ticket there for the loader, setup help, or access questions.
+
+> **If the loader is not listed in Releases:** it means the loader is currently being updated and will be added soon. Please check Releases again later or ask in the Discord ticket.
+
 ### Live demo
 
 `mc.hypeland.org`
