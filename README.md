@@ -34,7 +34,7 @@
 
 | Role | What it means |
 |---|---|
-| **Preview hub** | Run the **full plugin on your own server** with the [2-day test loader](docs/testing.md), issued through a Discord ticket |
+| **Preview hub** | Run the **full plugin on your own server** with the [2-day test loader](docs/testing.md), downloadable from the [Releases](https://github.com/Nerotek01/BedWars-Preview/releases) section of this repository |
 | **Bug-report hub** | [Issues](https://github.com/Nerotek01/BedWars-Preview/issues) is the one open section, bug reports and collaboration are welcome |
 | **Not the source** | BedWars is commercial, proprietary software; the source is not published here |
 | **Complete game documentation** | Every mechanic, command, permission and placeholder documented, see [docs/gameplay](docs/gameplay/README.md) |
@@ -58,14 +58,14 @@
 
 | Way to evaluate | What you get |
 |---|---|
-| **[2-day test loader](docs/testing.md)** | The full plugin on **your own server for 2 days**, issued personally through a [Discord ticket](https://discord.gg/JqUSGzWxxG), setup help included |
+| **[2-day test loader](docs/testing.md)** | The full plugin on **your own server for 2 days**, downloadable right here from the **[Releases](https://github.com/Nerotek01/BedWars-Preview/releases)** section, no Discord ticket needed to download |
 | **Live demo server** | Connect to `mc.hypeland.org` and play the current build on a real network |
 
 ### Test loader download (Releases)
 
-The 2-day test loader can be downloaded from the **[Releases](https://github.com/Nerotek01/BedWars-Preview/releases)** section. Access is issued through a **[Discord ticket](https://discord.gg/JqUSGzWxxG)**; open a ticket there for the loader, setup help, or access questions.
+The 2-day test loader is downloaded **right here, from the [Releases](https://github.com/Nerotek01/BedWars-Preview/releases) section of this repository**. No Discord ticket is required to download it.
 
-> **If the loader is not listed in Releases:** it means the loader is currently being updated and will be added soon. Please check Releases again later or ask in the Discord ticket.
+> **If the loader is not listed in Releases:** it means the loader is currently being updated and will be added soon. Please check this Releases section again later. Only support or setup questions go to a [Discord ticket](https://discord.gg/JqUSGzWxxG).
 
 ### Live demo
 
@@ -98,6 +98,6 @@ BedWars is proprietary commercial software, Copyright (c) 2022-2026 Nerotek01, a
 
 **Test it. Break it. Report it.**
 
-[Follow the updates, Discord #changelog](https://discord.gg/JqUSGzWxxG) · [Get the 2-day test loader](docs/testing.md) · [Visit the store](https://www.hypeland.org/resources/bedwars)
+[Follow the updates, Discord #changelog](https://discord.gg/JqUSGzWxxG) · [Get the 2-day test loader from Releases](https://github.com/Nerotek01/BedWars-Preview/releases) · [Visit the store](https://www.hypeland.org/resources/bedwars)
 
 </div>
