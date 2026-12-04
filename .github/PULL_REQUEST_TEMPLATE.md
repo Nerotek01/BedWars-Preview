@@ -8,6 +8,6 @@ BedWars is a **commercial, proprietary, single-maintainer** project, and this re
 
 - **Report bugs** in [Issues](../../issues), every bug report is appreciated and directly shapes the next update.
 - **Test deeply** with the [2-day test loader](../../releases) and share reproduction steps, logs and feedback.
-- **Join the official Discord**, [discord.gg/JqUSGzWxxG](https://discord.gg/JqUSGzWxxG), feedback and ideas reach the developer directly.
+- **Join the official Discord**, [discord.gg/scUHdBJAmY](https://discord.gg/scUHdBJAmY), feedback and ideas reach the developer directly.
 
 If you believe something in this repository's own files (this README, the templates) is factually wrong, please open a [documentation correction](https://github.com/Nerotek01/BedWars-Preview/issues/new?template=docs_correction.yml) issue instead of a pull request.

@@ -22,7 +22,7 @@ The [2-day test loader](docs/testing.md) runs the complete plugin on your own se
 
 ## Purchases, licenses and setup help
 
-Those belong in a [Discord ticket](https://discord.gg/JqUSGzWxxG), not in Issues. See [SUPPORT.md](SUPPORT.md) for the full channel map.
+Those belong in a [Discord ticket](https://discord.gg/scUHdBJAmY), not in Issues. See [SUPPORT.md](SUPPORT.md) for the full channel map.
 
 ## Corrections to this repository's own files
 

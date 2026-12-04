@@ -4,11 +4,11 @@ A project of this scale cannot be judged from a README, and you should not have 
 
 **The trial is 2 days**, long enough to watch memory across a restart cycle, see how arenas behave over consecutive matches, and let your regulars actually play it.
 
-> The store on [www.hypeland.org](https://www.hypeland.org/resources/bedwars) sells the full version. The free test loader is **issued personally through a [Discord ticket](https://discord.gg/JqUSGzWxxG)**, with setup help included.
+> The store on [www.hypeland.org](https://www.hypeland.org/resources/bedwars) sells the full version. The free test loader is **issued personally through a [Discord ticket](https://discord.gg/scUHdBJAmY)**, with setup help included.
 
 ## How to get it
 
-1. Open a ticket on the [official Discord](https://discord.gg/JqUSGzWxxG) and ask for the test loader: the current 2-day test build is **issued personally, with setup help**, usually within minutes. The same ticket handles support, replacement loaders and trial extensions ([rules below](#the-rules)).
+1. Open a ticket on the [official Discord](https://discord.gg/scUHdBJAmY) and ask for the test loader: the current 2-day test build is **issued personally, with setup help**, usually within minutes. The same ticket handles support, replacement loaders and trial extensions ([rules below](#the-rules)).
 2. Drop the loader on your **Linux** game server, start it, and test everything for **2 days**.
 
 ## The rules
@@ -23,7 +23,7 @@ These rules are the official loader policy ([full policy on the store docs](http
 | **Bypassing** | Any attempt to bypass, tamper with or reverse the loader's protection **permanently revokes the license, there is no way back**: no refund, no re-issue, no exceptions, even for the original buyer. |
 | **Repeat attempts** | Repeated bypass attempts can lead to a full blacklist: no future purchases, no replacements, no support. |
 | **Sharing or reselling** | Loaders are bound to the buyer. A shared, resold or re-uploaded loader is invalidated and the associated license is permanently revoked, including for the original buyer. |
-| **Infrastructure change** | Server IP changed mid-test? Open a ticket on the [Discord](https://discord.gg/JqUSGzWxxG), a replacement loader is re-issued from your record. This is normal and free; it is *not* treated as a violation. |
+| **Infrastructure change** | Server IP changed mid-test? Open a ticket on the [Discord](https://discord.gg/scUHdBJAmY), a replacement loader is re-issued from your record. This is normal and free; it is *not* treated as a violation. |
 | **Honest testing** | Crash it, overload it, break arenas, file bug reports, that is what the trial is *for*. Crashes and bug reports never trigger any enforcement. |
 
 ## What the loader actually does, disclosed up front

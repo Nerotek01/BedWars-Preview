@@ -4,7 +4,7 @@
 
 | Channel | Use it for |
 |---|---|
-| **[Discord tickets](https://discord.gg/JqUSGzWxxG)** | Purchases, license questions, loader issues, setup help, extensions of the test window, network/agency license arrangements, the developer answers personally |
+| **[Discord tickets](https://discord.gg/scUHdBJAmY)** | Purchases, license questions, loader issues, setup help, extensions of the test window, network/agency license arrangements, the developer answers personally |
 | **[GitHub Issues](https://github.com/Nerotek01/BedWars-Preview/issues)** | Bug reports found while testing, with reproduction steps and `/bw version` output ([template](.github/ISSUE_TEMPLATE/bug_report.yml)) |
 | **Demo server `mc.hypeland.org`** | Evaluating the current build live, no registration, no whitelist |
 

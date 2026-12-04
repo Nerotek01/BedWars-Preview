@@ -9,7 +9,7 @@
 [![Server](https://img.shields.io/badge/Spigot%20%C2%B7%20Paper%20%C2%B7%20PandaSpigot-supported-2ea44f?style=flat-square)](docs/requirements.md)
 [![Java](https://img.shields.io/badge/Java-21%2B-f89820?style=flat-square)](docs/requirements.md)
 [![Issues](https://img.shields.io/badge/bug%20reports-open-58a6ff?style=flat-square)](https://github.com/Nerotek01/BedWars-Preview/issues)
-[![Discord](https://img.shields.io/badge/Discord-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/JqUSGzWxxG)
+[![Discord](https://img.shields.io/badge/Discord-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/scUHdBJAmY)
 [![Demo](https://img.shields.io/badge/demo-mc.hypeland.org-62b472?style=flat-square)](#live-demo)
 [![Docs](https://img.shields.io/badge/docs-index-8b949e?style=flat-square)](#documentation)
 
@@ -27,7 +27,7 @@
 | Production readiness | Fully usable in production today, no known medium-severity bugs |
 | Developed | Since **2022**, by a **single developer** (no budget to hire a team; keeping the proprietary source closed is a deliberate choice) |
 | Update cadence | The build updates frequently, the version number changes fast, updates are **not tracked here** |
-| Where updates land | One fixed preview release in [Releases](https://github.com/Nerotek01/BedWars-Preview/releases), every update, fix and announcement in the **#changelog** channel of the [official Discord](https://discord.gg/JqUSGzWxxG) |
+| Where updates land | One fixed preview release in [Releases](https://github.com/Nerotek01/BedWars-Preview/releases), every update, fix and announcement in the **#changelog** channel of the [official Discord](https://discord.gg/scUHdBJAmY) |
 | Time to public release | It depends on the remaining work and circumstances, **potentially up to a few months**, and it gets faster if people join to help |
 
 ## What this repository is
@@ -65,7 +65,7 @@
 
 The 2-day test loader is downloaded **right here, from the [Releases](https://github.com/Nerotek01/BedWars-Preview/releases) section of this repository**. No Discord ticket is required to download it.
 
-> **If the loader is not listed in Releases:** it means the loader is currently being updated and will be added soon. Please check this Releases section again later. Only support or setup questions go to a [Discord ticket](https://discord.gg/JqUSGzWxxG).
+> **If the loader is not listed in Releases:** it means the loader is currently being updated and will be added soon. Please check this Releases section again later. Only support or setup questions go to a [Discord ticket](https://discord.gg/scUHdBJAmY).
 
 ### Live demo
 
@@ -76,7 +76,7 @@ The 2-day test loader is downloaded **right here, from the [Releases](https://gi
 - **Found something that behaves wrong? [Please report it](https://github.com/Nerotek01/BedWars-Preview/issues).** Reports from testers directly shape the next update.
 - Before you report: search existing issues, run `/bw version` and `/bw debug`, and include reproduction steps, [the template](.github/ISSUE_TEMPLATE/bug_report.yml) walks you through it.
 - **Pull requests are not accepted**, this is a preview and bug-report hub, not a source mirror. Any PR is closed unreviewed ([policy](.github/PULL_REQUEST_TEMPLATE.md)).
-- Purchase, license or setup questions go to a [Discord ticket](https://discord.gg/JqUSGzWxxG).
+- Purchase, license or setup questions go to a [Discord ticket](https://discord.gg/scUHdBJAmY).
 
 ## Pricing and license
 
@@ -86,7 +86,7 @@ Pricing and purchase live on the **official store**, [www.hypeland.org/resources
 
 Ranked play is native to BedWars. The **Ranked bot itself** - the hosting and the maintenance of the main Ranked bot server - is operated with our partner developer **giqnt**; that is the only piece outside Nerotek's own code.
 
-- **Connecting the bot to your server:** join the [official Nerotek Discord](https://discord.gg/JqUSGzWxxG) and contact **giqnt** - ask him to connect the Ranked bot with your Minecraft server. giqnt coordinates the bot with your server and issues your **Ranked addon activation token, free of charge**. The required steps usually complete **within a few minutes**.
+- **Connecting the bot to your server:** join the [official Nerotek Discord](https://discord.gg/scUHdBJAmY) and contact **giqnt** - ask him to connect the Ranked bot with your Minecraft server. giqnt coordinates the bot with your server and issues your **Ranked addon activation token, free of charge**. The required steps usually complete **within a few minutes**.
 - **No dependency:** the Ranked addon itself has **no dependency** on this process - nothing to buy, nothing to install separately. The coordination with giqnt is purely the Ranked bot configuration side: the token system and the Discord contact. The addon's own setup stays your `ranked.yml` work, documented on the store docs ([www.hypeland.org/docs](https://www.hypeland.org/docs)).
 - **Support boundary:** problems inside the plugin (arenas, queue, MMR, seasons, `ranked.yml`) have **nothing to do with giqnt** and belong to the regular Nerotek support flow through a Discord ticket. Only the Ranked bot connection, the token system and the Discord side are giqnt's responsibility.
 
@@ -98,6 +98,6 @@ BedWars is proprietary commercial software, Copyright (c) 2022-2026 Nerotek01, a
 
 **Test it. Break it. Report it.**
 
-[Follow the updates, Discord #changelog](https://discord.gg/JqUSGzWxxG) · [Get the 2-day test loader from Releases](https://github.com/Nerotek01/BedWars-Preview/releases) · [Visit the store](https://www.hypeland.org/resources/bedwars)
+[Follow the updates, Discord #changelog](https://discord.gg/scUHdBJAmY) · [Get the 2-day test loader from Releases](https://github.com/Nerotek01/BedWars-Preview/releases) · [Visit the store](https://www.hypeland.org/resources/bedwars)
 
 </div>

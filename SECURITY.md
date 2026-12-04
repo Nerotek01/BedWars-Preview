@@ -10,7 +10,7 @@
 
 **Do not open a public issue for anything security-sensitive.**
 
-1. Open a private ticket on the [official Discord](https://discord.gg/JqUSGzWxxG), you talk directly to the developer.
+1. Open a private ticket on the [official Discord](https://discord.gg/scUHdBJAmY), you talk directly to the developer.
 2. Describe the issue, the affected version (from `/bw version`) and a reproduction path. Proof-of-concept steps are enough; no need to build a full exploit.
 3. Reasonable disclosure is honored: fixes ship with the next build (builds land frequently), and you are credited in the release notes if you wish.
 

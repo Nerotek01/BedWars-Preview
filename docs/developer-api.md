@@ -2,7 +2,7 @@
 
 BedWars ships a real public API: **40 Bukkit events, an add-on SPI, custom commands, utilities and PlaceholderAPI identifiers across 3 expansions**. It is the same API the plugin's own internal add-ons build against, and everything below is taken from the shipped API surface.
 
-> **Status note:** the API is stable in shape but the plugin is pre-release, individual additions land with updates (which are frequent). Compile against the `bedwars_api` module; it is delivered with every distribution, and testers can request it through a [Discord ticket](https://discord.gg/JqUSGzWxxG).
+> **Status note:** the API is stable in shape but the plugin is pre-release, individual additions land with updates (which are frequent). Compile against the `bedwars_api` module; it is delivered with every distribution, and testers can request it through a [Discord ticket](https://discord.gg/scUHdBJAmY).
 
 ## Getting the API instance
 
@@ -151,4 +151,4 @@ The main expansion resolves both `%bedwars_<key>%` (self) and `%bedwars_<key>_<p
 - **Party / Level adapters**, plug your network's existing party or leveling system into the plugin.
 - **Localization**, ship `language<iso>.yml` files; players pick their language individually.
 
-If something you need is missing from the API, ask in a [Discord ticket](https://discord.gg/JqUSGzWxxG), API surface has grown with every update cycle and feature requests shape it.
+If something you need is missing from the API, ask in a [Discord ticket](https://discord.gg/scUHdBJAmY), API surface has grown with every update cycle and feature requests shape it.
