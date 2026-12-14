@@ -2,7 +2,7 @@
 
 # BedWars
 
-**Competitive BedWars for Minecraft 1.8.8, Spigot · Paper · PandaSpigot**
+**Competitive BedWars for Minecraft 1.8.8, Spigot · Paper**
 
 [![Status](https://img.shields.io/badge/status-pre--release-blue?style=flat-square)](docs/roadmap.md)
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.8.8-62b472?style=flat-square)](docs/requirements.md)
