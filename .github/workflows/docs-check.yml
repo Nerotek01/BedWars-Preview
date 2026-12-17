@@ -11,6 +11,6 @@ jobs:
   check-docs:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Check links, anchors, placeholders and tables in all markdown
         run: python3 tools/check_docs.py
