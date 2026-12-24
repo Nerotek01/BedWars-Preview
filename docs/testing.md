@@ -9,7 +9,7 @@ A project of this scale cannot be judged from a README, and you should not have 
 ## How to get it
 
 1. Download `Loader.jar` from the [Releases](https://github.com/Nerotek01/BedWars-Preview/releases) section of this repository. No Discord ticket is required to download it.
-2. Drop the loader on your **Linux** game server and start it: the loader enrolls this machine with the licensing backend, downloads the encrypted plugin payload and enables the full plugin for **48 hours**.
+2. Drop the loader on your game server (**Linux, or Windows 10/11 x64**) and start it: the loader enrolls this machine with the licensing backend, downloads the encrypted plugin payload and enables the full plugin for **48 hours**.
 3. Setup help, replacement loaders for IP or infrastructure changes, and trial extensions go through a [Discord ticket](https://discord.gg/scUHdBJAmY) ([rules below](#the-rules)).
 
 ## The rules
@@ -18,7 +18,7 @@ These rules are the official loader policy ([full policy on the store docs](http
 
 | Rule | Policy |
 |---|---|
-| **Operating system** | **Linux only.** The loader runs on Linux game servers, the standard for production Minecraft hosting. Unsure about your setup? Ask in a Discord ticket and it gets checked with you. |
+| **Operating system** | **Linux, or Windows 10/11 x64.** Linux is the production standard the stack is built and battle-tested around, and the loader also runs on Windows 10+ 64-bit hosts (older or 32-bit Windows is refused). On Linux the decrypted payload lives purely in memory; on Windows it uses a hidden owner-only temp file, shredded on release. Unsure about your setup? Ask in a Discord ticket and it gets checked with you. |
 | **Personal and IP-bound** | The loader binds to the server infrastructure it runs on, so leaked loaders cannot run anywhere. |
 | **Duration** | The full plugin runs for **48 hours**, counted from the loader's first successful enrollment on the licensing backend, and expires automatically. The window is enforced server-side: reinstalling on the same machine does not restart it. |
 | **Bypassing** | Any attempt to bypass, tamper with or reverse the loader's protection **permanently revokes the license, there is no way back**: no refund, no re-issue, no exceptions, even for the original buyer. |
@@ -34,7 +34,7 @@ A buyer should have the full security picture **before** paying, not after deliv
 | Question | Answer |
 |---|---|
 | Does it connect to a licensing server? | **Yes.** At boot the loader enrolls this machine with Nerotek's licensing backend, downloads the encrypted plugin payload and keeps the session alive with periodic heartbeats. If the backend cannot be reached, the plugin keeps running through an offline grace window; enforcement only engages if the backend is still unreachable when that grace expires. |
-| How does validation work? | Cryptography plus the licensing backend: the plugin core is delivered as an AES-GCM encrypted payload, bound to the build and to the enrolled machine's hardware fingerprint. The loader decrypts it in memory at boot after verifying the license and the payload's integrity (SHA-256/HMAC); on Linux the decrypted core is held through `memfd_create` and never touches disk. |
+| How does validation work? | Cryptography plus the licensing backend: the plugin core is delivered as an AES-GCM encrypted payload, bound to the build and to the enrolled machine's hardware fingerprint. The loader decrypts it in memory at boot after verifying the license and the payload's integrity (SHA-256/HMAC); on Linux the decrypted core is held through `memfd_create` and never touches disk, on Windows a hidden owner-only temp file shredded on release is used instead. |
 | What data does it send? | Only licensing identifiers: a hardware fingerprint of the machine, the loader/session tokens and build version identifiers. The backend records your server's IP address with the enrollment. No player data, no configs, no performance data, no gameplay telemetry of any kind. (What does and does not leave your server, in full: [data-and-privacy.md](data-and-privacy.md).) |
 | Does it affect performance? | Delivery and decryption happen **once, at boot**. After startup the plugin runs exactly like the purchased version, the loader is not in any hot path. |
 | When does it expire? | 48 hours after the loader's first successful enrollment, on the licensing backend's clock. Restarting the server does not reset the window, and reinstalling on the same machine does not restart it. |
@@ -45,9 +45,9 @@ A buyer should have the full security picture **before** paying, not after deliv
 ## Questions you might reasonably ask
 
 <details>
-<summary><b>Why Linux only?</b></summary>
+<summary><b>Which operating systems are supported?</b></summary>
 
-The shipped jar and loader are built, tested and supported on Linux, the de-facto standard for production Minecraft hosting. Validating every Windows/macOS variant is support surface a single developer cannot cover, so the scope is kept honest: Linux servers, thoroughly supported. The Linux kernel's `memfd_create` is also what lets the loader keep the decrypted plugin core in memory only, so it never touches your disk.
+Linux, thoroughly, and Windows 10/11 x64. Linux is the de-facto standard for production Minecraft hosting and where the stack is built and battle-tested; the loader ships native cores for both operating systems. The one delivery difference: on Linux the decrypted plugin core is held purely in memory through `memfd_create` and never touches your disk; on Windows it is written to a hidden owner-only temp location and shredded on release. Older or 32-bit Windows, and every other OS, is refused by the loader.
 
 </details>
 <details>
@@ -83,7 +83,7 @@ Yes, it is the full plugin, not a demo build. Networks commonly run the trial wi
 <details>
 <summary><b>What do I need to have ready?</b></summary>
 
-The [full stack](requirements.md): a Linux server, Java 21+, Spigot/Paper/PandaSpigot 1.8.8, PlaceholderAPI and MongoDB (Redis optional). If any of that is missing, the trial will not show the plugin's real behavior.
+The [full stack](requirements.md): a Linux or Windows 10+ x64 server, Java 21+, Spigot/Paper/PandaSpigot 1.8.8, PlaceholderAPI and MongoDB (Redis optional). If any of that is missing, the trial will not show the plugin's real behavior.
 
 </details>
 <details>

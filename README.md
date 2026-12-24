@@ -47,7 +47,7 @@
 | **[Gameplay, the complete game documentation](docs/gameplay/README.md)** | **Everything about BedWars as a game:** [match flow & rules](docs/gameplay/match-flow.md), [arena setup](docs/gameplay/arena-setup.md), [generators & shop](docs/gameplay/generators-and-shop.md), [team upgrades & traps](docs/gameplay/team-upgrades.md), [player systems](docs/gameplay/player-systems.md), [commands & permissions](docs/gameplay/commands-and-permissions.md), [placeholders](docs/gameplay/placeholders.md), [configuration map](docs/gameplay/configuration.md) |
 | [Features](docs/features.md) | What the plugin does, the system map behind the gameplay pages |
 | [Architecture](docs/architecture.md) | How the plugin is engineered, and how the shipped jar is built and protected |
-| [Requirements](docs/requirements.md) | The stack (Linux, Java 21, MongoDB, PlaceholderAPI), who this plugin is for, why 1.8.8, and the anti-cheat/exploit posture |
+| [Requirements](docs/requirements.md) | The stack (Linux or Windows 10+, Java 21, MongoDB, PlaceholderAPI), who this plugin is for, why 1.8.8, and the anti-cheat/exploit posture |
 | [Test before you buy](docs/testing.md) | The 2-day test loader: rules, security behavior disclosed **up front**, and answers to every question we could anticipate |
 | [Developer API](docs/developer-api.md) | Public API: 40 events, the add-on SPI, utilities and PlaceholderAPI expansions |
 | [Performance](docs/performance.md) | Performance design notes and the load-test protocol |

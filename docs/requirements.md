@@ -7,7 +7,7 @@
 Concretely, the target operator looks like this:
 
 - Runs or staffs a **production Minecraft server or network** (lobby + arenas, or a BungeeCord setup)
-- Can provision a **dedicated Linux game server** with a modern Java runtime
+- Can provision a **dedicated Linux (or Windows 10+ x64) game server** with a modern Java runtime
 - Already runs, or is willing to run, a **MongoDB** instance, standard infrastructure for any network that takes player data seriously
 - Wants per-player progression, ranked play, replays and cross-server features, i.e., needs a real persistence layer
 
@@ -17,7 +17,7 @@ If you are running a small casual server with a shared host panel and no databas
 
 | Requirement | Status | Why |
 |---|---|---|
-| **Linux** game server | Required | Production Minecraft hosting standard; the shipped jar and its loader are built and tested for Linux servers |
+| **Linux or Windows 10+ (x64)** game server | Required | Linux is the production hosting standard the stack is built and battle-tested around; the loader also ships a Windows core and runs on Windows 10/11 x64 hosts (older or 32-bit Windows is refused) |
 | **Java 21 or newer** | Required | Current LTS runtime; the codebase uses its concurrency and crypto features |
 | **Spigot / Paper / PandaSpigot 1.8.8** | Required | Single-version focus, see the next section |
 | **PlaceholderAPI** | Required (plugin) | Text and scoreboard integration point |
