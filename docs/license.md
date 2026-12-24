@@ -19,6 +19,10 @@ BedWars is **proprietary commercial software**, Copyright (c) 2022-2026 Nerotek0
 
 **What a license covers:** one license covers **every server owned by one owner**, from a single lobby to a 50-server network. The unit is the owning person or organization, not the machine.
 
+**Machines, IPs and the backend's concurrent-session limit.** The licensing backend enforces a per-license concurrent machine/IP limit (`ip_limit`). A normal network topology, proxy + lobby + arenas on one or a few physical machines or VPS boxes, fits the standard limit; hosts and agencies running unusually many physical machines contact support and have the limit raised for their license. If the loader reports concurrent sessions from more IPs than the license allows, reduce the machines sharing it or ask support to raise the limit.
+
+**Trial vs purchased on the same backend.** The trial loader binds to a single machine (IP and hardware fingerprint) with a 48-hour window; rebinds and hardware resets go through a ticket. The purchased license follows the owner across every server and machine within the concurrent limit above, no per-server fees, topology changes included.
+
 **The cases the one-line rule doesn't obviously answer**, answered explicitly:
 
 | Situation | What applies |

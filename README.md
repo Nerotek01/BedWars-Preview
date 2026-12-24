@@ -2,7 +2,7 @@
 
 # BedWars
 
-**Competitive BedWars for Minecraft 1.8.8, Spigot · Paper**
+**Competitive BedWars for Minecraft 1.8.8, Spigot · Paper · PandaSpigot**
 
 [![Status](https://img.shields.io/badge/status-pre--release-blue?style=flat-square)](docs/roadmap.md)
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.8.8-62b472?style=flat-square)](docs/requirements.md)
@@ -28,6 +28,7 @@
 | Developed | Since **2022**, by a **single developer** (no budget to hire a team; keeping the proprietary source closed is a deliberate choice) |
 | Update cadence | The build updates frequently, the version number changes fast, updates are **not tracked here** |
 | Where updates land | One fixed preview release in [Releases](https://github.com/Nerotek01/BedWars-Preview/releases), every update, fix and announcement in the **#changelog** channel of the [official Discord](https://discord.gg/scUHdBJAmY) |
+| Current build reference | [Pinned release v1.0.0](https://github.com/Nerotek01/BedWars-Preview/releases): loader build **4.56.6**, activates payload **Bed-Wars v0.6.4** (published 2026-12-18, SHA-256 in the release notes). The loader delivers the current build line; #changelog is the running record |
 | Time to public release | It depends on the remaining work and circumstances, **potentially up to a few months**, and it gets faster if people join to help |
 
 ## What this repository is
@@ -87,7 +88,7 @@ Pricing and purchase live on the **official store**, [www.hypeland.org/resources
 Ranked play is native to BedWars. The **Ranked bot itself** - the hosting and the maintenance of the main Ranked bot server - is operated with our partner developer **giqnt**; that is the only piece outside Nerotek's own code.
 
 - **Connecting the bot to your server:** join the [official Nerotek Discord](https://discord.gg/scUHdBJAmY) and contact **giqnt** - ask him to connect the Ranked bot with your Minecraft server. giqnt coordinates the bot with your server and issues your **Ranked addon activation token, free of charge**. The required steps usually complete **within a few minutes**.
-- **No dependency:** the Ranked addon itself has **no dependency** on this process - nothing to buy, nothing to install separately. The coordination with giqnt is purely the Ranked bot configuration side: the token system and the Discord contact. The addon's own setup stays your `ranked.yml` work, documented on the store docs ([www.hypeland.org/docs](https://www.hypeland.org/docs)).
+- **No plugin dependency:** queues, MMR/Elo profiles, seasons, placements and ranked leaderboards are native to the plugin and need no external service. The hosted Ranked bot (the matchmaking bot pool side, over the documented gameserver protocol) is the only piece that needs the free activation token from giqnt. Nothing to buy either way, and the addon's own setup stays your `ranked.yml` work, documented on the store docs ([www.hypeland.org/docs](https://www.hypeland.org/docs)).
 - **Support boundary:** problems inside the plugin (arenas, queue, MMR, seasons, `ranked.yml`) have **nothing to do with giqnt** and belong to the regular Nerotek support flow through a Discord ticket. Only the Ranked bot connection, the token system and the Discord side are giqnt's responsibility.
 
 ## License
