@@ -33,7 +33,7 @@ They were switched off deliberately rather than shipped half-finished; no return
 
 A fair question about any single-maintainer commercial product: *"what happens to my license and my server if the project stops?"*
 
-The project is **not stopping**, it has been advancing continuously since 2022 and is now in the run-up to its public release. Should the developer ever step back, there are people in the project's orbit ready and able to continue it, the continuity of BedWars does not depend on any single person being at the keyboard forever. Licenses are permanent and offline-validated (no kill switch exists: the license is cryptographically embedded in the jar, [not phoned home](data-and-privacy.md)).
+The project is **not stopping**, it has been advancing continuously since 2022 and is now in the run-up to its public release. Should the developer ever step back, there are people in the project's orbit ready and able to continue it, the continuity of BedWars does not depend on any single person being at the keyboard forever. Licenses are permanent: validation runs through the licensing backend with an offline grace window while the backend is unreachable, and enforcement exists to stop mass piracy, not paying customers ([data & privacy](data-and-privacy.md)).
 
 ## How to follow progress
 

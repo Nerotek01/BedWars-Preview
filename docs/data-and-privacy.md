@@ -16,25 +16,25 @@ The reset command is built for exactly that job and refuses to be casual about i
 
 ## What leaves your server, the complete list
 
-This is the full outbound-connection inventory of the plugin and the loader, checked against the source:
+This is the full outbound-connection inventory of the plugin and the loader, verified against the shipped loader build (4.56.6):
 
 | Connection | Purpose | When |
 |---|---|---|
-| **None from the loader** | The loader makes zero network calls, no licensing server, no telemetry, no phone-home | never |
+| **Nerotek licensing backend** (the loader) | Machine enrollment with a hardware fingerprint, delivery of the encrypted plugin payload, session heartbeats | at boot, then periodically |
 | Mojang API (`api.mojang.com`, `sessionserver.mojang.com`) | Skin/texture resolution for cosmetics | when resolving player skins |
-| Ranked add-on API endpoint | Ranked matchmaking transport (WebSocket), **configurable, part of the optional ranked add-on** | if you run the ranked add-on |
+| Ranked bot API endpoint | Ranked matchmaking transport (WebSocket), part of the optional ranked add-on, **operated by our partner giqnt, not by Nerotek** | if you run the ranked add-on |
 
-That is the entire list. There is **no analytics SDK, no metrics reporting, no error reporting, no usage statistics** anywhere in the plugin or the loader. The developer never receives: your player list, your server's address (unless you open a ticket and type it), your performance data, your configs.
+That is the entire list. The licensing backend receives licensing identifiers only: a hardware fingerprint of the machine, the loader/session tokens and build version identifiers, and it records your server's IP address with the enrollment. There is **no analytics SDK, no metrics reporting, no error reporting, no usage statistics** anywhere in the plugin or the loader. The developer never receives: your player list, your performance data, your configs or any gameplay data.
 
 ## GDPR summary for operators
 
 If your network falls under GDPR and you run BedWars:
 
 1. **You are the data controller.** Player data (stats, cosmetics ownership, progression) is processed on your own servers, in your own MongoDB, the vendor never touches it.
-2. **No international transfer by the plugin.** The plugin sends nothing to the developer's infrastructure. The only third party contacted is Mojang (skin resolution), the same as any cosmetics feature on any server.
+2. **What the plugin sends, and where.** The plugin itself sends nothing to the developer's infrastructure: the only third parties it can contact are Mojang (skin resolution, the same as any cosmetics feature on any server) and, if you enable the ranked add-on, the partner-operated ranked bot API. The licensing backend the loader contacts receives licensing identifiers only (see the table above), never player data.
 3. **Right to erasure** is implementable by you directly: player data lives in documented MongoDB collections you control, and `/bw reset` exists for full wipes.
 4. If you need a documented list of stored fields for your privacy notice, ask in a [Discord ticket](https://discord.gg/scUHdBJAmY), you get a straight answer from the developer.
 
 ## Loader privacy, the short version
 
-The test loader and the purchased jar validate **locally with cryptography** (AES-GCM vault + integrity HMAC), never by calling home. It collects no data. Full behavior disclosure: [testing.md](testing.md#what-the-loader-actually-does-disclosed-up-front).
+The loader validates with the licensing backend (enrollment, encrypted payload delivery, session heartbeats) plus local cryptography (AES-GCM + integrity HMAC) on the delivered core. What it sends is limited to licensing identifiers; no player or gameplay data is involved. Full behavior disclosure: [testing.md](testing.md#what-the-loader-actually-does-disclosed-up-front).

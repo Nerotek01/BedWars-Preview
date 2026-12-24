@@ -4,12 +4,13 @@ A project of this scale cannot be judged from a README, and you should not have 
 
 **The trial is 2 days**, long enough to watch memory across a restart cycle, see how arenas behave over consecutive matches, and let your regulars actually play it.
 
-> The store on [www.hypeland.org](https://www.hypeland.org/resources/bedwars) sells the full version. The free test loader is **issued personally through a [Discord ticket](https://discord.gg/scUHdBJAmY)**, with setup help included.
+> The store on [www.hypeland.org](https://www.hypeland.org/resources/bedwars) sells the full version. The test loader is downloaded **directly from the [Releases](https://github.com/Nerotek01/BedWars-Preview/releases) section of this repository**, no Discord ticket needed to download it. Tickets handle setup help, replacement loaders and trial extensions.
 
 ## How to get it
 
-1. Open a ticket on the [official Discord](https://discord.gg/scUHdBJAmY) and ask for the test loader: the current 2-day test build is **issued personally, with setup help**, usually within minutes. The same ticket handles support, replacement loaders and trial extensions ([rules below](#the-rules)).
-2. Drop the loader on your **Linux** game server, start it, and test everything for **2 days**.
+1. Download `Loader.jar` from the [Releases](https://github.com/Nerotek01/BedWars-Preview/releases) section of this repository. No Discord ticket is required to download it.
+2. Drop the loader on your **Linux** game server and start it: the loader enrolls this machine with the licensing backend, downloads the encrypted plugin payload and enables the full plugin for **48 hours**.
+3. Setup help, replacement loaders for IP or infrastructure changes, and trial extensions go through a [Discord ticket](https://discord.gg/scUHdBJAmY) ([rules below](#the-rules)).
 
 ## The rules
 
@@ -19,7 +20,7 @@ These rules are the official loader policy ([full policy on the store docs](http
 |---|---|
 | **Operating system** | **Linux only.** The loader runs on Linux game servers, the standard for production Minecraft hosting. Unsure about your setup? Ask in a Discord ticket and it gets checked with you. |
 | **Personal and IP-bound** | The loader binds to the server infrastructure it runs on, so leaked loaders cannot run anywhere. |
-| **Duration** | The full plugin runs for **2 days** and expires automatically. |
+| **Duration** | The full plugin runs for **48 hours**, counted from the loader's first successful enrollment on the licensing backend, and expires automatically. The window is enforced server-side: reinstalling on the same machine does not restart it. |
 | **Bypassing** | Any attempt to bypass, tamper with or reverse the loader's protection **permanently revokes the license, there is no way back**: no refund, no re-issue, no exceptions, even for the original buyer. |
 | **Repeat attempts** | Repeated bypass attempts can lead to a full blacklist: no future purchases, no replacements, no support. |
 | **Sharing or reselling** | Loaders are bound to the buyer. A shared, resold or re-uploaded loader is invalidated and the associated license is permanently revoked, including for the original buyer. |
@@ -28,17 +29,17 @@ These rules are the official loader policy ([full policy on the store docs](http
 
 ## What the loader actually does, disclosed up front
 
-A buyer should have the full security picture **before** paying, not after delivery. This is the complete behavior, verified in the loader's own code:
+A buyer should have the full security picture **before** paying, not after delivery. This is the complete behavior, verified against the shipped loader build (4.56.6):
 
 | Question | Answer |
 |---|---|
-| Does it connect to a licensing server? | **No.** The loader makes **zero network calls**. There is no phone-home, no periodic check-in, nothing. |
-| How does validation work, then? | Locally, with cryptography: the plugin classes ship in an AES-GCM encrypted vault bound (SHA-256) to a per-build license. The loader decrypts it in memory at boot after verifying the license and the vault's integrity (HMAC). |
-| What data does it collect? | **None.** No player data, no server data, no usage statistics, no telemetry, nothing leaves your server. There is no analytics code in the plugin or the loader. (What does and does not leave your server, in full: [data-and-privacy.md](data-and-privacy.md).) |
-| Does it affect performance? | Decryption happens **once, at boot**. After startup the plugin runs exactly like the purchased version, the loader is not in any hot path. |
-| When does it expire? | 2 days after first boot, by the same local clock that ran the plugin. |
+| Does it connect to a licensing server? | **Yes.** At boot the loader enrolls this machine with Nerotek's licensing backend, downloads the encrypted plugin payload and keeps the session alive with periodic heartbeats. If the backend cannot be reached, the plugin keeps running through an offline grace window; enforcement only engages if the backend is still unreachable when that grace expires. |
+| How does validation work? | Cryptography plus the licensing backend: the plugin core is delivered as an AES-GCM encrypted payload, bound to the build and to the enrolled machine's hardware fingerprint. The loader decrypts it in memory at boot after verifying the license and the payload's integrity (SHA-256/HMAC); on Linux the decrypted core is held through `memfd_create` and never touches disk. |
+| What data does it send? | Only licensing identifiers: a hardware fingerprint of the machine, the loader/session tokens and build version identifiers. The backend records your server's IP address with the enrollment. No player data, no configs, no performance data, no gameplay telemetry of any kind. (What does and does not leave your server, in full: [data-and-privacy.md](data-and-privacy.md).) |
+| Does it affect performance? | Delivery and decryption happen **once, at boot**. After startup the plugin runs exactly like the purchased version, the loader is not in any hot path. |
+| When does it expire? | 48 hours after the loader's first successful enrollment, on the licensing backend's clock. Restarting the server does not reset the window, and reinstalling on the same machine does not restart it. |
 | What happens at expiry? | The plugin stops loading on the next boot; your worlds, configs and player data stay on your disk untouched. Nothing is deleted at expiry. |
-| What does tampering trigger? | Only **cryptographically verified** modification of the distributed files (HMAC mismatch) triggers enforcement: the local installation is wiped with random bytes and the license is permanently revoked. The wipe targets the plugin's own installation files, your player data, configs and worlds are not part of the tamper response. A crash, a bug, a broken config, a force-kill, none of that is tampering and none of it ever triggers anything. |
+| What does tampering trigger? | Only **cryptographically verified** modification of the distributed files (HMAC mismatch) triggers enforcement: the local installation is wiped with random bytes and the license is permanently revoked. The wipe targets the plugin's own installation files, your player data, configs and worlds are not part of the tamper response. A crash, a bug, a broken config, a force-kill, none of that is tampering and none of it ever triggers anything. Confirmed piracy evidence (leaked loaders, shared tokens) additionally blacklists the machine by IP and hardware fingerprint on the backend. |
 | Is the trial feature-limited? | **No.** It is the full plugin with every add-on, minus Practice and Private Games, which are temporarily disabled everywhere right now (including the main version) while they are reworked. |
 
 ## Questions you might reasonably ask
@@ -46,7 +47,7 @@ A buyer should have the full security picture **before** paying, not after deliv
 <details>
 <summary><b>Why Linux only?</b></summary>
 
-The shipped jar and loader are built, tested and supported on Linux, the de-facto standard for production Minecraft hosting. Validating every Windows/macOS variant is support surface a single developer cannot cover, so the scope is kept honest: Linux servers, thoroughly supported.
+The shipped jar and loader are built, tested and supported on Linux, the de-facto standard for production Minecraft hosting. Validating every Windows/macOS variant is support surface a single developer cannot cover, so the scope is kept honest: Linux servers, thoroughly supported. The Linux kernel's `memfd_create` is also what lets the loader keep the decrypted plugin core in memory only, so it never touches your disk.
 
 </details>
 <details>
@@ -64,7 +65,7 @@ Open a ticket and say so, re-issues are handled per situation. The binding exist
 <details>
 <summary><b>How are the 2 days counted?</b></summary>
 
-From the loader's first successful boot. Restarting the server does not reset or extend the window; the countdown is wall-clock, not "hours played".
+From the loader's first successful enrollment on the licensing backend (its first successful boot). Restarting the server does not reset or extend the window, and reinstalling on the same machine does not restart it either; the countdown is wall-clock on the backend's side, not "hours played".
 
 </details>
 <details>
@@ -100,13 +101,13 @@ No need, the purchase replaces the loader with the permanent jar, and your confi
 <details>
 <summary><b>Why not just publish the jar like a normal plugin?</b></summary>
 
-The source is the product. Unprotected distribution of a proprietary codebase this valuable ends exactly one way, so the protection model is local cryptography instead of an always-online DRM, which is also why the loader never phones home.
+The source is the product. Unprotected distribution of a proprietary codebase this valuable ends exactly one way, so the protection model is an authenticated licensing backend that delivers the encrypted core per machine, with enforcement aimed at mass piracy rather than at honest customers.
 
 </details>
 <details>
 <summary><b>What happens to my test data if I don't buy?</b></summary>
 
-It stays on your server, MongoDB and config files you keep. Nothing is removed remotely (the loader cannot: it has no network calls at all).
+It stays on your server, MongoDB and config files you keep. Nothing is removed remotely at expiry.
 
 </details>
 <details>
