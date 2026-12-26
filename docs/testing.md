@@ -29,7 +29,7 @@ These rules are the official loader policy ([full policy on the store docs](http
 
 ## What the loader actually does, disclosed up front
 
-A buyer should have the full security picture **before** paying, not after delivery. This is the complete behavior, verified against the shipped loader build (4.56.6):
+A buyer should have the full security picture **before** paying, not after delivery. This is the complete behavior, verified against the shipped loader build (4.56.11):
 
 | Question | Answer |
 |---|---|
