@@ -16,7 +16,7 @@ The reset command is built for exactly that job and refuses to be casual about i
 
 ## What leaves your server, the complete list
 
-This is the full outbound-connection inventory of the plugin and the loader, verified against the shipped loader build (4.56.6):
+This is the full outbound-connection inventory of the plugin and the loader, verified against the shipped loader build (4.56.11):
 
 | Connection | Purpose | When |
 |---|---|---|
