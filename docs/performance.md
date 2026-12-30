@@ -23,7 +23,7 @@ The public demo server runs the current build of this plugin, in a production to
 |---|---|
 | Address | `mc.hypeland.org` |
 | Region | Tehran, IR |
-| Software | PandaSpigot 1.8.8 (protocol 47), 20 slots |
+| Software | Paper 1.8.8 (protocol 47), 20 slots |
 | Running | The current test build, updated with every release |
 
 Connect and evaluate the feel directly: join an arena, play a full match, watch TPS with your own client-side tools during peak hours. It is the same binary the trial loader gives you.
@@ -38,7 +38,7 @@ The numbers below will be filled in from a structured load test before the offic
 |---|---|
 | Hardware | the reference test hardware, named with the results |
 | Java | 21, default flags unless noted |
-| Server | PandaSpigot 1.8.8 |
+| Server | Paper 1.8.8 |
 | Mode | MULTIARENA, N concurrent arenas |
 | Persistence | MongoDB local, Redis enabled |
 | Plugin | current public build |
