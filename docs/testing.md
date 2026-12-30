@@ -83,7 +83,7 @@ Yes, it is the full plugin, not a demo build. Networks commonly run the trial wi
 <details>
 <summary><b>What do I need to have ready?</b></summary>
 
-The [full stack](requirements.md): a Linux or Windows 10+ x64 server, Java 21+, Spigot/Paper/PandaSpigot 1.8.8, PlaceholderAPI and MongoDB (Redis optional). If any of that is missing, the trial will not show the plugin's real behavior.
+The [full stack](requirements.md): a Linux or Windows 10+ x64 server, Java 21+, Spigot/Paper 1.8.8, PlaceholderAPI and MongoDB (Redis optional). If any of that is missing, the trial will not show the plugin's real behavior.
 
 </details>
 <details>
