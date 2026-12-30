@@ -19,7 +19,7 @@ If you are running a small casual server with a shared host panel and no databas
 |---|---|---|
 | **Linux or Windows 10+ (x64)** game server | Required | Linux is the production hosting standard the stack is built and battle-tested around; the loader also ships a Windows core and runs on Windows 10/11 x64 hosts (older or 32-bit Windows is refused) |
 | **Java 21 or newer** | Required | Current LTS runtime; the codebase uses its concurrency and crypto features |
-| **Spigot / Paper / PandaSpigot 1.8.8** | Required | Single-version focus, see the next section |
+| **Spigot / Paper / Paper 1.8.8** | Required | Single-version focus, see the next section |
 | **PlaceholderAPI** | Required (plugin) | Text and scoreboard integration point |
 | **MongoDB** | Required | Durable per-player data: stats, cosmetics, progression, ranked profiles |
 | **Redis** | Optional (fail-fast switch) | Pub/sub cache invalidation, cross-server parties, instant coin/level sync, crash recovery. Since v0.6.2, `DATABASE.REDIS.REQUIRED: true` makes the server refuse to start while Redis is down, recommended for production networks |
