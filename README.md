@@ -28,7 +28,7 @@
 | Developed | Since **2022**, by a **single developer** (no budget to hire a team; keeping the proprietary source closed is a deliberate choice) |
 | Update cadence | The build updates frequently, the version number changes fast, updates are **not tracked here** |
 | Where updates land | One fixed preview release in [Releases](https://github.com/Nerotek01/BedWars-Preview/releases), every update, fix and announcement in the **#changelog** channel of the [official Discord](https://discord.gg/scUHdBJAmY) |
-| Current build reference | [Release v0.6.4](https://github.com/Nerotek01/BedWars-Preview/releases/tag/v0.6.4): loader build **4.57.22**, activates payload **Bed-Wars v0.6.4** (published 2026-12-30). The loader delivers the current build line; #changelog is the running record |
+| Current build reference | [Release v0.6.4](https://github.com/Nerotek01/BedWars-Preview/releases/tag/v0.6.4): loader build **4.57.29**, activates payload **Bed-Wars v0.6.4** (published 2026-12-30). The loader delivers the current build line; #changelog is the running record |
 | Time to public release | It depends on the remaining work and circumstances, **potentially up to a few months**, and it gets faster if people join to help |
 
 ## What this repository is
