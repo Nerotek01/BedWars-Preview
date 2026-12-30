@@ -2,11 +2,11 @@
 
 # BedWars
 
-**Competitive BedWars for Minecraft 1.8.8, Spigot · Paper · PandaSpigot**
+**Competitive BedWars for Minecraft 1.8.8, Spigot · Paper**
 
 [![Status](https://img.shields.io/badge/status-pre--release-blue?style=flat-square)](docs/roadmap.md)
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.8.8-62b472?style=flat-square)](docs/requirements.md)
-[![Server](https://img.shields.io/badge/Spigot%20%C2%B7%20Paper%20%C2%B7%20PandaSpigot-supported-2ea44f?style=flat-square)](docs/requirements.md)
+[![Server](https://img.shields.io/badge/Spigot%20%C2%B7%20Paper%20%C2%B7%20supported-2ea44f?style=flat-square)](docs/requirements.md)
 [![Java](https://img.shields.io/badge/Java-21%2B-f89820?style=flat-square)](docs/requirements.md)
 [![Issues](https://img.shields.io/badge/bug%20reports-open-58a6ff?style=flat-square)](https://github.com/Nerotek01/BedWars-Preview/issues)
 [![Discord](https://img.shields.io/badge/Discord-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/scUHdBJAmY)
