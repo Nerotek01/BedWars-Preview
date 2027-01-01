@@ -1,27 +1,79 @@
-# Security policy
+# Security Policy
 
-## Current standing
+This policy describes how to report a security vulnerability in this repository.
+It applies to all projects maintained by **Nerotek**.
 
-- **No known exploits** exist in the current build, the plugin is maintained in its most up-to-date state, and there is **no known conflict with any anti-cheat plugin**.
-- BedWars is a competitive game mode and is treated accordingly: exploit classes around shop dupe tricks, generator manipulation, respawn/bed timing, replay state and proxy handoffs have been the target of repeated dedicated audit passes (three consecutive audit sweeps of the shipped build delivered roughly 90, 200 and 170 targeted fixes, the v2.38.0 performance and stability sweep, the v2.39.0 thread-safety and debug sweep and the v2.40.0 precision and correctness sweep).
-- Protection against environmental abuse is built in and configurable: anti-AFK with generator-collect gating, blocked-command lists, per-arena world borders, hotbar/menu click throttles, and the admin-login gate with salted constant-time password checks.
+## Supported versions
+
+We support the latest release on the default branch and the most recent tagged
+release. Older versions receive fixes only for critical issues.
+
+| Version | Supported |
+| --- | --- |
+| Latest (default branch) | Yes |
+| Previous release | Critical fixes only |
+| Older releases | No |
 
 ## Reporting a vulnerability
 
-**Do not open a public issue for anything security-sensitive.**
+Please **do not** open a public issue or pull request for a security problem.
+Report it privately through one of these channels:
 
-1. Open a private ticket on the [official Discord](https://discord.gg/scUHdBJAmY), you talk directly to the developer.
-2. Describe the issue, the affected version (from `/bw version`) and a reproduction path. Proof-of-concept steps are enough; no need to build a full exploit.
-3. Reasonable disclosure is honored: fixes ship with the next build (builds land frequently), and you are credited in the release notes if you wish.
+- Email: `support@hypeland.org`
+- Discord: `https://discord.gg/scUHdBJAmY` (direct message a maintainer)
+- GitHub: use **Report a vulnerability** on the **Security** tab of this repository, if it is available.
+
+Please include:
+
+- The affected repository and version or commit hash.
+- A clear description of the issue and its impact.
+- Steps to reproduce, or a proof of concept.
+- Any suggested fix (optional).
+- Your contact details so we can follow up.
+
+We acknowledge every report. If you do not hear back, please follow up through a
+second channel.
+
+## Response timeline
+
+- Acknowledgement within **72 hours**.
+- Triage and severity assessment within **7 days**.
+- Fix or mitigation plan within **30 days** for high and critical issues.
+- Coordinated disclosure: we agree on a disclosure date with the reporter.
+  The default window is **90 days** after a fix is available.
 
 ## Scope
 
-| In scope | Out of scope |
-|---|---|
-| The plugin (game logic, data handling, configuration) | Vulnerabilities in Spigot/Paper/PandaSpigot itself |
-| The loader and its protection model | Vulnerabilities in other plugins on your network |
-| PlaceholderAPI expansions | Attacks requiring physical/op access to the server box |
+In scope:
 
-## Loader integrity
+- Code in this repository.
+- Authentication and authorization flaws.
+- Remote code execution, injection, cross-site scripting, CSRF, SSRF.
+- Sensitive data exposure and secret leakage.
+- Dependency vulnerabilities that affect this project.
 
-The shipped jar is integrity-checked (HMAC) and license-bound (AES-GCM vault). These protections protect **you** as much as the author: a tampered jar cannot pretend to be an official build. Details of the protection model, disclosed in full: [architecture](docs/architecture.md#how-the-shipped-jar-is-built-and-protected).
+Out of scope:
+
+- Social engineering and physical attacks.
+- Denial of service that needs unrealistic resources.
+- Issues in third-party services or upstream dependencies (report them upstream).
+- Findings from automated scanners without a demonstrated impact.
+- Self-XSS and missing security headers without a working exploit.
+
+## Safe harbor
+
+We will not take legal action against researchers who act in good faith, follow
+this policy, avoid privacy violations and data destruction, and give us a
+reasonable time to fix the issue before public disclosure.
+
+## Preferred languages
+
+English and Persian (Farsi).
+
+## Acknowledgements
+
+With the reporter's consent, we credit them in the release notes.
+
+## Terms
+
+See `https://www.hypeland.org/terms`.
